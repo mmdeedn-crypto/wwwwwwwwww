@@ -1,102 +1,80 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d1a">
-<meta name="description" content="تجربة رقمية تفاعلية بتفاصيل صُممت لتُكتشف.">
-<title>مدار — مساحة مختلفة</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fb"><meta name="description" content="أدوات يومية بسيطة تساعدك ترتب أمورك وتتابع تفاصيلك.">
+<title>يومي — رتّب يومك</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
-:root{--bg:#080d1a;--panel:rgba(17,27,48,.72);--line:rgba(165,190,255,.13);--text:#edf3ff;--muted:#91a2c1;--a:#8b9cff;--b:#54e0cb;--gold:#f2c879;--shadow:0 24px 80px #0007}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,#5968c426,transparent 34%),radial-gradient(ellipse at 85% 35%,#2ac9b51c,transparent 32%),linear-gradient(180deg,#080d1a,#0a1121 60%,#080d1a);z-index:-3}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
-.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
-.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.4px}.brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#a3aaff,#4bdcc9);color:#081222;font-size:20px;box-shadow:0 0 28px #7d9aff55}
-.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:2px;margin-top:-2px}
-.nav{display:flex;align-items:center;gap:25px}.nav a{color:var(--muted);text-decoration:none;font-size:13px;transition:.2s}.nav a:hover{color:white}
-.actions{display:flex;align-items:center;gap:10px}.icon-btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);width:40px;height:40px;border-radius:13px;cursor:pointer;font-size:17px;transition:.2s}.icon-btn:hover{background:#ffffff18;transform:translateY(-2px)}
-.hero{min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:66px 0 52px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#b9c8eb;border:1px solid var(--line);background:#ffffff08;padding:8px 13px;border-radius:99px;font-size:12px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--b);box-shadow:0 0 14px var(--b)}
-h1{font-size:clamp(42px,6vw,76px);line-height:1.22;letter-spacing:-2px;margin:24px 0 18px;font-weight:700}.gradient{background:linear-gradient(100deg,#e8edff 8%,#a9b7ff 45%,#6ce3d2 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:16px;line-height:2;color:var(--muted);max-width:510px;margin:0 0 30px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:13px 21px;font:600 14px inherit;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:9px;text-decoration:none}.primary{background:linear-gradient(110deg,#a7b0ff,#62dfce);color:#091323;box-shadow:0 10px 32px #7d9aff30}.primary:hover{transform:translateY(-3px);box-shadow:0 14px 38px #7d9aff50}.secondary{background:#ffffff08;border:1px solid var(--line);color:var(--text)}.secondary:hover{background:#ffffff14;transform:translateY(-3px)}
-.visual{position:relative;min-height:410px;display:grid;place-items:center}.orbital{width:min(390px,82vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#9daeff30,transparent 35%),radial-gradient(circle,#162343 0,#101a31 48%,#0b1325 70%);border:1px solid #a4b6ff25;box-shadow:inset 0 0 80px #8ca3ff12,0 0 100px #697dff19}
-.orbital:before,.orbital:after{content:"";position:absolute;inset:8%;border:1px solid #8da4ff2c;border-radius:50%;transform:rotateX(68deg) rotate(-28deg)}.orbital:after{inset:-3%;transform:rotateX(68deg) rotate(35deg);border-color:#58dcca2b}
-.core{width:126px;height:126px;border-radius:38px;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,#a7b1ff,#5bdfd0);color:#091323;box-shadow:0 0 65px #77dcd877;animation:float 5s ease-in-out infinite;transform:rotate(-8deg)}
-@keyframes float{50%{transform:translateY(-13px) rotate(4deg)}}@keyframes spin{to{transform:rotate(360deg)}}
-.ring{position:absolute;inset:18%;border:1px dashed #91aaff4a;border-radius:50%;animation:spin 45s linear infinite}.ring:before{content:"";position:absolute;width:11px;height:11px;background:var(--gold);border-radius:50%;top:14%;left:12%;box-shadow:0 0 20px var(--gold)}
-.float-card{position:absolute;padding:13px 16px;border:1px solid var(--line);border-radius:15px;background:#111d35d9;backdrop-filter:blur(16px);box-shadow:var(--shadow);font-size:12px;color:#c8d5f3}.float-card b{display:block;font-size:17px;color:white;margin-bottom:2px}.fc1{top:11%;right:-1%}.fc2{bottom:13%;left:-2%}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 20px}.section-head h2{font-size:25px;margin:0 0 5px}.section-head p{color:var(--muted);font-size:13px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,#172541bd,#0d172bbd);padding:23px;min-height:190px;transition:.28s}.card:hover{transform:translateY(-5px);border-color:#a7b4ff55;box-shadow:0 18px 55px #0004}.card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#788dff0d;left:-60px;bottom:-80px;filter:blur(3px)}
-.card-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:#a1afff18;border:1px solid #a1afff22;margin-bottom:18px}.card h3{margin:0 0 8px;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}.card .arrow{position:absolute;left:22px;top:27px;color:#93a5ff;font-size:18px}
-.interactive{margin:76px 0 70px;display:grid;grid-template-columns:1fr 1fr;gap:17px}.panel{border:1px solid var(--line);border-radius:23px;background:linear-gradient(145deg,#182642c9,#0e192dc9);padding:26px;box-shadow:var(--shadow)}.panel h2{font-size:22px;margin:0 0 8px}.panel>p{color:var(--muted);font-size:13px;margin:0 0 22px;line-height:1.8}
-.quote{min-height:130px;border-radius:17px;background:#080f20a8;border:1px solid #ffffff0b;padding:20px;display:flex;align-items:center;font-size:18px;line-height:1.9;color:#e2eaff}.quote:before{content:"“";font-family:Georgia;font-size:45px;color:var(--b);margin-left:12px}
-.quote-actions{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:var(--muted);font-size:11px}
-.timer-display{font-size:54px;letter-spacing:3px;text-align:center;font-variant-numeric:tabular-nums;margin:22px 0;color:#e9efff;font-weight:300}.timer-label{text-align:center;color:var(--muted);font-size:12px}.timer-controls{display:flex;justify-content:center;gap:9px;margin-top:20px}.timer-controls button{min-width:90px}
-footer{border-top:1px solid var(--line);padding:26px 0 36px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-brand{color:#dce5ff;font-weight:600}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e6edff;color:#10192b;padding:11px 18px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);transition:.3s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
-@media(max-width:800px){.nav{display:none}.hero{grid-template-columns:1fr;padding:55px 0 25px;gap:5px}.hero-copy{text-align:center}.lead{margin-inline:auto}.cta-row{justify-content:center}.visual{min-height:350px}.orbital{width:310px}.fc1{right:2%}.fc2{left:2%}.grid{grid-template-columns:1fr 1fr}.interactive{grid-template-columns:1fr;margin:55px 0}.section-head{align-items:start;flex-direction:column;gap:5px}}
-@media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}.top{height:70px}.brand-mark{width:34px;height:34px}.hero{min-height:auto;padding-top:48px}h1{font-size:46px}.lead{font-size:14px}.visual{min-height:310px}.orbital{width:270px}.core{width:100px;height:100px;font-size:39px;border-radius:31px}.float-card{padding:10px 12px;font-size:10px}.float-card b{font-size:15px}.grid{grid-template-columns:1fr}.card{min-height:160px}.panel{padding:21px}.timer-display{font-size:47px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#f5f6fa;--paper:#fff;--ink:#182236;--muted:#8992a4;--line:#e9ecf2;--blue:#5368e8;--blue2:#7183f2;--green:#18a879;--red:#e36b6b;--shadow:0 12px 36px #26375a0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 24px}.top{height:76px;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:20px}.logo-mark{width:39px;height:39px;border-radius:13px;background:var(--blue);color:white;display:grid;place-items:center;font-size:21px;box-shadow:0 6px 15px #5368e83a}.logo small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.5px}.top-right{display:flex;gap:9px;align-items:center}.date{color:var(--muted);font-size:12px}.plain{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 12px;border-radius:11px;font-size:12px}.hero{display:flex;justify-content:space-between;align-items:end;padding:35px 0 24px}.hello small{color:var(--blue);font-weight:600}.hello h1{font-size:30px;margin:5px 0}.hello p{margin:0;color:var(--muted);font-size:13px}.period{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:#586174;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#eef0ff;color:var(--blue);font-size:18px}.stat strong{display:block;font-size:25px;margin-top:12px;letter-spacing:.2px}.stat em{font-style:normal;font-size:11px;color:var(--muted)}.stat.income .stat-icon{background:#e7f8f1;color:var(--green)}.stat.expense .stat-icon{background:#fff0ef;color:var(--red)}
+.main{display:grid;grid-template-columns:1.35fr .8fr;gap:16px;margin-top:17px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel h2{font-size:16px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:4px}.add{background:var(--blue);color:white;border:0;padding:10px 15px;border-radius:11px;font-size:12px;box-shadow:0 5px 14px #5368e82b}.add:hover{background:#4358d6}.chart{height:180px;display:flex;align-items:end;gap:12px;padding:12px 3px 0;border-bottom:1px solid var(--line)}.bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}.bar{width:min(35px,70%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#8c9aff,#5368e8);position:relative;transition:height .3s}.bar:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#ffffff55,transparent);border-radius:inherit}.bar-label{font-size:10px;color:var(--muted)}.chart-legend{display:flex;gap:15px;margin-top:13px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-left:5px}
+.side{display:flex;flex-direction:column;gap:16px}.budget-row{display:flex;justify-content:space-between;font-size:12px;margin:16px 0 8px}.budget-row span:last-child{color:var(--muted)}.progress{height:8px;border-radius:20px;background:#f0f2f7;overflow:hidden}.progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#7183f2,#5368e8);width:0;transition:width .4s}.budget-note{font-size:10px;color:var(--muted);margin-top:13px;line-height:1.7}
+.transactions{margin-top:16px}.filters{display:flex;gap:7px;align-items:center}.filter{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 10px;color:var(--muted);font-size:11px}.filter.active{background:#eef0ff;color:var(--blue);border-color:#dfe3ff}.tx-list{display:flex;flex-direction:column}.tx{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f0f1f5}.tx:last-child{border:0}.tx-icon{width:39px;height:39px;border-radius:13px;background:#f1f3ff;display:grid;place-items:center;font-size:17px}.tx-info{flex:1;min-width:0}.tx-info b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-info small{font-size:10px;color:var(--muted)}.amount{font-size:12px;font-weight:700;white-space:nowrap}.amount.out{color:var(--red)}.amount.in{color:var(--green)}.delete{border:0;background:transparent;color:#b7bdc9;font-size:17px;padding:5px}.delete:hover{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:12px}.footer{padding:28px 0 35px;color:#a0a7b5;text-align:center;font-size:10px}
+.modal-back{position:fixed;inset:0;background:#131d35a6;display:none;align-items:center;justify-content:center;padding:16px;z-index:20;backdrop-filter:blur(5px)}.modal-back.show{display:flex}.modal{background:white;width:min(450px,100%);border-radius:20px;padding:24px;box-shadow:0 25px 90px #101a3040}.modal h2{font-size:19px;margin:0 0 5px}.modal p{font-size:11px;color:var(--muted);margin:0 0 20px}.field{margin-bottom:13px}.field label{display:block;font-size:11px;color:#687286;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);background:#fafbfe;border-radius:11px;padding:11px 12px;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:#9ba7ff;box-shadow:0 0 0 3px #5368e812}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1;padding:11px;border-radius:11px;border:0}.save{background:var(--blue);color:white}.cancel{background:#f1f2f6;color:#596174}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#202b43;color:white;padding:11px 17px;border-radius:11px;font-size:12px;transition:.25s;z-index:40;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-add{display:none}
+@media(max-width:800px){.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.stats{gap:9px}.stat{padding:15px}.stat strong{font-size:20px}.hero{padding-top:24px}}
+@media(max-width:560px){.shell{padding:0 14px}.top{height:65px}.date{display:none}.hero{align-items:start;gap:10px}.hello h1{font-size:25px}.period{font-size:10px;padding:8px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.stat strong{font-size:22px}.stat{border-radius:15px}.main{margin-top:12px}.panel{padding:16px;border-radius:16px}.side{grid-template-columns:1fr}.chart{height:155px}.panel-head{gap:8px}.filters{gap:4px}.filter{padding:6px 8px;font-size:10px}.tx{gap:9px}.amount{font-size:11px}.mobile-add{display:block;position:fixed;bottom:18px;left:17px;width:53px;height:53px;border-radius:18px;border:0;background:var(--blue);color:white;font-size:25px;box-shadow:0 8px 25px #5368e855;z-index:10}.footer{padding-bottom:85px}.top-right .plain{padding:8px;font-size:10px}}
 </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas><div class="noise"></div>
-<header class="wrap top">
- <div class="brand"><div class="brand-mark">✦</div><div>مَدار<small>BEYOND THE ORDINARY</small></div></div>
- <nav class="nav"><a href="#start">البداية</a><a href="#discover">اكتشف</a><a href="#moments">لحظتك</a></nav>
- <div class="actions"><button class="icon-btn" id="soundBtn" aria-label="تبديل المؤثرات" title="تبديل المؤثرات">♫</button><button class="icon-btn" id="topBtn" aria-label="إلى الأعلى" title="إلى الأعلى">↑</button></div>
-</header>
-<main class="wrap">
- <section class="hero" id="start">
-  <div class="hero-copy reveal">
-   <div class="eyebrow"><span class="pulse"></span> مساحة صُممت لتكون مختلفة</div>
-   <h1>مو كل شيء<br><span class="gradient">ينشاف من أول مرة.</span></h1>
-   <p class="lead">خذ نفس، ابتعد شوي عن الضجيج، وخلي فضولك يقودك. هنا كل تفصيلة إلها معنى، وكل نقرة ممكن تفتح لك باب جديد.</p>
-   <div class="cta-row"><a class="btn primary" href="#discover">ابدأ الاستكشاف <span>←</span></a><button class="btn secondary" id="surpriseBtn">فاجئني ✧</button></div>
-  </div>
-  <div class="visual reveal"><div class="orbital"><div class="ring"></div><div class="core">✧</div></div><div class="float-card fc1"><b id="clock">--:--</b>وقتك الآن</div><div class="float-card fc2"><b>∞</b>مساحة بلا حدود</div></div>
- </section>
- <section id="discover" class="reveal">
-  <div class="section-head"><div><h2>مساحات تستحق التجربة</h2><p>اختار نقطة البداية… والباقي يجي وحده.</p></div><span class="eyebrow">01 / 03</span></div>
-  <div class="grid">
-   <article class="card"><span class="arrow">↙</span><div class="card-icon">✧</div><h3>فكرة خارج الصندوق</h3><p>غيّر زاوية النظر، يمكن الحل اللي تدور عليه كان قريب طول الوقت.</p></article>
-   <article class="card"><span class="arrow">↙</span><div class="card-icon">◈</div><h3>لحظة صفاء</h3><p>رتّب أفكارك بهدوء، وخلي ذهنك يرجع للمسار اللي تريده.</p></article>
-   <article class="card"><span class="arrow">↙</span><div class="card-icon">⌁</div><h3>تحدّي صغير</h3><p>خطوة بسيطة اليوم ممكن تصنع فرق أكبر مما تتوقع باچر.</p></article>
-  </div>
- </section>
- <section class="interactive reveal" id="moments">
-  <div class="panel"><h2>رسالة إلك اليوم</h2><p>كل مرة راح تحصل على عبارة مختلفة.</p><div class="quote" id="quote">البدايات الصغيرة تصنع نهايات كبيرة.</div><div class="quote-actions"><span id="quoteCount">رسالة 01</span><button class="btn secondary" id="newQuote">رسالة ثانية ↻</button></div></div>
-  <div class="panel"><h2>مساحة تركيز</h2><p>خصص دقائق لنفسك، وخلّ الباقي ينتظر.</p><div class="timer-label" id="timerLabel">جلسة تركيز · 25 دقيقة</div><div class="timer-display" id="timer">25:00</div><div class="timer-controls"><button class="btn primary" id="timerToggle">ابدأ</button><button class="btn secondary" id="timerReset">إعادة</button></div></div>
- </section>
+<header class="shell top"><div class="logo"><div class="logo-mark">✳</div><div>يومي<small>مساحتك لترتيب التفاصيل</small></div></div><div class="top-right"><span class="date" id="today"></span><button class="plain" id="backupBtn">نسخة احتياطية ↥</button><button class="plain" id="restoreBtn">استعادة ↧</button><input type="file" id="restoreFile" accept="application/json" hidden></div></header>
+<main class="shell">
+<section class="hero"><div class="hello"><small>أهلاً بيك 👋</small><h1>خلي أمورك أوضح.</h1><p>تابع تفاصيلك اليومية بخطوات بسيطة.</p></div><div class="period" id="monthLabel">ملخص هذا الشهر</div></section>
+<section class="stats">
+ <article class="stat income"><div class="stat-top"><span>إجمالي الوارد</span><span class="stat-icon">↙</span></div><strong id="incomeTotal">٠ د.ع</strong><em>المبالغ الداخلة هذا الشهر</em></article>
+ <article class="stat expense"><div class="stat-top"><span>إجمالي الصرف</span><span class="stat-icon">↗</span></div><strong id="expenseTotal">٠ د.ع</strong><em>المبالغ الخارجة هذا الشهر</em></article>
+ <article class="stat"><div class="stat-top"><span>المتبقي</span><span class="stat-icon">◈</span></div><strong id="balanceTotal">٠ د.ع</strong><em>الوارد ناقص المصروف</em></article>
+</section>
+<section class="main">
+ <div>
+  <article class="panel"><div class="panel-head"><div><h2>حركة الصرف</h2><div class="sub">مقارنة مصروفات آخر 6 أشهر</div></div><span class="sub">د.ع</span></div><div class="chart" id="chart"></div><div class="chart-legend"><span><i class="dot"></i>المصروفات الشهرية</span></div></article>
+  <article class="panel transactions"><div class="panel-head"><div><h2>آخر الحركات</h2><div class="sub">كل التفاصيل بمكان واحد</div></div><div class="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="expense">صرف</button><button class="filter" data-filter="income">وارد</button></div></div><div class="tx-list" id="txList"></div></article>
+ </div>
+ <aside class="side">
+  <article class="panel"><div class="panel-head"><div><h2>حد الصرف الشهري</h2><div class="sub">حدد سقفاً يناسبك</div></div><span class="stat-icon">◎</span></div><div class="budget-row"><span>المصروف من الحد</span><span id="budgetNumbers">0 / 0 د.ع</span></div><div class="progress"><i id="budgetProgress"></i></div><div class="budget-note" id="budgetNote">حدد ميزانيتك الشهرية حتى تتابع صرفك.</div><button class="plain" style="width:100%;margin-top:14px" id="setBudget">تعديل الحد الشهري</button></article>
+  <article class="panel"><div class="panel-head"><div><h2>إضافة سريعة</h2><div class="sub">سجل حركة جديدة بثواني</div></div></div><button class="add" style="width:100%;padding:13px" id="quickAdd">＋ إضافة حركة</button><div class="budget-note">بياناتك تبقى محفوظة على هذا الجهاز. تگدر تسوي نسخة احتياطية بأي وقت.</div></article>
+ </aside>
+</section>
 </main>
-<footer class="wrap"><span class="footer-brand">✦ مَدار</span><span>صُنعت التفاصيل بحب · <span id="year"></span></span><span>كل رحلة تبدأ بخطوة.</span></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="shell footer">مساحتك الخاصة · بياناتك محفوظة محلياً على جهازك</footer>
+<button class="mobile-add" id="mobileAdd" aria-label="إضافة">＋</button>
+<div class="modal-back" id="modal"><form class="modal" id="entryForm"><h2 id="modalTitle">إضافة حركة</h2><p>سجل التفاصيل حتى يبقى كلشي مرتب.</p><div class="field"><label>نوع الحركة</label><select id="kind"><option value="expense">مصروف</option><option value="income">وارد</option></select></div><div class="field"><label>اسم الحركة</label><input id="title" required maxlength="60" placeholder="مثلاً: مشتريات البيت"></div><div class="two"><div class="field"><label>المبلغ بالدينار</label><input id="amount" type="number" min="1" step="1" required placeholder="25000"></div><div class="field"><label>التصنيف</label><select id="category"><option>البيت</option><option>طعام</option><option>نقل</option><option>فواتير</option><option>صحة</option><option>تعليم</option><option>تسوق</option><option>راتب</option><option>عمل</option><option>أخرى</option></select></div></div><div class="field"><label>التاريخ</label><input id="entryDate" type="date" required></div><div class="modal-actions"><button class="save" type="submit">حفظ الحركة</button><button class="cancel" type="button" id="closeModal">إلغاء</button></div></form></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-(()=>{
-const $=id=>document.getElementById(id);
-const canvas=$('stars'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0;
-function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(115,Math.floor(w*h/8500))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random()*.55+.15,s:Math.random()*.18+.025}))}
-function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(190,210,255,'+p.a+')';ctx.fill()}requestAnimationFrame(draw)}
-resize();addEventListener('resize',resize,{passive:true});draw();
-function updateClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});$('year').textContent=d.getFullYear()}updateClock();setInterval(updateClock,15000);
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal,.card').forEach(el=>observer.observe(el));
-const quotes=['لا تستعجل النتيجة، الأشياء الجميلة تحتاج وقتها.','مو لازم تكون أسرع من غيرك؛ المهم ما توقف.','كل يوم عندك فرصة تبدأ بطريقة أحسن.','خلي طموحك أعلى من خوفك، وخطوتك أقوى من ترددك.','أحياناً الهدوء مو توقف… الهدوء استعداد للانطلاق.','أنت أقرب مما تتصور، بس كمّل.','لا تقارن بدايتك بمنتصف طريق شخص ثاني.','أحسن استثمار هو الوقت اللي تعطيه لنفسك.','التفاصيل الصغيرة هي اللي تصنع الفرق الكبير.'];
-let qi=0;$('newQuote').onclick=()=>{qi=(qi+1)%quotes.length;$('quote').textContent=quotes[qi];$('quoteCount').textContent='رسالة '+String(qi+1).padStart(2,'0')};
-let seconds=1500,remaining=seconds,running=false,interval=null;
-function paintTimer(){$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
-function stopTimer(){clearInterval(interval);interval=null;running=false;$('timerToggle').textContent='ابدأ'}
-$('timerToggle').onclick=()=>{if(running){stopTimer();return}running=true;$('timerToggle').textContent='إيقاف مؤقت';interval=setInterval(()=>{remaining--;paintTimer();if(remaining<=0){stopTimer();$('timerLabel').textContent='أحسنت! أخذت وقتك لنفسك 🌟';notify('اكتملت جلسة التركيز، تستاهل استراحة!')}},1000)};
-$('timerReset').onclick=()=>{stopTimer();remaining=seconds;$('timerLabel').textContent='جلسة تركيز · 25 دقيقة';paintTimer()};paintTimer();
-let toastTimer;function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
-$('surpriseBtn').onclick=()=>{const items=['اليوم فرصة جديدة، لا تضيّعها.','خذ خطوة واحدة باتجاه الشي اللي تتمناه.','المفاجأة الحقيقية؟ أنت بعدك بالبداية.','ابتسم… القادم أحلى بإذن الله.'];notify(items[Math.floor(Math.random()*items.length)]);$('surpriseBtn').textContent='✨ مرة ثانية'};
-$('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-let sound=false,audio=null;$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'♪':'♫';notify(sound?'تم تفعيل الإشارة البصرية':'تم إيقاف الإشارة')};
+(()=>{'use strict';
+const $=id=>document.getElementById(id),KEY='yomi_records_v1',BKEY='yomi_budget_v1';
+let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch{records=[]}
+let budget=Number(localStorage.getItem(BKEY)||0),filter='all';
+const money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n||0))+' د.ع';
+const today=new Date(),monthKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+$('today').textContent=today.toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});
+$('monthLabel').textContent='ملخص '+today.toLocaleDateString('ar-IQ',{month:'long',year:'numeric'});
+$('entryDate').value=new Date().toISOString().slice(0,10);
+function persist(){localStorage.setItem(KEY,JSON.stringify(records))}
+function current(){return records.filter(r=>String(r.date||'').slice(0,7)===monthKey(today))}
+function render(){const m=current(),inc=m.filter(r=>r.kind==='income').reduce((s,r)=>s+r.amount,0),out=m.filter(r=>r.kind==='expense').reduce((s,r)=>s+r.amount,0);
+$('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(out);$('balanceTotal').textContent=money(inc-out);
+$('budgetNumbers').textContent=money(out)+' / '+(budget?money(budget):'غير محدد');const pct=budget?Math.min(100,out/budget*100):0;$('budgetProgress').style.width=pct+'%';$('budgetProgress').style.background=pct>=100?'var(--red)':'linear-gradient(90deg,#7183f2,#5368e8)';
+$('budgetNote').textContent=budget?(out>budget?'تجاوزت الحد المحدد بمقدار '+money(out-budget):'باقي '+money(budget-out)+' من ميزانيتك لهذا الشهر.'):'حدد ميزانيتك الشهرية حتى تتابع صرفك.';
+renderChart();renderList()}
+function renderChart(){const months=[];for(let i=5;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1);months.push({key:monthKey(d),label:d.toLocaleDateString('ar-IQ',{month:'short'})})}
+const vals=months.map(m=>records.filter(r=>r.kind==='expense'&&String(r.date).slice(0,7)===m.key).reduce((s,r)=>s+r.amount,0)),max=Math.max(...vals,1);
+$('chart').innerHTML=months.map((m,i)=>'<div class="bar-wrap"><div class="bar" title="'+money(vals[i])+'" style="height:'+Math.max(3,vals[i]/max*100)+'%"></div><span class="bar-label">'+m.label+'</span></div>').join('')}
+function renderList(){const list=records.filter(r=>filter==='all'||r.kind===filter).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,30);if(!list.length){$('txList').innerHTML='<div class="empty">ماكو حركات لحد الآن.<br>ابدأ بإضافة أول حركة حتى تظهر هنا.</div>';return}
+$('txList').innerHTML=list.map(r=>'<div class="tx"><div class="tx-icon">'+(r.kind==='income'?'↙':'↗')+'</div><div class="tx-info"><b>'+escapeHtml(r.title)+'</b><small>'+escapeHtml(r.category)+' · '+new Date(r.date+'T12:00:00').toLocaleDateString('ar-IQ',{day:'numeric',month:'short',year:'numeric'})+'</small></div><span class="amount '+(r.kind==='income'?'in':'out')+'">'+(r.kind==='income'?'+':'−')+money(r.amount)+'</span><button class="delete" data-delete="'+r.id+'" aria-label="حذف">×</button></div>').join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let toastTimer;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function openModal(){$('modal').classList.add('show');$('title').focus()}function closeModal(){$('modal').classList.remove('show')}
+['quickAdd','mobileAdd'].forEach(id=>$(id).onclick=openModal);$('closeModal').onclick=closeModal;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+$('entryForm').onsubmit=e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0){toast('تأكد من إدخال مبلغ صحيح');return}
+records.push({id:Date.now(),kind:$('kind').value,title:$('title').value.trim(),amount,category:$('category').value,date:$('entryDate').value});persist();render();$('entryForm').reset();$('entryDate').value=new Date().toISOString().slice(0,10);closeModal();toast('انحفظت الحركة بنجاح ✓')};
+$('txList').onclick=e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(confirm('متأكد تريد تحذف هاي الحركة؟')){records=records.filter(r=>r.id!==Number(b.dataset.delete));persist();render();toast('تم حذف الحركة')}};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderList()});
+$('setBudget').onclick=()=>{const val=prompt('اكتب حد الصرف الشهري بالدينار:',budget||'');if(val===null)return;const n=Number(val);if(!Number.isFinite(n)||n<0){toast('أدخل مبلغ صحيح');return}budget=n;localStorage.setItem(BKEY,String(budget));render();toast('تم تحديث الحد الشهري')};
+$('backupBtn').onclick=()=>{const data={app:'yomi',version:1,createdAt:new Date().toISOString(),budget,records};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='yomi-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('جهزنا النسخة الاحتياطية')};
+$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='yomi'||!Array.isArray(d.records))throw Error();if(!confirm('استبدال البيانات الحالية بالنسخة المحددة؟'))return;records=d.records.filter(r=>r&&Number.isFinite(Number(r.amount))&&r.date);budget=Number(d.budget)||0;persist();localStorage.setItem(BKEY,String(budget));render();toast('تمت استعادة البيانات ✓')}catch{toast('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};
+render();
 })();
 </script>
-</body>
-</html>
+</body></html>
