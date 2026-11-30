@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1a">
+<meta name="description" content="تجربة رقمية تفاعلية بتفاصيل صُممت لتُكتشف.">
+<title>مدار — مساحة مختلفة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+:root{--bg:#080d1a;--panel:rgba(17,27,48,.72);--line:rgba(165,190,255,.13);--text:#edf3ff;--muted:#91a2c1;--a:#8b9cff;--b:#54e0cb;--gold:#f2c879;--shadow:0 24px 80px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,#5968c426,transparent 34%),radial-gradient(ellipse at 85% 35%,#2ac9b51c,transparent 32%),linear-gradient(180deg,#080d1a,#0a1121 60%,#080d1a);z-index:-3}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.4px}.brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#a3aaff,#4bdcc9);color:#081222;font-size:20px;box-shadow:0 0 28px #7d9aff55}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:2px;margin-top:-2px}
+.nav{display:flex;align-items:center;gap:25px}.nav a{color:var(--muted);text-decoration:none;font-size:13px;transition:.2s}.nav a:hover{color:white}
+.actions{display:flex;align-items:center;gap:10px}.icon-btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);width:40px;height:40px;border-radius:13px;cursor:pointer;font-size:17px;transition:.2s}.icon-btn:hover{background:#ffffff18;transform:translateY(-2px)}
+.hero{min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:66px 0 52px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#b9c8eb;border:1px solid var(--line);background:#ffffff08;padding:8px 13px;border-radius:99px;font-size:12px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--b);box-shadow:0 0 14px var(--b)}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.22;letter-spacing:-2px;margin:24px 0 18px;font-weight:700}.gradient{background:linear-gradient(100deg,#e8edff 8%,#a9b7ff 45%,#6ce3d2 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:16px;line-height:2;color:var(--muted);max-width:510px;margin:0 0 30px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:13px 21px;font:600 14px inherit;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:9px;text-decoration:none}.primary{background:linear-gradient(110deg,#a7b0ff,#62dfce);color:#091323;box-shadow:0 10px 32px #7d9aff30}.primary:hover{transform:translateY(-3px);box-shadow:0 14px 38px #7d9aff50}.secondary{background:#ffffff08;border:1px solid var(--line);color:var(--text)}.secondary:hover{background:#ffffff14;transform:translateY(-3px)}
+.visual{position:relative;min-height:410px;display:grid;place-items:center}.orbital{width:min(390px,82vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#9daeff30,transparent 35%),radial-gradient(circle,#162343 0,#101a31 48%,#0b1325 70%);border:1px solid #a4b6ff25;box-shadow:inset 0 0 80px #8ca3ff12,0 0 100px #697dff19}
+.orbital:before,.orbital:after{content:"";position:absolute;inset:8%;border:1px solid #8da4ff2c;border-radius:50%;transform:rotateX(68deg) rotate(-28deg)}.orbital:after{inset:-3%;transform:rotateX(68deg) rotate(35deg);border-color:#58dcca2b}
+.core{width:126px;height:126px;border-radius:38px;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,#a7b1ff,#5bdfd0);color:#091323;box-shadow:0 0 65px #77dcd877;animation:float 5s ease-in-out infinite;transform:rotate(-8deg)}
+@keyframes float{50%{transform:translateY(-13px) rotate(4deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:absolute;inset:18%;border:1px dashed #91aaff4a;border-radius:50%;animation:spin 45s linear infinite}.ring:before{content:"";position:absolute;width:11px;height:11px;background:var(--gold);border-radius:50%;top:14%;left:12%;box-shadow:0 0 20px var(--gold)}
+.float-card{position:absolute;padding:13px 16px;border:1px solid var(--line);border-radius:15px;background:#111d35d9;backdrop-filter:blur(16px);box-shadow:var(--shadow);font-size:12px;color:#c8d5f3}.float-card b{display:block;font-size:17px;color:white;margin-bottom:2px}.fc1{top:11%;right:-1%}.fc2{bottom:13%;left:-2%}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 20px}.section-head h2{font-size:25px;margin:0 0 5px}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,#172541bd,#0d172bbd);padding:23px;min-height:190px;transition:.28s}.card:hover{transform:translateY(-5px);border-color:#a7b4ff55;box-shadow:0 18px 55px #0004}.card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#788dff0d;left:-60px;bottom:-80px;filter:blur(3px)}
+.card-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:#a1afff18;border:1px solid #a1afff22;margin-bottom:18px}.card h3{margin:0 0 8px;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}.card .arrow{position:absolute;left:22px;top:27px;color:#93a5ff;font-size:18px}
+.interactive{margin:76px 0 70px;display:grid;grid-template-columns:1fr 1fr;gap:17px}.panel{border:1px solid var(--line);border-radius:23px;background:linear-gradient(145deg,#182642c9,#0e192dc9);padding:26px;box-shadow:var(--shadow)}.panel h2{font-size:22px;margin:0 0 8px}.panel>p{color:var(--muted);font-size:13px;margin:0 0 22px;line-height:1.8}
+.quote{min-height:130px;border-radius:17px;background:#080f20a8;border:1px solid #ffffff0b;padding:20px;display:flex;align-items:center;font-size:18px;line-height:1.9;color:#e2eaff}.quote:before{content:"“";font-family:Georgia;font-size:45px;color:var(--b);margin-left:12px}
+.quote-actions{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:var(--muted);font-size:11px}
+.timer-display{font-size:54px;letter-spacing:3px;text-align:center;font-variant-numeric:tabular-nums;margin:22px 0;color:#e9efff;font-weight:300}.timer-label{text-align:center;color:var(--muted);font-size:12px}.timer-controls{display:flex;justify-content:center;gap:9px;margin-top:20px}.timer-controls button{min-width:90px}
+footer{border-top:1px solid var(--line);padding:26px 0 36px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-brand{color:#dce5ff;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e6edff;color:#10192b;padding:11px 18px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);transition:.3s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:800px){.nav{display:none}.hero{grid-template-columns:1fr;padding:55px 0 25px;gap:5px}.hero-copy{text-align:center}.lead{margin-inline:auto}.cta-row{justify-content:center}.visual{min-height:350px}.orbital{width:310px}.fc1{right:2%}.fc2{left:2%}.grid{grid-template-columns:1fr 1fr}.interactive{grid-template-columns:1fr;margin:55px 0}.section-head{align-items:start;flex-direction:column;gap:5px}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}.top{height:70px}.brand-mark{width:34px;height:34px}.hero{min-height:auto;padding-top:48px}h1{font-size:46px}.lead{font-size:14px}.visual{min-height:310px}.orbital{width:270px}.core{width:100px;height:100px;font-size:39px;border-radius:31px}.float-card{padding:10px 12px;font-size:10px}.float-card b{font-size:15px}.grid{grid-template-columns:1fr}.card{min-height:160px}.panel{padding:21px}.timer-display{font-size:47px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas><div class="noise"></div>
+<header class="wrap top">
+ <div class="brand"><div class="brand-mark">✦</div><div>مَدار<small>BEYOND THE ORDINARY</small></div></div>
+ <nav class="nav"><a href="#start">البداية</a><a href="#discover">اكتشف</a><a href="#moments">لحظتك</a></nav>
+ <div class="actions"><button class="icon-btn" id="soundBtn" aria-label="تبديل المؤثرات" title="تبديل المؤثرات">♫</button><button class="icon-btn" id="topBtn" aria-label="إلى الأعلى" title="إلى الأعلى">↑</button></div>
+</header>
+<main class="wrap">
+ <section class="hero" id="start">
+  <div class="hero-copy reveal">
+   <div class="eyebrow"><span class="pulse"></span> مساحة صُممت لتكون مختلفة</div>
+   <h1>مو كل شيء<br><span class="gradient">ينشاف من أول مرة.</span></h1>
+   <p class="lead">خذ نفس، ابتعد شوي عن الضجيج، وخلي فضولك يقودك. هنا كل تفصيلة إلها معنى، وكل نقرة ممكن تفتح لك باب جديد.</p>
+   <div class="cta-row"><a class="btn primary" href="#discover">ابدأ الاستكشاف <span>←</span></a><button class="btn secondary" id="surpriseBtn">فاجئني ✧</button></div>
+  </div>
+  <div class="visual reveal"><div class="orbital"><div class="ring"></div><div class="core">✧</div></div><div class="float-card fc1"><b id="clock">--:--</b>وقتك الآن</div><div class="float-card fc2"><b>∞</b>مساحة بلا حدود</div></div>
+ </section>
+ <section id="discover" class="reveal">
+  <div class="section-head"><div><h2>مساحات تستحق التجربة</h2><p>اختار نقطة البداية… والباقي يجي وحده.</p></div><span class="eyebrow">01 / 03</span></div>
+  <div class="grid">
+   <article class="card"><span class="arrow">↙</span><div class="card-icon">✧</div><h3>فكرة خارج الصندوق</h3><p>غيّر زاوية النظر، يمكن الحل اللي تدور عليه كان قريب طول الوقت.</p></article>
+   <article class="card"><span class="arrow">↙</span><div class="card-icon">◈</div><h3>لحظة صفاء</h3><p>رتّب أفكارك بهدوء، وخلي ذهنك يرجع للمسار اللي تريده.</p></article>
+   <article class="card"><span class="arrow">↙</span><div class="card-icon">⌁</div><h3>تحدّي صغير</h3><p>خطوة بسيطة اليوم ممكن تصنع فرق أكبر مما تتوقع باچر.</p></article>
+  </div>
+ </section>
+ <section class="interactive reveal" id="moments">
+  <div class="panel"><h2>رسالة إلك اليوم</h2><p>كل مرة راح تحصل على عبارة مختلفة.</p><div class="quote" id="quote">البدايات الصغيرة تصنع نهايات كبيرة.</div><div class="quote-actions"><span id="quoteCount">رسالة 01</span><button class="btn secondary" id="newQuote">رسالة ثانية ↻</button></div></div>
+  <div class="panel"><h2>مساحة تركيز</h2><p>خصص دقائق لنفسك، وخلّ الباقي ينتظر.</p><div class="timer-label" id="timerLabel">جلسة تركيز · 25 دقيقة</div><div class="timer-display" id="timer">25:00</div><div class="timer-controls"><button class="btn primary" id="timerToggle">ابدأ</button><button class="btn secondary" id="timerReset">إعادة</button></div></div>
+ </section>
+</main>
+<footer class="wrap"><span class="footer-brand">✦ مَدار</span><span>صُنعت التفاصيل بحب · <span id="year"></span></span><span>كل رحلة تبدأ بخطوة.</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const canvas=$('stars'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0;
+function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(115,Math.floor(w*h/8500))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random()*.55+.15,s:Math.random()*.18+.025}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(190,210,255,'+p.a+')';ctx.fill()}requestAnimationFrame(draw)}
+resize();addEventListener('resize',resize,{passive:true});draw();
+function updateClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});$('year').textContent=d.getFullYear()}updateClock();setInterval(updateClock,15000);
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal,.card').forEach(el=>observer.observe(el));
+const quotes=['لا تستعجل النتيجة، الأشياء الجميلة تحتاج وقتها.','مو لازم تكون أسرع من غيرك؛ المهم ما توقف.','كل يوم عندك فرصة تبدأ بطريقة أحسن.','خلي طموحك أعلى من خوفك، وخطوتك أقوى من ترددك.','أحياناً الهدوء مو توقف… الهدوء استعداد للانطلاق.','أنت أقرب مما تتصور، بس كمّل.','لا تقارن بدايتك بمنتصف طريق شخص ثاني.','أحسن استثمار هو الوقت اللي تعطيه لنفسك.','التفاصيل الصغيرة هي اللي تصنع الفرق الكبير.'];
+let qi=0;$('newQuote').onclick=()=>{qi=(qi+1)%quotes.length;$('quote').textContent=quotes[qi];$('quoteCount').textContent='رسالة '+String(qi+1).padStart(2,'0')};
+let seconds=1500,remaining=seconds,running=false,interval=null;
+function paintTimer(){$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function stopTimer(){clearInterval(interval);interval=null;running=false;$('timerToggle').textContent='ابدأ'}
+$('timerToggle').onclick=()=>{if(running){stopTimer();return}running=true;$('timerToggle').textContent='إيقاف مؤقت';interval=setInterval(()=>{remaining--;paintTimer();if(remaining<=0){stopTimer();$('timerLabel').textContent='أحسنت! أخذت وقتك لنفسك 🌟';notify('اكتملت جلسة التركيز، تستاهل استراحة!')}},1000)};
+$('timerReset').onclick=()=>{stopTimer();remaining=seconds;$('timerLabel').textContent='جلسة تركيز · 25 دقيقة';paintTimer()};paintTimer();
+let toastTimer;function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+$('surpriseBtn').onclick=()=>{const items=['اليوم فرصة جديدة، لا تضيّعها.','خذ خطوة واحدة باتجاه الشي اللي تتمناه.','المفاجأة الحقيقية؟ أنت بعدك بالبداية.','ابتسم… القادم أحلى بإذن الله.'];notify(items[Math.floor(Math.random()*items.length)]);$('surpriseBtn').textContent='✨ مرة ثانية'};
+$('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+let sound=false,audio=null;$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'♪':'♫';notify(sound?'تم تفعيل الإشارة البصرية':'تم إيقاف الإشارة')};
+})();
+</script>
+</body>
+</html>
