@@ -39,7 +39,7 @@ button,input{font:inherit}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}
 <div class="metrics">
 <div class="metric"><small>الطلبات المكتملة</small><strong id="done">0 / 100</strong></div>
 <div class="metric"><small>الناجحة (HTTP 2xx/3xx)</small><strong id="success" class="good">0</strong></div>
-<div class="metric"><small>الفاشلة / المحجوبة</small><strong id="failed" class="bad">0</strong></div>
+<div class="metric"><small>الفاشلة فعلياً</small><strong id="failed" class="bad">0</strong></div><div class="metric"><small>استجابة غير مقروءة (CORS)</small><strong id="opaque">0</strong></div>
 <div class="metric"><small>متوسط زمن الاستجابة</small><strong id="average">— ms</strong></div>
 <div class="metric"><small>أسرع استجابة</small><strong id="fastest">— ms</strong></div>
 <div class="metric"><small>أبطأ استجابة</small><strong id="slowest">— ms</strong></div>
@@ -54,11 +54,11 @@ button,input{font:inherit}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-let running=false,controllers=new Set(),times=[],ok=0,fail=0,done=0,started=0;
+let running=false,controllers=new Set(),times=[],ok=0,fail=0,opaque=0,done=0,started=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function log(s){const el=$('log');el.textContent=(new Date().toLocaleTimeString('ar-IQ')+'  '+s+'\n'+el.textContent).slice(0,5000)}
 function num(id,min,max){const n=Number($(id).value);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.floor(n))):min}
-function paint(total){const pct=total?Math.round(done/total*100):0;$('done').textContent=done+' / '+total;$('success').textContent=ok;$('failed').textContent=fail;$('average').textContent=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' ms':'— ms';$('fastest').textContent=times.length?Math.round(Math.min(...times))+' ms':'— ms';$('slowest').textContent=times.length?Math.round(Math.max(...times))+' ms':'— ms';$('bar').style.width=pct+'%';$('percent').textContent=pct+'%';const recent=times.slice(-60),max=Math.max(500,...recent);const pts=recent.map((v,i)=>{const x=recent.length<2?300:i/(recent.length-1)*600;const y=105-(v/max)*95;return x.toFixed(1)+','+Math.max(5,y).toFixed(1)});$('plot').setAttribute('points',pts.length?pts.join(' '):'0,105 600,105')}
+function paint(total){const pct=total?Math.round(done/total*100):0;$('done').textContent=done+' / '+total;$('success').textContent=ok;$('failed').textContent=fail;$('opaque').textContent=opaque;$('average').textContent=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' ms':'— ms';$('fastest').textContent=times.length?Math.round(Math.min(...times))+' ms':'— ms';$('slowest').textContent=times.length?Math.round(Math.max(...times))+' ms':'— ms';$('bar').style.width=pct+'%';$('percent').textContent=pct+'%';const recent=times.slice(-60),max=Math.max(500,...recent);const pts=recent.map((v,i)=>{const x=recent.length<2?300:i/(recent.length-1)*600;const y=105-(v/max)*95;return x.toFixed(1)+','+Math.max(5,y).toFixed(1)});$('plot').setAttribute('points',pts.length?pts.join(' '):'0,105 600,105')}
 function setBusy(v){running=v;$('start').disabled=v;$('stop').disabled=!v;$('target').disabled=v;$('total').disabled=v;$('workers').disabled=v;$('permission').disabled=v}
 $('total').addEventListener('input',()=>{$('totalVal').textContent=num('total',1,300)});$('workers').addEventListener('input',()=>{$('workersVal').textContent=num('workers',1,5)});
 $('stop').onclick=()=>{if(!running)return;running=false;for(const c of controllers)c.abort();controllers.clear();$('state').textContent='جارٍ إيقاف الاختبار…';log('STOP requested by user')};
@@ -70,7 +70,7 @@ $('start').onclick=async()=>{
  if(url.username||url.password){alert('احذف اسم المستخدم وكلمة المرور من الرابط.');return}
  const total=num('total',1,300),workers=num('workers',1,5);
  $('total').value=total;$('workers').value=workers;$('totalVal').textContent=total;$('workersVal').textContent=workers;
- times=[];ok=0;fail=0;done=0;started=performance.now();$('log').textContent='';$('summary').textContent='الاختبار جارٍ. الأرقام تتحدث مع كل طلب.';$('state').textContent='الاختبار جارٍ';paint(total);setBusy(true);log('Starting '+total+' GET requests; concurrency '+workers+'; max 5 starts/sec');
+ times=[];ok=0;fail=0;opaque=0;done=0;started=performance.now();$('log').textContent='';$('summary').textContent='الاختبار جارٍ. الأرقام تتحدث مع كل طلب.';$('state').textContent='الاختبار جارٍ';paint(total);setBusy(true);log('Starting '+total+' GET requests; concurrency '+workers+'; max 5 starts/sec');
  let next=0,nextLaunch=0,stopReason='';
  async function worker(){
   while(running){
@@ -79,8 +79,12 @@ $('start').onclick=async()=>{
    if(wait)await sleep(wait);if(!running)return;
    const controller=new AbortController();controllers.add(controller);const t=performance.now();
    try{
-    const response=await fetch(url.href,{method:'GET',mode:'cors',cache:'no-store',redirect:'follow',signal:controller.signal});
-    const ms=performance.now()-t;times.push(ms);if(response.status>=200&&response.status<400){ok++;log('#'+(i+1)+' HTTP '+response.status+' '+Math.round(ms)+'ms')}else{fail++;log('#'+(i+1)+' HTTP '+response.status+' '+Math.round(ms)+'ms')}
+    const crossOrigin=url.origin!==location.origin;
+    const response=await fetch(url.href,{method:'GET',mode:crossOrigin?'no-cors':'cors',cache:'no-store',redirect:'follow',signal:controller.signal});
+    const ms=performance.now()-t;times.push(ms);
+    if(response.type==='opaque'){opaque++;log('#'+(i+1)+' استجابة غير مقروءة بسبب سياسة المتصفح (تم قياس الزمن) '+Math.round(ms)+'ms')}
+    else if(response.status>=200&&response.status<400){ok++;log('#'+(i+1)+' HTTP '+response.status+' '+Math.round(ms)+'ms')}
+    else{fail++;log('#'+(i+1)+' HTTP '+response.status+' '+Math.round(ms)+'ms')}
     if(response.body)response.body.cancel().catch(()=>{});
    }catch(err){if(err.name!=='AbortError'){fail++;log('#'+(i+1)+' '+(err.name==='TypeError'?'CORS / network error':err.message))}}
    finally{controllers.delete(controller);if(!controller.signal.aborted)done++;paint(total)}
@@ -89,8 +93,8 @@ $('start').onclick=async()=>{
  }
  await Promise.all(Array.from({length:workers},()=>worker()));
  const elapsed=(performance.now()-started)/1000;setBusy(false);
- $('state').textContent=stopReason?'توقف للحماية':(done===total?'اكتمل الاختبار':'تم الإيقاف');$('summary').textContent=(stopReason?stopReason+' ':'')+'النتيجة: '+ok+' ناجح، '+fail+' فاشل/محجوب، '+done+' مكتمل خلال '+elapsed.toFixed(1)+' ثانية. '+(fail?'قد تكون بعض الإخفاقات بسبب CORS أو الشبكة، وليست دليلاً مؤكداً على تعطل الموقع.':'لم تظهر أخطاء في هذا الاختبار المحدود.');
- log('Finished. completed='+done+' success='+ok+' failed='+fail+' duration='+elapsed.toFixed(1)+'s');
+ $('state').textContent=stopReason?'توقف للحماية':(done===total?'اكتمل الاختبار':'تم الإيقاف');$('summary').textContent=(stopReason?stopReason+' ':'')+'النتيجة: '+ok+' استجابة HTTP مقروءة، '+opaque+' استجابة غير مقروءة (CORS)، '+fail+' فشل اتصال/HTTP، '+done+' مكتمل خلال '+elapsed.toFixed(1)+' ثانية. الاستجابة غير المقروءة لا تكشف رمز HTTP، لكنها تسمح بقياس الزمن فقط.';
+ log('Finished. completed='+done+' readable='+ok+' opaque='+opaque+' failed='+fail+' duration='+elapsed.toFixed(1)+'s');
 };
 })();
 </script>
