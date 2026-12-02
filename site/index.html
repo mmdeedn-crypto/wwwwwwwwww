@@ -330,6 +330,12 @@ function render(){
  $('library').innerHTML=drafts.map(d=>'<article class="trend"><div class="trendicon">🎬</div><div><h3>'+esc(d.title)+'</h3><p>'+esc(d.languageLabel)+' · '+d.duration+' ثانية · '+new Date(d.updated).toLocaleDateString('ar-IQ')+'</p></div><button class="tag" data-open="'+esc(d.id)+'">فتح المسودة</button></article>').join('');
  $('library').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDraft(b.dataset.open));
 }
+function makeLocalScript(p){
+ const hook=p.language==='en'?'Here is the key idea: '+p.topic+'.':'خل نبدأ بسؤال مهم: '+p.topic+'؟';
+ const body=p.language==='en'?'Explain the main idea in simple terms. Give one practical example, then explain why it matters to the viewer. Verify every factual claim with reliable sources before publishing.':'اشرح الفكرة الأساسية بكلام بسيط ومباشر. وضّح شنو أهميتها للمشاهد، وقدّم مثالاً عملياً يساعد على فهمها. لا تضيف أرقام أو ادعاءات قبل التحقق منها بمصادر موثوقة.';
+ const ending=p.language==='en'?'What do you think? Follow for more useful videos.':'شنو رأيكم؟ اكتبولنا بالتعليقات، وتابعونا للمزيد من المعلومات المفيدة.';
+ return hook+'\\n\\n'+body+'\\n\\n'+ending+'\\n\\n[ملاحظة تحريرية: هذه مسودة محلية وليست توليداً بالذكاء الاصطناعي. أضف المصادر وتحقق من المعلومات قبل النشر.]';
+}
 function categoryFor(title){
  const t=String(title||'').toLowerCase();
  if(/ذكاء اصطناعي|تقنية|تكنولوجيا|هاتف|آيفون|ابل|جوجل|مايكروسوفت|برمجة|سيبراني|cyber|ai |iphone|google|tech|software/.test(t))return 'tech';
@@ -357,7 +363,15 @@ $('makeDraft').onclick=async()=>{
   const langLabel=payload.language==='ar-IQ'?'عراقي':payload.language==='ar'?'عربي فصيح':'English';
   const d={id:String(Date.now()),title:data.title||topic,script:data.script,duration:payload.duration,style:payload.style,audience:payload.audience,languageLabel:langLabel,updated:Date.now(),provider:data.provider||'AI'};
   drafts.unshift(d);persist();hide('createModal');openDraft(d.id);toast('تم إنشاء السيناريو وحفظ المسودة');
- }catch(error){toast(error.message||'تعذر الاتصال بخادم الذكاء الاصطناعي')}
+ }catch(error){
+  const msg=String(error?.message||'');
+  if(/Failed to fetch|NetworkError|Unexpected token|JSON|404/i.test(msg)){
+   const langLabel=payload.language==='ar-IQ'?'عراقي':payload.language==='ar'?'عربي فصيح':'English';
+   const d={id:String(Date.now()),title:payload.topic,script:makeLocalScript(payload),duration:payload.duration,style:payload.style,audience:payload.audience,languageLabel:langLabel,updated:Date.now(),provider:'Local draft'};
+   drafts.unshift(d);persist();hide('createModal');openDraft(d.id);
+   toast('أنشأنا مسودة محلية؛ خادم AI غير منشور على هذا الرابط');
+  }else toast(msg||'تعذر الاتصال بخادم الذكاء الاصطناعي');
+ }
  finally{button.disabled=false;button.textContent='إنشاء السيناريو بالذكاء الاصطناعي'}
 };
 async function loadLiveTrends(){
@@ -372,7 +386,18 @@ async function loadLiveTrends(){
    const news=(item.news||[]).filter(n=>n.title).slice(0,2).map(n=>'<a class="muted" style="display:block;margin-top:5px;text-decoration:none" href="'+esc(/^https?:\/\//i.test(n.url||'')?n.url:'#')+'" target="_blank" rel="noopener">'+esc(n.title)+(n.source?' · '+esc(n.source):'')+'</a>').join('');
    return '<article class="trend" data-category="'+categoryFor(item.title)+'"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p>'+news+'</div><div class="trendActions"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
   }).join('');attachTrendActions();
- }catch(error){host.innerHTML='<div class="empty">تعذر جلب الترندات المباشرة حالياً.<br>'+esc(error.message)+'<br><button class="ghost" id="retryTrends">إعادة المحاولة</button></div>';$('retryTrends').onclick=loadLiveTrends}
+ }catch(error){
+  const ideas=[
+   ['كيف تكشف الأخبار المزيفة قبل مشاركتها؟','learn','🧠'],
+   ['أدوات AI تختصر وقت الدراسة والعمل','tech','🤖'],
+   ['لماذا يتغير الطقس بسرعة؟','science','🌦️'],
+   ['عادة يومية تحسن التركيز','life','🎯'],
+   ['كيف تحمي حساباتك من التصيد؟','tech','🛡️'],
+   ['حقائق علمية نستخدمها كل يوم','science','🔬']
+  ];
+  host.innerHTML='<div class="notice">اقتراحات أفكار عامة — ليست ترندات لحظية. يتطلب جلب الترندات الحية نشر خادم Netlify.</div>'+ideas.map(x=>'<article class="trend" data-category="'+x[1]+'"><div class="trendicon">'+x[2]+'</div><div><h3>'+x[0]+'</h3><p>فكرة مقترحة · تحقق من الطلب والمصادر قبل النشر</p></div><button class="tag" data-use-trend="'+x[0]+'">استخدم الفكرة</button></article>').join('');
+  attachTrendActions();$('ideasCount').textContent='6';
+ }
 }
 function openDraft(id){
  const d=drafts.find(x=>x.id===id);if(!d)return;activeId=id;
