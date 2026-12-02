@@ -180,7 +180,7 @@ body{
 </style>
 </head>
 <body>
-<header class="shell top"><div class="brand"><div class="logo">✦</div><div>TREND AI STUDIO<small>DISCOVER · CREATE · PUBLISH</small></div></div><div class="topright"><span class="status">● نسخة أولية · الربط قيد الإعداد</span><div class="avatar">A</div></div></header>
+<header class="shell top"><div class="brand"><div class="logo">✦</div><div>TREND AI STUDIO<small>DISCOVER · CREATE · PUBLISH</small></div></div><div class="topright"><span class="status" id="statusBadge">● جارٍ فحص الخدمات...</span><div class="avatar">A</div></div></header>
 <section class="shell hero"><div><div class="eyebrow">YOUR AI CONTENT WORKSPACE</div><h1>من الفكرة إلى الفيديو 🎬</h1><p>اكتشف المواضيع التي تستحق التغطية، جهّز السيناريو، ثم حوّله إلى فيديو قصير جاهز للنشر.</p></div><button class="primary" id="newVideo">＋ إنشاء فيديو جديد</button></section>
 <section class="shell gridstats">
 <div class="stat"><small>أفكار محفوظة</small><strong id="ideasCount">0</strong><em>في مكتبتك</em></div>
@@ -218,7 +218,7 @@ body{
 <div class="field"><label>ملاحظات إضافية (اختياري)</label><input id="notes" placeholder="مصادر تريد الاعتماد عليها أو نقاط محددة"></div>
 <div class="notice">سيتم إرسال الموضوع إلى خادم المنصة لتوليد سيناريو قصير. مفاتيح الخدمات لا تظهر في المتصفح.</div>
 <div class="actions"><button class="primary" id="makeDraft">إنشاء السيناريو بالذكاء الاصطناعي</button><button class="ghost" id="cancelCreate">إلغاء</button></div></div></div>
-<div class="modalback" id="scriptModal"><div class="modal"><div class="panelhead"><div><h2>محرر السيناريو</h2><p>راجع النص وعدّله قبل مرحلة الإنتاج.</p></div><button class="ghost" id="closeScript">✕</button></div><div class="field"><label>عنوان الفيديو</label><input id="scriptTitle"></div><div class="field"><label>السيناريو</label><textarea id="scriptText"></textarea></div><div class="actions"><button class="primary" id="saveScript">حفظ المسودة</button><button class="ghost" id="copyScript">نسخ النص</button></div><div class="notice">هذه مسودة أولية مولدة بقالب داخل المتصفح، وليست بحثاً موثقاً أو نصاً مولداً من نموذج AI متصل. تحقق من الحقائق والمصادر قبل النشر.</div></div></div>
+<div class="modalback" id="scriptModal"><div class="modal"><div class="panelhead"><div><h2>محرر السيناريو</h2><p>راجع النص وعدّله قبل مرحلة الإنتاج.</p></div><button class="ghost" id="closeScript">✕</button></div><div class="field"><label>عنوان الفيديو</label><input id="scriptTitle"></div><div class="field"><label>السيناريو</label><textarea id="scriptText"></textarea></div><div class="actions"><button class="primary" id="saveScript">حفظ المسودة</button><button class="ghost" id="copyScript">نسخ النص</button></div><div class="notice">السيناريو مولد بالذكاء الاصطناعي. راجع الحقائق والأرقام والمصادر قبل النشر، لأن التوليد لا يضمن صحة كل معلومة.</div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (()=>{'use strict';
@@ -277,8 +277,24 @@ async function loadLiveTrends(){
 function openDraft(id){const d=drafts.find(x=>x.id===id);if(!d)return;activeId=id;$('scriptTitle').value=d.title;$('scriptText').value=d.script;show('scriptModal')}
 $('saveScript').onclick=()=>{const d=drafts.find(x=>x.id===activeId);if(!d)return;d.title=$('scriptTitle').value.trim()||'فيديو بدون عنوان';d.script=$('scriptText').value;d.updated=Date.now();persist();hide('scriptModal');toast('تم حفظ التعديلات')};
 $('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText($('scriptText').value);toast('تم نسخ السيناريو')}catch{ $('scriptText').select();document.execCommand('copy');toast('تم نسخ السيناريو') }};
-$('settingsBtn').onclick=()=>toast('الربط القادم: مصادر الترند + AI + الصوت + محرك فيديو');
+$('settingsBtn').onclick=async()=>{
+  try{
+    const response=await fetch('/.netlify/functions/health');
+    const data=await response.json();
+    const ai=data.integrations?.script_generation==='configured'?'السيناريو: جاهز':'السيناريو: يحتاج مفاتيح API';
+    const trends=data.integrations?.trends?'الترندات: Google Trends':'الترندات: غير متاحة';
+    toast(ai+' · '+trends+' · الصوت والمونتاج قيد الإعداد');
+  }catch{toast('هذه نسخة معاينة؛ يلزم نشر Backend على Netlify لتفعيل الخدمات');}
+};
+async function checkHealth(){
+  try{
+    const response=await fetch('/.netlify/functions/health');
+    const data=await response.json();
+    $('statusBadge').textContent=data.integrations?.script_generation==='configured'?'● الذكاء الاصطناعي جاهز':'● الخادم متصل · المفاتيح ناقصة';
+  }catch{$('statusBadge').textContent='● نسخة المعاينة';}
+}
 render();
+checkHealth();
 loadLiveTrends();
 })();
 </script>
