@@ -262,7 +262,7 @@ async function loadLiveTrends(){
     $('ideasCount').textContent=items.length;
     if(!items.length){host.innerHTML='<div class="empty">لم تصل ترندات حالياً من المصدر. حاول التحديث بعد قليل.</div>';return;}
     host.innerHTML=items.map((item,i)=>{
-      const link=/^https:\\/\\//i.test(item.link||'')?item.link:'https://trends.google.com/trending?geo=IQ';
+      const link=/^https:\/\//i.test(item.link||'')?item.link:'https://trends.google.com/trending?geo=IQ';
       const news=(item.news||[]).filter(n=>n.title).slice(0,2).map(n=>{
         const url=/^https?:\/\//i.test(n.url||'')?n.url:'';
         return '<a class="muted" style="display:block;margin-top:5px;text-decoration:none" '+(url?'href="'+esc(url)+'" target="_blank" rel="noopener"':'')+'>'+esc(n.title)+(n.source?' · '+esc(n.source):'')+'</a>';
@@ -282,9 +282,9 @@ function openDraft(id){const d=drafts.find(x=>x.id===id);if(!d)return;activeId=i
 $('saveScript').onclick=()=>{const d=drafts.find(x=>x.id===activeId);if(!d)return;d.title=$('scriptTitle').value.trim()||'فيديو بدون عنوان';d.script=$('scriptText').value;d.updated=Date.now();persist();hide('scriptModal');toast('تم حفظ التعديلات')};
 $('downloadScript').onclick=()=>{
   const title=$('scriptTitle').value.trim()||'TREND-AI-SCRIPT';
-  const body=title+'\\n\\n'+$('scriptText').value+'\\n\\n— TREND AI STUDIO';
+  const body=title+'\n\n'+$('scriptText').value+'\n\n— TREND AI STUDIO';
   const blob=new Blob([body],{type:'text/plain;charset=utf-8'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=title.replace(/[^\\p{L}\\p{N}\\-_ ]/gu,'').slice(0,60)+'.txt';a.click();URL.revokeObjectURL(url);
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=title+'.txt';a.click();URL.revokeObjectURL(url);
 };
 $('deleteScript').onclick=()=>{
   if(!activeId)return;
