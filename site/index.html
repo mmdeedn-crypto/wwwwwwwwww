@@ -211,13 +211,13 @@ body{
 </aside>
 </main>
 <footer class="shell footer">TREND AI STUDIO · Built for creators · Ali Al-Mamoori</footer>
-<div class="modalback" id="createModal"><div class="modal"><div class="panelhead"><div><h2>إنشاء مشروع فيديو جديد</h2><p>جهّز فكرة الفيديو وسيناريو أولي قابل للتعديل.</p></div><button class="ghost" id="closeModal">✕</button></div>
+<div class="modalback" id="createModal"><div class="modal"><div class="panelhead"><div><h2>إنشاء مشروع فيديو جديد</h2><p>أنشئ سيناريو Shorts فعلياً بالذكاء الاصطناعي من موضوعك.</p></div><button class="ghost" id="closeModal">✕</button></div>
 <div class="field"><label>موضوع الفيديو</label><input id="topic" placeholder="مثلاً: 5 أخطاء يقع بها المبتدئون في الأمن السيبراني"></div>
 <div class="two"><div class="field"><label>لغة الفيديو</label><select id="language"><option value="ar-IQ">العربية – اللهجة العراقية</option><option value="ar">العربية الفصحى</option><option value="en">English</option></select></div><div class="field"><label>مدة الفيديو</label><select id="duration"><option value="30">30 ثانية</option><option value="45" selected>45 ثانية</option><option value="60">60 ثانية</option></select></div></div>
 <div class="two"><div class="field"><label>أسلوب التقديم</label><select id="style"><option>مشوق وسريع</option><option>تعليمي مبسط</option><option>قصة قصيرة</option><option>معلومات وحقائق</option></select></div><div class="field"><label>الجمهور</label><select id="audience"><option>عام</option><option>شباب</option><option>طلاب</option><option>مهتمون بالتقنية</option></select></div></div>
 <div class="field"><label>ملاحظات إضافية (اختياري)</label><input id="notes" placeholder="مصادر تريد الاعتماد عليها أو نقاط محددة"></div>
-<div class="notice">سيتم حفظ المشروع كمسودة محلية في هذه النسخة. توليد الصوت والمونتاج والتصدير الحقيقي لن يعمل قبل ربط مفاتيح الخدمات بالخادم.</div>
-<div class="actions"><button class="primary" id="makeDraft">إنشاء السيناريو الأولي</button><button class="ghost" id="cancelCreate">إلغاء</button></div></div></div>
+<div class="notice">سيتم إرسال الموضوع إلى خادم المنصة لتوليد سيناريو قصير. مفاتيح الخدمات لا تظهر في المتصفح.</div>
+<div class="actions"><button class="primary" id="makeDraft">إنشاء السيناريو بالذكاء الاصطناعي</button><button class="ghost" id="cancelCreate">إلغاء</button></div></div></div>
 <div class="modalback" id="scriptModal"><div class="modal"><div class="panelhead"><div><h2>محرر السيناريو</h2><p>راجع النص وعدّله قبل مرحلة الإنتاج.</p></div><button class="ghost" id="closeScript">✕</button></div><div class="field"><label>عنوان الفيديو</label><input id="scriptTitle"></div><div class="field"><label>السيناريو</label><textarea id="scriptText"></textarea></div><div class="actions"><button class="primary" id="saveScript">حفظ المسودة</button><button class="ghost" id="copyScript">نسخ النص</button></div><div class="notice">هذه مسودة أولية مولدة بقالب داخل المتصفح، وليست بحثاً موثقاً أو نصاً مولداً من نموذج AI متصل. تحقق من الحقائق والمصادر قبل النشر.</div></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -230,7 +230,27 @@ function render(){$('ideasCount').textContent='4';$('draftCount').textContent=dr
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.trend').forEach(t=>t.classList.toggle('hidden',b.dataset.filter!=='all'&&t.dataset.category!==b.dataset.filter))});
 $('newVideo').onclick=()=>show('createModal');$('closeModal').onclick=$('cancelCreate').onclick=()=>hide('createModal');$('closeScript').onclick=()=>hide('scriptModal');
-$('makeDraft').onclick=()=>{const topic=$('topic').value.trim();if(!topic){toast('اكتب موضوع الفيديو أولاً');$('topic').focus();return}const lang=$('language').value,duration=$('duration').value,style=$('style').value,audience=$('audience').value,notes=$('notes').value.trim();const langLabel=lang==='ar-IQ'?'عراقي':lang==='ar'?'عربي فصيح':'English';const title=topic;const intro=lang==='en'?'Here is something you should know about '+topic+'.':'تدري شنو المثير بالموضوع؟ '+topic+'؟';const body=lang==='en'?'Let us break it down simply. First, understand the main idea. Then look at a practical example and how it can affect your daily life. Always check reliable sources before accepting or sharing information.':'خل نوضح الموضوع بطريقة بسيطة. بالبداية، لازم نفهم الفكرة الأساسية وشنو سبب أهميتها. بعدين نشوف مثال عملي يوضح الصورة، وشنو الفائدة اللي ممكن نطلع بيها بحياتنا اليومية. والأهم، لا تعتمد على أي معلومة قبل ما تتأكد من مصدر موثوق.';const ending=lang==='en'?'Follow for more useful short videos.':'إذا استفدت من المعلومة، تابعنا حتى توصلك فيديوهات أكثر، واكتب رأيك بالتعليقات.';const script=[intro,'',body,'',notes?'ملاحظة من صاحب المشروع: '+notes:'','',ending].filter(Boolean).join('\n');const d={id:String(Date.now()),title,script,duration,style,audience,languageLabel:langLabel,updated:Date.now()};drafts.unshift(d);persist();hide('createModal');openDraft(d.id);toast('تم إنشاء المسودة وحفظها على هذا الجهاز')};
+$('makeDraft').onclick=async()=>{
+  const topic=$('topic').value.trim();
+  if(!topic){toast('اكتب موضوع الفيديو أولاً');$('topic').focus();return;}
+  const payload={
+    topic,language:$('language').value,duration:Number($('duration').value),
+    style:$('style').value,audience:$('audience').value,notes:$('notes').value.trim()
+  };
+  const button=$('makeDraft');button.disabled=true;button.textContent='جاري كتابة السيناريو بالذكاء الاصطناعي...';
+  try{
+    const response=await fetch('/.netlify/functions/generate-script',{
+      method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(payload)
+    });
+    const data=await response.json();
+    if(!response.ok||!data.ok) throw new Error(data.error||'تعذر توليد السيناريو');
+    const langLabel=payload.language==='ar-IQ'?'عراقي':payload.language==='ar'?'عربي فصيح':'English';
+    const d={id:String(Date.now()),title:data.title||topic,script:data.script,duration:payload.duration,style:payload.style,audience:payload.audience,languageLabel:langLabel,updated:Date.now(),provider:data.provider||'AI'};
+    drafts.unshift(d);persist();hide('createModal');openDraft(d.id);toast('تم إنشاء سيناريو بالذكاء الاصطناعي وحفظه');
+  }catch(error){
+    toast(error.message.includes('API')?'أضف مفاتيح API إلى إعدادات Netlify أولاً':error.message);
+  }finally{button.disabled=false;button.textContent='إنشاء السيناريو بالذكاء الاصطناعي';}
+};
 
 async function loadLiveTrends(){
   const host=$('trendList');
