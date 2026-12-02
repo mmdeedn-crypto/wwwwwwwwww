@@ -42,7 +42,7 @@ export default async (request) => {
         method: "POST",
         headers: { "authorization": "Bearer " + openaiKey, "content-type": "application/json" },
         body: JSON.stringify({
-          model: "gpt-6-luna",
+          model: "gpt-4o-mini",
           temperature: 0.75,
           response_format: { type: "json_object" },
           messages: [
