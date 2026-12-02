@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="#f5f7fc">
 <meta name="description" content="TREND AI STUDIO - اكتشاف أفكار المحتوى وصناعة الفيديوهات القصيرة">
 <title>TREND AI STUDIO</title>
 <style>
@@ -186,7 +186,7 @@ body{
 <div class="stat"><small>أفكار محفوظة</small><strong id="ideasCount">0</strong><em>في مكتبتك</em></div>
 <div class="stat"><small>مسودات الفيديو</small><strong id="draftCount">0</strong><em>قابلة للتعديل</em></div>
 <div class="stat"><small>مدة الفيديو المستهدفة</small><strong>30–60<em>ث</em></strong></div>
-<div class="stat"><small>حالة خدمات الإنتاج</small><strong style="font-size:17px;color:var(--yellow)">تحتاج ربط</strong><em>API</em></div>
+<div class="stat"><small>حالة خدمات الإنتاج</small><strong id="serviceState" style="font-size:17px;color:var(--yellow)">قيد الفحص</strong><em id="serviceDetail">الخدمات</em></div>
 </section>
 <main class="shell main">
 <div>
@@ -218,7 +218,7 @@ body{
 <div class="field"><label>ملاحظات إضافية (اختياري)</label><input id="notes" placeholder="مصادر تريد الاعتماد عليها أو نقاط محددة"></div>
 <div class="notice">سيتم إرسال الموضوع إلى خادم المنصة لتوليد سيناريو قصير. مفاتيح الخدمات لا تظهر في المتصفح.</div>
 <div class="actions"><button class="primary" id="makeDraft">إنشاء السيناريو بالذكاء الاصطناعي</button><button class="ghost" id="cancelCreate">إلغاء</button></div></div></div>
-<div class="modalback" id="scriptModal"><div class="modal"><div class="panelhead"><div><h2>محرر السيناريو</h2><p>راجع النص وعدّله قبل مرحلة الإنتاج.</p></div><button class="ghost" id="closeScript">✕</button></div><div class="field"><label>عنوان الفيديو</label><input id="scriptTitle"></div><div class="field"><label>السيناريو</label><textarea id="scriptText"></textarea></div><div class="actions"><button class="primary" id="saveScript">حفظ المسودة</button><button class="ghost" id="copyScript">نسخ النص</button></div><div class="notice">السيناريو مولد بالذكاء الاصطناعي. راجع الحقائق والأرقام والمصادر قبل النشر، لأن التوليد لا يضمن صحة كل معلومة.</div></div></div>
+<div class="modalback" id="scriptModal"><div class="modal"><div class="panelhead"><div><h2>محرر السيناريو</h2><p>راجع النص وعدّله قبل مرحلة الإنتاج.</p></div><button class="ghost" id="closeScript">✕</button></div><div class="field"><label>عنوان الفيديو</label><input id="scriptTitle"></div><div class="field"><label>السيناريو</label><textarea id="scriptText"></textarea></div><div class="actions"><button class="primary" id="saveScript">حفظ المسودة</button><button class="ghost" id="downloadScript">تنزيل TXT</button><button class="ghost" id="copyScript">نسخ النص</button><button class="ghost" id="deleteScript">حذف المسودة</button></div><div class="notice">السيناريو مولد بالذكاء الاصطناعي. راجع الحقائق والأرقام والمصادر قبل النشر، لأن التوليد لا يضمن صحة كل معلومة.</div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (()=>{'use strict';
@@ -263,7 +263,11 @@ async function loadLiveTrends(){
     if(!items.length){host.innerHTML='<div class="empty">لم تصل ترندات حالياً من المصدر. حاول التحديث بعد قليل.</div>';return;}
     host.innerHTML=items.map((item,i)=>{
       const link=/^https:\\/\\//i.test(item.link||'')?item.link:'https://trends.google.com/trending?geo=IQ';
-      return '<article class="trend" data-category="all"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
+      const news=(item.news||[]).filter(n=>n.title).slice(0,2).map(n=>{
+        const url=/^https?:\/\//i.test(n.url||'')?n.url:'';
+        return '<a class="muted" style="display:block;margin-top:5px;text-decoration:none" '+(url?'href="'+esc(url)+'" target="_blank" rel="noopener"':'')+'>'+esc(n.title)+(n.source?' · '+esc(n.source):'')+'</a>';
+      }).join('');
+      return '<article class="trend" data-category="all"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p>'+news+'</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
     }).join('');
     host.querySelectorAll('[data-use-trend]').forEach(btn=>btn.addEventListener('click',()=>{
       $('topic').value=btn.getAttribute('data-use-trend');show('createModal');
@@ -276,6 +280,17 @@ async function loadLiveTrends(){
 
 function openDraft(id){const d=drafts.find(x=>x.id===id);if(!d)return;activeId=id;$('scriptTitle').value=d.title;$('scriptText').value=d.script;show('scriptModal')}
 $('saveScript').onclick=()=>{const d=drafts.find(x=>x.id===activeId);if(!d)return;d.title=$('scriptTitle').value.trim()||'فيديو بدون عنوان';d.script=$('scriptText').value;d.updated=Date.now();persist();hide('scriptModal');toast('تم حفظ التعديلات')};
+$('downloadScript').onclick=()=>{
+  const title=$('scriptTitle').value.trim()||'TREND-AI-SCRIPT';
+  const body=title+'\\n\\n'+$('scriptText').value+'\\n\\n— TREND AI STUDIO';
+  const blob=new Blob([body],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=title.replace(/[^\\p{L}\\p{N}\\-_ ]/gu,'').slice(0,60)+'.txt';a.click();URL.revokeObjectURL(url);
+};
+$('deleteScript').onclick=()=>{
+  if(!activeId)return;
+  if(!confirm('متأكد تريد حذف هذه المسودة؟'))return;
+  drafts=drafts.filter(x=>x.id!==activeId);activeId=null;persist();hide('scriptModal');toast('تم حذف المسودة');
+};
 $('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText($('scriptText').value);toast('تم نسخ السيناريو')}catch{ $('scriptText').select();document.execCommand('copy');toast('تم نسخ السيناريو') }};
 $('settingsBtn').onclick=async()=>{
   try{
@@ -290,7 +305,16 @@ async function checkHealth(){
   try{
     const response=await fetch('/.netlify/functions/health');
     const data=await response.json();
-    $('statusBadge').textContent=data.integrations?.script_generation==='configured'?'● الذكاء الاصطناعي جاهز':'● الخادم متصل · المفاتيح ناقصة';
+    const ready=data.integrations?.script_generation==='configured';
+    $('statusBadge').textContent=ready?'● الذكاء الاصطناعي جاهز':'● الخادم متصل · المفاتيح ناقصة';
+    $('serviceState').textContent=ready?'جاهز':'يحتاج إعداد';
+    $('serviceState').style.color=ready?'var(--green)':'var(--yellow)';
+    $('serviceDetail').textContent=ready?'AI متصل':'API';
+    document.querySelectorAll('.pipeline .step').forEach((step,index)=>{
+      const label=step.querySelector('.pending');
+      if(index===0){label.textContent='متصل';label.style.color='var(--green)';}
+      if(index===1){label.textContent=ready?'متصل':'بانتظار المفاتيح';label.style.color=ready?'var(--green)':'var(--yellow)';}
+    });
   }catch{$('statusBadge').textContent='● نسخة المعاينة';}
 }
 render();
