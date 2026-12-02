@@ -24,13 +24,7 @@
 <main class="shell main">
 <div>
 <section class="panel"><div class="panelhead"><h2>🔥 رادار الأفكار والترندات</h2><span class="muted">جميع المجالات</span></div><div class="tabs"><button class="tab active" data-filter="all">الكل</button><button class="tab" data-filter="tech">تقنية</button><button class="tab" data-filter="life">حياة ومجتمع</button><button class="tab" data-filter="learn">تعليم</button><button class="tab" data-filter="science">علوم</button></div>
-<div class="notice">هذه أمثلة توضيحية لواجهة الرادار وليست ترندات مباشرة. تفعيل الاكتشاف الحقيقي يحتاج ربط مصادر بيانات واتجاهات بحث بمفتاح API أو خدمة خلفية.</div>
-<div class="trendlist" id="trendList">
-<article class="trend" data-category="tech"><div class="trendicon">🤖</div><div><h3>كيف تغيّر أدوات الذكاء الاصطناعي طريقة الدراسة؟</h3><p>تقنية · فكرة قابلة للشرح بمثال عملي خلال 45 ثانية</p></div><span class="score">فرصة محتوى</span></article>
-<article class="trend" data-category="life"><div class="trendicon">🧠</div><div><h3>لماذا نؤجل المهام رغم معرفتنا بأهميتها؟</h3><p>حياة ومجتمع · سؤال قريب من تجربة الجمهور</p></div><span class="score">فرصة محتوى</span></article>
-<article class="trend" data-category="learn"><div class="trendicon">📚</div><div><h3>معلومة خاطئة شائعة وكيف نتحقق منها</h3><p>تعليم · صيغة تصحيح معلومة مع مصدر موثوق</p></div><span class="score">فرصة محتوى</span></article>
-<article class="trend" data-category="science"><div class="trendicon">🌌</div><div><h3>ماذا يحدث لجسم الإنسان عند قلة النوم؟</h3><p>علوم · موضوع تثقيفي يحتاج مراجعة مصادر صحية</p></div><span class="score">فرصة محتوى</span></article>
-</div></section>
+<div class="notice">الترندات هنا تُجلب مباشرة من Google Trends للعراق. يتم تحديث البيانات دورياً، وقد يتعذر المصدر أحياناً.</div><div class="trendlist" id="trendList"><div class="empty">جارٍ جلب الترندات الحقيقية...</div></div></section>
 <section class="panel"><div class="panelhead"><h2>🗂️ مكتبة المحتوى</h2><span class="muted" id="libraryLabel">آخر أعمالك</span></div><div id="library" class="empty">لم تنشئ أي مسودات بعد.<br>ابدأ باختيار فكرة واضغط «إنشاء فيديو جديد».</div></section>
 </div>
 <aside>
@@ -70,11 +64,35 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.trend').forEach(t=>t.classList.toggle('hidden',b.dataset.filter!=='all'&&t.dataset.category!==b.dataset.filter))});
 $('newVideo').onclick=()=>show('createModal');$('closeModal').onclick=$('cancelCreate').onclick=()=>hide('createModal');$('closeScript').onclick=()=>hide('scriptModal');
 $('makeDraft').onclick=()=>{const topic=$('topic').value.trim();if(!topic){toast('اكتب موضوع الفيديو أولاً');$('topic').focus();return}const lang=$('language').value,duration=$('duration').value,style=$('style').value,audience=$('audience').value,notes=$('notes').value.trim();const langLabel=lang==='ar-IQ'?'عراقي':lang==='ar'?'عربي فصيح':'English';const title=topic;const intro=lang==='en'?'Here is something you should know about '+topic+'.':'تدري شنو المثير بالموضوع؟ '+topic+'؟';const body=lang==='en'?'Let us break it down simply. First, understand the main idea. Then look at a practical example and how it can affect your daily life. Always check reliable sources before accepting or sharing information.':'خل نوضح الموضوع بطريقة بسيطة. بالبداية، لازم نفهم الفكرة الأساسية وشنو سبب أهميتها. بعدين نشوف مثال عملي يوضح الصورة، وشنو الفائدة اللي ممكن نطلع بيها بحياتنا اليومية. والأهم، لا تعتمد على أي معلومة قبل ما تتأكد من مصدر موثوق.';const ending=lang==='en'?'Follow for more useful short videos.':'إذا استفدت من المعلومة، تابعنا حتى توصلك فيديوهات أكثر، واكتب رأيك بالتعليقات.';const script=[intro,'',body,'',notes?'ملاحظة من صاحب المشروع: '+notes:'','',ending].filter(Boolean).join('\n');const d={id:String(Date.now()),title,script,duration,style,audience,languageLabel:langLabel,updated:Date.now()};drafts.unshift(d);persist();hide('createModal');openDraft(d.id);toast('تم إنشاء المسودة وحفظها على هذا الجهاز')};
+
+async function loadLiveTrends(){
+  const host=$('trendList');
+  try{
+    const response=await fetch('/.netlify/functions/trends',{headers:{accept:'application/json'}});
+    const data=await response.json();
+    if(!response.ok||!data.ok) throw new Error(data.details||data.error||'تعذر تحميل الترندات');
+    const items=data.trends||[];
+    $('ideasCount').textContent=items.length;
+    if(!items.length){host.innerHTML='<div class="empty">لم تصل ترندات حالياً من المصدر. حاول التحديث بعد قليل.</div>';return;}
+    host.innerHTML=items.map((item,i)=>{
+      const link=/^https:\\/\\//i.test(item.link||'')?item.link:'https://trends.google.com/trending?geo=IQ';
+      return '<article class="trend" data-category="all"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
+    }).join('');
+    host.querySelectorAll('[data-use-trend]').forEach(btn=>btn.addEventListener('click',()=>{
+      $('topic').value=btn.getAttribute('data-use-trend');show('createModal');
+    }));
+  }catch(error){
+    host.innerHTML='<div class="empty">تعذر جلب الترندات المباشرة حالياً.<br>'+esc(error.message)+'<br><button class="ghost" id="retryTrends">إعادة المحاولة</button></div>';
+    const retry=$('retryTrends');if(retry)retry.onclick=loadLiveTrends;
+  }
+}
+
 function openDraft(id){const d=drafts.find(x=>x.id===id);if(!d)return;activeId=id;$('scriptTitle').value=d.title;$('scriptText').value=d.script;show('scriptModal')}
 $('saveScript').onclick=()=>{const d=drafts.find(x=>x.id===activeId);if(!d)return;d.title=$('scriptTitle').value.trim()||'فيديو بدون عنوان';d.script=$('scriptText').value;d.updated=Date.now();persist();hide('scriptModal');toast('تم حفظ التعديلات')};
 $('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText($('scriptText').value);toast('تم نسخ السيناريو')}catch{ $('scriptText').select();document.execCommand('copy');toast('تم نسخ السيناريو') }};
 $('settingsBtn').onclick=()=>toast('الربط القادم: مصادر الترند + AI + الصوت + محرك فيديو');
 render();
+loadLiveTrends();
 })();
 </script>
 </body></html>
