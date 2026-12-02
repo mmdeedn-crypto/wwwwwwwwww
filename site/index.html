@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7fc">
+<meta name="theme-color" content="#0b1020">
 <meta name="description" content="TREND AI STUDIO - اكتشاف أفكار المحتوى وصناعة الفيديوهات القصيرة">
 <title>TREND AI STUDIO</title>
 <style>
@@ -256,6 +256,21 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(124,131,255,.16),transpar
 .footer{color:#8190aa!important;border-top:1px solid #26334d!important}
 .empty{color:#9aa8c2!important}
 
+
+/* Creator studio */
+.production{width:min(980px,100%)}
+.studioGrid{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(260px,1fr);gap:18px;align-items:start}
+.previewWrap{position:relative;max-width:330px;margin:auto;background:#050914;border:1px solid #35405e;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px #0005}
+#videoCanvas{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.previewHint{position:absolute;bottom:9px;left:9px;right:9px;text-align:center;font-size:10px;color:#e6ebff;background:#080e1dbb;border:1px solid #ffffff20;border-radius:8px;padding:6px}
+.studioControls{min-width:0}
+.actions.vertical{display:grid;grid-template-columns:1fr;gap:9px}
+.renderStatus{margin-top:12px;padding:12px;border:1px solid #34415f;border-radius:11px;background:#101a2d;color:#c6d2eb;font-size:11px;line-height:1.8;min-height:45px}
+.voiceAudio{width:100%;margin-top:12px}
+.downloadLink{display:block;margin-top:12px;padding:12px;text-align:center;text-decoration:none;border-radius:11px;background:#23365b;color:#e6eaff;border:1px solid #5968a5;font-size:12px;font-weight:700}
+button:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:680px){.studioGrid{grid-template-columns:1fr}.previewWrap{width:min(100%,270px)}.production{max-height:92vh;overflow:auto}}
+
 </style>
 </head>
 <body>
@@ -297,115 +312,167 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(124,131,255,.16),transpar
 <div class="field"><label>ملاحظات إضافية (اختياري)</label><input id="notes" placeholder="مصادر تريد الاعتماد عليها أو نقاط محددة"></div>
 <div class="notice">سيتم إرسال الموضوع إلى خادم المنصة لتوليد سيناريو قصير. مفاتيح الخدمات لا تظهر في المتصفح.</div>
 <div class="actions"><button class="primary" id="makeDraft">إنشاء السيناريو بالذكاء الاصطناعي</button><button class="ghost" id="cancelCreate">إلغاء</button></div></div></div>
-<div class="modalback" id="scriptModal"><div class="modal"><div class="panelhead"><div><h2>محرر السيناريو</h2><p>راجع النص وعدّله قبل مرحلة الإنتاج.</p></div><button class="ghost" id="closeScript">✕</button></div><div class="field"><label>عنوان الفيديو</label><input id="scriptTitle"></div><div class="field"><label>السيناريو</label><textarea id="scriptText"></textarea></div><div class="actions"><button class="primary" id="saveScript">حفظ المسودة</button><button class="ghost" id="downloadScript">تنزيل TXT</button><button class="ghost" id="copyScript">نسخ النص</button><button class="ghost" id="deleteScript">حذف المسودة</button></div><div class="notice">السيناريو مولد بالذكاء الاصطناعي. راجع الحقائق والأرقام والمصادر قبل النشر، لأن التوليد لا يضمن صحة كل معلومة.</div></div></div>
+<div class="modalback" id="scriptModal"><div class="modal"><div class="panelhead"><div><h2>محرر السيناريو</h2><p>راجع النص وعدّله قبل مرحلة الإنتاج.</p></div><button class="ghost" id="closeScript">✕</button></div><div class="field"><label>عنوان الفيديو</label><input id="scriptTitle"></div><div class="field"><label>السيناريو</label><textarea id="scriptText"></textarea></div><div class="actions"><button class="primary" id="saveScript">حفظ المسودة</button><button class="ghost" id="downloadScript">تنزيل TXT</button><button class="ghost" id="copyScript">نسخ النص</button><button class="ghost" id="deleteScript">حذف المسودة</button><button class="primary" id="openProduction">🎬 صناعة الفيديو</button></div><div class="notice">السيناريو مولد بالذكاء الاصطناعي. راجع الحقائق والأرقام والمصادر قبل النشر، لأن التوليد لا يضمن صحة كل معلومة.</div></div></div>
+<div class="modalback" id="productionModal"><div class="modal production"><div class="panelhead"><div><h2>استوديو صناعة الـ Shorts</h2><p>حوّل السيناريو إلى مشاهد عمودية مع تعليق صوتي وترجمة على الشاشة.</p></div><button class="ghost" id="closeProduction">✕</button></div><div class="studioGrid"><div class="previewWrap"><canvas id="videoCanvas" width="720" height="1280"></canvas><div class="previewHint" id="previewHint">معاينة الفيديو العمودي 9:16</div></div><div class="studioControls"><div class="notice">يمكن توليد تعليق صوتي عند توفر مفتاح OpenAI في خادم Netlify. التصدير يعتمد على دعم المتصفح وقد يكون WebM بدلاً من MP4.</div><div class="field"><label>صوت الراوي</label><select id="voiceChoice"><option value="nova">Nova — أنثوي هادئ</option><option value="onyx">Onyx — رجالي عميق</option><option value="alloy">Alloy — متوازن</option><option value="shimmer">Shimmer — واضح</option><option value="echo">Echo — رجالي</option></select></div><div class="actions vertical"><button class="primary" id="generateVoice">① إنشاء التعليق الصوتي</button><button class="ghost" id="previewVoice" disabled>▶ استماع للصوت</button><button class="ghost" id="renderVideo">② تصدير الفيديو</button></div><div class="renderStatus" id="renderStatus">جاهز لتحضير الفيديو.</div><audio id="voiceAudio" controls class="voiceAudio hidden"></audio><a id="videoDownload" class="downloadLink hidden" download>تنزيل الفيديو النهائي</a></div></div><div class="notice">ملاحظة: إذا لم يكن الصوت متاحاً، يمكن تصدير نسخة مرئية صامتة. لا يتم نشر الفيديو تلقائياً على حساباتك.</div></div></div>
 <div class="toast" id="toast"></div>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id);let drafts=JSON.parse(localStorage.getItem('trendStudioDrafts')||'[]'),activeId=null;
-const show=(id)=>$(id).classList.add('show'),hide=(id)=>$(id).classList.remove('show');
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+<script>(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let drafts=JSON.parse(localStorage.getItem('trendStudioDrafts')||'[]'),activeId=null,voiceBlob=null,voiceUrl='',videoUrl='';
+const show=id=>$(id).classList.add('show'),hide=id=>$(id).classList.remove('show');
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
 function persist(){localStorage.setItem('trendStudioDrafts',JSON.stringify(drafts));render()}
-function render(){$('ideasCount').textContent='4';$('draftCount').textContent=drafts.length;$('libraryLabel').textContent=drafts.length+' مسودة';if(!drafts.length){$('library').className='empty';$('library').innerHTML='لم تنشئ أي مسودات بعد.<br>ابدأ باختيار فكرة واضغط «إنشاء فيديو جديد».';return}$('library').className='trendlist';$('library').innerHTML=drafts.map(d=>'<article class="trend"><div class="trendicon">🎬</div><div><h3>'+esc(d.title)+'</h3><p>'+esc(d.languageLabel)+' · '+d.duration+' ثانية · '+new Date(d.updated).toLocaleDateString('ar-IQ')+'</p></div><button class="tag" data-open="'+d.id+'">فتح المسودة</button></article>').join('');$('library').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDraft(b.dataset.open))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.trend').forEach(t=>t.classList.toggle('hidden',b.dataset.filter!=='all'&&t.dataset.category!=='all'&&t.dataset.category!==b.dataset.filter))});
-$('newVideo').onclick=()=>show('createModal');$('closeModal').onclick=$('cancelCreate').onclick=()=>hide('createModal');$('closeScript').onclick=()=>hide('scriptModal');
-$('makeDraft').onclick=async()=>{
-  const topic=$('topic').value.trim();
-  if(!topic){toast('اكتب موضوع الفيديو أولاً');$('topic').focus();return;}
-  const payload={
-    topic,language:$('language').value,duration:Number($('duration').value),
-    style:$('style').value,audience:$('audience').value,notes:$('notes').value.trim()
-  };
-  const button=$('makeDraft');button.disabled=true;button.textContent='جاري كتابة السيناريو بالذكاء الاصطناعي...';
-  try{
-    const response=await fetch('/.netlify/functions/generate-script',{
-      method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(payload)
-    });
-    const data=await response.json();
-    if(!response.ok||!data.ok) throw new Error(data.error||'تعذر توليد السيناريو');
-    const langLabel=payload.language==='ar-IQ'?'عراقي':payload.language==='ar'?'عربي فصيح':'English';
-    const d={id:String(Date.now()),title:data.title||topic,script:data.script,duration:payload.duration,style:payload.style,audience:payload.audience,languageLabel:langLabel,updated:Date.now(),provider:data.provider||'AI'};
-    drafts.unshift(d);persist();hide('createModal');openDraft(d.id);toast('تم إنشاء سيناريو بالذكاء الاصطناعي وحفظه');
-  }catch(error){
-    toast(error.message.includes('API')?'أضف مفاتيح API إلى إعدادات Netlify أولاً':error.message);
-  }finally{button.disabled=false;button.textContent='إنشاء السيناريو بالذكاء الاصطناعي';}
-};
-
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('ideasCount').textContent=document.querySelectorAll('#trendList .trend').length||'—';
+ $('draftCount').textContent=drafts.length;$('libraryLabel').textContent=drafts.length+' مسودة';
+ if(!drafts.length){$('library').className='empty';$('library').innerHTML='لم تنشئ أي مسودات بعد.<br>ابدأ باختيار فكرة واضغط «إنشاء فيديو جديد».';return}
+ $('library').className='trendlist';
+ $('library').innerHTML=drafts.map(d=>'<article class="trend"><div class="trendicon">🎬</div><div><h3>'+esc(d.title)+'</h3><p>'+esc(d.languageLabel)+' · '+d.duration+' ثانية · '+new Date(d.updated).toLocaleDateString('ar-IQ')+'</p></div><button class="tag" data-open="'+esc(d.id)+'">فتح المسودة</button></article>').join('');
+ $('library').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDraft(b.dataset.open));
+}
 function categoryFor(title){
-  const t=String(title||'').toLowerCase();
-  if(/ذكاء اصطناعي|تقنية|تكنولوجيا|هاتف|آيفون|ابل|جوجل|مايكروسوفت|برمجة|سيبراني|cyber|ai |iphone|google|tech|software/.test(t))return 'tech';
-  if(/فضاء|ناسا|كوكب|فلك|علم|اكتشاف|فيزياء|كيمياء|طقس|زلزال|space|nasa|science/.test(t))return 'science';
-  if(/تعليم|امتحان|دراسة|جامعة|مدرسة|طلاب|تعلم|منهج|نتائج|education|exam|study|school/.test(t))return 'learn';
-  return 'life';
+ const t=String(title||'').toLowerCase();
+ if(/ذكاء اصطناعي|تقنية|تكنولوجيا|هاتف|آيفون|ابل|جوجل|مايكروسوفت|برمجة|سيبراني|cyber|ai |iphone|google|tech|software/.test(t))return 'tech';
+ if(/فضاء|ناسا|كوكب|فلك|علم|اكتشاف|فيزياء|كيمياء|طقس|زلزال|space|nasa|science/.test(t))return 'science';
+ if(/تعليم|امتحان|دراسة|جامعة|مدرسة|طلاب|تعلم|منهج|نتائج|education|exam|study|school/.test(t))return 'learn';
+ return 'life';
 }
+function attachTrendActions(){
+ $('trendList').querySelectorAll('[data-use-trend]').forEach(btn=>btn.addEventListener('click',()=>{$('topic').value=btn.getAttribute('data-use-trend');show('createModal')}));
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('#trendList .trend').forEach(t=>t.classList.toggle('hidden',b.dataset.filter!=='all'&&t.dataset.category!==b.dataset.filter));
+});
+$('newVideo').onclick=()=>show('createModal');
+$('closeModal').onclick=$('cancelCreate').onclick=()=>hide('createModal');
+$('closeScript').onclick=()=>hide('scriptModal');
+$('makeDraft').onclick=async()=>{
+ const topic=$('topic').value.trim();if(!topic){toast('اكتب موضوع الفيديو أولاً');$('topic').focus();return}
+ const payload={topic,language:$('language').value,duration:Number($('duration').value),style:$('style').value,audience:$('audience').value,notes:$('notes').value.trim()};
+ const button=$('makeDraft');button.disabled=true;button.textContent='جاري توليد السيناريو...';
+ try{
+  const response=await fetch('/.netlify/functions/generate-script',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'تعذر توليد السيناريو');
+  const langLabel=payload.language==='ar-IQ'?'عراقي':payload.language==='ar'?'عربي فصيح':'English';
+  const d={id:String(Date.now()),title:data.title||topic,script:data.script,duration:payload.duration,style:payload.style,audience:payload.audience,languageLabel:langLabel,updated:Date.now(),provider:data.provider||'AI'};
+  drafts.unshift(d);persist();hide('createModal');openDraft(d.id);toast('تم إنشاء السيناريو وحفظ المسودة');
+ }catch(error){toast(error.message||'تعذر الاتصال بخادم الذكاء الاصطناعي')}
+ finally{button.disabled=false;button.textContent='إنشاء السيناريو بالذكاء الاصطناعي'}
+};
 async function loadLiveTrends(){
-  const host=$('trendList');
-  try{
-    const response=await fetch('/.netlify/functions/trends',{headers:{accept:'application/json'}});
-    const data=await response.json();
-    if(!response.ok||!data.ok) throw new Error(data.details||data.error||'تعذر تحميل الترندات');
-    const items=data.trends||[];
-    $('ideasCount').textContent=items.length;
-    if(!items.length){host.innerHTML='<div class="empty">لم تصل ترندات حالياً من المصدر. حاول التحديث بعد قليل.</div>';return;}
-    host.innerHTML=items.map((item,i)=>{
-      const link=/^https:\/\//i.test(item.link||'')?item.link:'https://trends.google.com/trending?geo=IQ';
-      const news=(item.news||[]).filter(n=>n.title).slice(0,2).map(n=>{
-        const url=/^https?:\/\//i.test(n.url||'')?n.url:'';
-        return '<a class="muted" style="display:block;margin-top:5px;text-decoration:none" '+(url?'href="'+esc(url)+'" target="_blank" rel="noopener"':'')+'>'+esc(n.title)+(n.source?' · '+esc(n.source):'')+'</a>';
-      }).join('');
-      return '<article class="trend" data-category="'+categoryFor(item.title)+'"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p>'+news+'</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
-    }).join('');
-    host.querySelectorAll('[data-use-trend]').forEach(btn=>btn.addEventListener('click',()=>{
-      $('topic').value=btn.getAttribute('data-use-trend');show('createModal');
-    }));
-  }catch(error){
-    host.innerHTML='<div class="empty">تعذر جلب الترندات المباشرة حالياً.<br>'+esc(error.message)+'<br><button class="ghost" id="retryTrends">إعادة المحاولة</button></div>';
-    const retry=$('retryTrends');if(retry)retry.onclick=loadLiveTrends;
-  }
+ const host=$('trendList');
+ try{
+  const response=await fetch('/.netlify/functions/trends',{headers:{accept:'application/json'}});
+  const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'تعذر تحميل الترندات');
+  const items=data.trends||[];$('ideasCount').textContent=items.length;
+  if(!items.length){host.innerHTML='<div class="empty">لا توجد ترندات حالياً من المصدر.</div>';return}
+  host.innerHTML=items.map(item=>{
+   const link=/^https?:\/\//i.test(item.link||'')?item.link:'https://trends.google.com/trending?geo=IQ';
+   const news=(item.news||[]).filter(n=>n.title).slice(0,2).map(n=>'<a class="muted" style="display:block;margin-top:5px;text-decoration:none" href="'+esc(/^https?:\/\//i.test(n.url||'')?n.url:'#')+'" target="_blank" rel="noopener">'+esc(n.title)+(n.source?' · '+esc(n.source):'')+'</a>').join('');
+   return '<article class="trend" data-category="'+categoryFor(item.title)+'"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p>'+news+'</div><div class="trendActions"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
+  }).join('');attachTrendActions();
+ }catch(error){host.innerHTML='<div class="empty">تعذر جلب الترندات المباشرة حالياً.<br>'+esc(error.message)+'<br><button class="ghost" id="retryTrends">إعادة المحاولة</button></div>';$('retryTrends').onclick=loadLiveTrends}
 }
-
-function openDraft(id){const d=drafts.find(x=>x.id===id);if(!d)return;activeId=id;$('scriptTitle').value=d.title;$('scriptText').value=d.script;show('scriptModal')}
-$('saveScript').onclick=()=>{const d=drafts.find(x=>x.id===activeId);if(!d)return;d.title=$('scriptTitle').value.trim()||'فيديو بدون عنوان';d.script=$('scriptText').value;d.updated=Date.now();persist();hide('scriptModal');toast('تم حفظ التعديلات')};
+function openDraft(id){
+ const d=drafts.find(x=>x.id===id);if(!d)return;activeId=id;
+ $('scriptTitle').value=d.title;$('scriptText').value=d.script;show('scriptModal');
+}
+$('saveScript').onclick=()=>{
+ const d=drafts.find(x=>x.id===activeId);if(!d)return;
+ d.title=$('scriptTitle').value.trim()||'فيديو بدون عنوان';d.script=$('scriptText').value;d.updated=Date.now();persist();hide('scriptModal');toast('تم حفظ التعديلات');
+};
 $('downloadScript').onclick=()=>{
-  const title=$('scriptTitle').value.trim()||'TREND-AI-SCRIPT';
-  const body=title+'\n\n'+$('scriptText').value+'\n\n— TREND AI STUDIO';
-  const blob=new Blob([body],{type:'text/plain;charset=utf-8'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=title+'.txt';a.click();URL.revokeObjectURL(url);
+ const title=$('scriptTitle').value.trim()||'TREND-AI-SCRIPT';
+ const blob=new Blob([title+'\n\n'+$('scriptText').value+'\n\n— TREND AI STUDIO'],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=title+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 $('deleteScript').onclick=()=>{
-  if(!activeId)return;
-  if(!confirm('متأكد تريد حذف هذه المسودة؟'))return;
-  drafts=drafts.filter(x=>x.id!==activeId);activeId=null;persist();hide('scriptModal');toast('تم حذف المسودة');
+ if(!activeId||!confirm('متأكد تريد حذف هذه المسودة؟'))return;
+ drafts=drafts.filter(x=>x.id!==activeId);activeId=null;persist();hide('scriptModal');toast('تم حذف المسودة');
 };
-$('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText($('scriptText').value);toast('تم نسخ السيناريو')}catch{ $('scriptText').select();document.execCommand('copy');toast('تم نسخ السيناريو') }};
+$('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText($('scriptText').value);toast('تم نسخ السيناريو')}catch{$('scriptText').select();document.execCommand('copy');toast('تم نسخ السيناريو')}};
+$('openProduction').onclick=()=>{hide('scriptModal');show('productionModal');drawFrame(0)};
+$('closeProduction').onclick=()=>hide('productionModal');
+function sceneList(){
+ const raw=$('scriptText').value.trim().split(/(?<=[.!؟?。])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
+ const chunks=[];for(let i=0;i<raw.length;i+=2)chunks.push(raw.slice(i,i+2).join(' '));
+ return chunks.slice(0,12).length?chunks.slice(0,12):[$('scriptText').value.trim()||$('scriptTitle').value];
+}
+function drawFrame(index,progress=0){
+ const c=$('videoCanvas'),ctx=c.getContext('2d'),scenes=sceneList(),title=$('scriptTitle').value||'فيديو جديد',scene=scenes[Math.max(0,Math.min(index,scenes.length-1))]||'';
+ const palettes=[['#111a3a','#442c75','#1d7185'],['#102c3a','#244c70','#59428d'],['#241b45','#57336e','#155c72'],['#122b43','#26356e','#6b3976']];
+ const p=palettes[index%palettes.length],g=ctx.createLinearGradient(0,0,720,1280);g.addColorStop(0,p[0]);g.addColorStop(.58,p[1]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillRect(0,0,720,1280);
+ ctx.globalAlpha=.15;for(let i=0;i<8;i++){ctx.beginPath();ctx.arc((i*127+index*31)%760,(i*197+80)%1300,70+(i%3)*28,0,Math.PI*2);ctx.fillStyle=i%2?'#66e5e2':'#a99bff';ctx.fill()}ctx.globalAlpha=1;
+ ctx.fillStyle='#bfcaff';ctx.font='700 24px Arial';ctx.textAlign='right';ctx.fillText('TREND AI STUDIO',650,86);
+ ctx.fillStyle='#ffffff';ctx.font='bold 46px Arial';wrapText(ctx,title,650,190,560,62,3);
+ ctx.fillStyle='#ffffff';ctx.font='bold 43px Arial';wrapText(ctx,scene,650,570,560,70,5);
+ ctx.fillStyle='#d9e5ff';ctx.font='24px Arial';ctx.fillText('تابع للمزيد من المحتوى',650,1125);
+ ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(60,1190,600,7);ctx.fillStyle='#6ee7db';ctx.fillRect(60,1190,600*Math.max(0,Math.min(1,progress)),7);
+ ctx.fillStyle='#fff';ctx.font='22px Arial';ctx.textAlign='left';ctx.fillText(String(index+1).padStart(2,'0')+' / '+scenes.length,60,1240);
+}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+ const words=String(text||'').split(/\s+/);let line='',lines=[];
+ for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}
+ if(line)lines.push(line);lines=lines.slice(0,maxLines);
+ lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));
+}
+$('generateVoice').onclick=async()=>{
+ const text=$('scriptText').value.trim();if(!text){toast('اكتب السيناريو أولاً');return}
+ const b=$('generateVoice');b.disabled=true;b.textContent='جاري إنشاء الصوت...';$('renderStatus').textContent='يتم إرسال النص إلى خدمة الصوت الآمنة...';
+ try{
+  const res=await fetch('/.netlify/functions/generate-voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:$('voiceChoice').value,language:drafts.find(x=>x.id===activeId)?.languageLabel||'عراقي'})});
+  if(!res.ok){let msg='تعذر توليد الصوت';try{msg=(await res.json()).error||msg}catch{}throw new Error(msg)}
+  voiceBlob=await res.blob();if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=URL.createObjectURL(voiceBlob);
+  $('voiceAudio').src=voiceUrl;$('voiceAudio').classList.remove('hidden');$('previewVoice').disabled=false;
+  $('renderStatus').textContent='تم إنشاء التعليق الصوتي. يمكنك الاستماع ثم تصدير الفيديو.';toast('الصوت جاهز');
+ }catch(e){$('renderStatus').textContent=e.message+' — تحقق من نشر Netlify وإعداد OPENAI_API_KEY.';toast(e.message)}
+ finally{b.disabled=false;b.textContent='① إنشاء التعليق الصوتي'}
+};
+$('previewVoice').onclick=()=>{if(voiceUrl){$('voiceAudio').play().catch(()=>toast('اضغط تشغيل الصوت من المشغل'))}};
+$('renderVideo').onclick=async()=>{
+ if(!window.MediaRecorder||!$('videoCanvas').captureStream){toast('المتصفح لا يدعم تسجيل الفيديو من الاستوديو');return}
+ const b=$('renderVideo');b.disabled=true;$('videoDownload').classList.add('hidden');$('renderStatus').textContent='جاري تجهيز المشاهد...';
+ try{
+  const scenes=sceneList(),duration=Math.max(15,Number(drafts.find(x=>x.id===activeId)?.duration||45))*1000;
+  const stream=$('videoCanvas').captureStream(30);
+  const audio=$('voiceAudio');
+  if(voiceUrl&&audio.captureStream){const astream=audio.captureStream();astream.getAudioTracks().forEach(t=>stream.addTrack(t))}
+  const mime=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';
+  const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const done=new Promise((resolve,reject)=>{recorder.onerror=()=>reject(new Error('فشل تسجيل الفيديو'));recorder.onstop=resolve});
+  recorder.start(500);
+  const started=performance.now();let raf=0;
+  const draw=now=>{const elapsed=now-started,progress=Math.min(1,elapsed/duration),idx=Math.min(scenes.length-1,Math.floor(progress*scenes.length));drawFrame(idx,progress);if(progress<1)raf=requestAnimationFrame(draw);else cancelAnimationFrame(raf)};
+  draw(started);
+  if(voiceUrl){audio.currentTime=0;await audio.play().catch(()=>{});}
+  await new Promise(resolve=>setTimeout(resolve,duration));if(recorder.state!=='inactive')recorder.stop();await done;
+  stream.getTracks().forEach(t=>t.stop());
+  const type=recorder.mimeType||'video/webm',blob=new Blob(chunks,{type});if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(blob);
+  const ext=type.includes('mp4')?'mp4':'webm';$('videoDownload').href=videoUrl;$('videoDownload').download='trend-short-'+Date.now()+'.'+ext;$('videoDownload').textContent='⬇ تنزيل الفيديو النهائي ('+ext.toUpperCase()+')';$('videoDownload').classList.remove('hidden');
+  $('renderStatus').textContent='اكتمل التصدير. '+(voiceUrl?'تم تضمين مسار الصوت إذا كان المتصفح يدعم تسجيله.':'الفيديو صامت؛ أنشئ التعليق الصوتي أولاً.')+' الحجم: '+(blob.size/1024/1024).toFixed(1)+' MB';toast('تم تجهيز الفيديو للتنزيل');
+ }catch(e){$('renderStatus').textContent=e.message||'حدث خطأ أثناء التصدير';toast('تعذر تصدير الفيديو')}
+ finally{b.disabled=false}
+};
 $('settingsBtn').onclick=async()=>{
-  try{
-    const response=await fetch('/.netlify/functions/health');
-    const data=await response.json();
-    const ai=data.integrations?.script_generation==='configured'?'السيناريو: جاهز':'السيناريو: يحتاج مفاتيح API';
-    const trends=data.integrations?.trends?'الترندات: Google Trends':'الترندات: غير متاحة';
-    toast(ai+' · '+trends+' · الصوت والمونتاج قيد الإعداد');
-  }catch{toast('هذه نسخة معاينة؛ يلزم نشر Backend على Netlify لتفعيل الخدمات');}
+ try{const res=await fetch('/.netlify/functions/health');const d=await res.json();toast('AI: '+(d.integrations?.script_generation||'غير معروف')+' · الصوت: '+(d.integrations?.voice||'غير معروف')+' · الفيديو: تصدير من المتصفح')}
+ catch{toast('نسخة GitHub Pages: واجهة محلية؛ يلزم نشر Netlify لتفعيل AI والصوت والترندات الحية')}
 };
 async function checkHealth(){
-  try{
-    const response=await fetch('/.netlify/functions/health');
-    const data=await response.json();
-    const ready=data.integrations?.script_generation==='configured';
-    $('statusBadge').textContent=ready?'● الذكاء الاصطناعي جاهز':'● الخادم متصل · المفاتيح ناقصة';
-    $('serviceState').textContent=ready?'جاهز':'يحتاج إعداد';
-    $('serviceState').style.color=ready?'var(--green)':'var(--yellow)';
-    $('serviceDetail').textContent=ready?'AI متصل':'API';
-    document.querySelectorAll('.pipeline .step').forEach((step,index)=>{
-      const label=step.querySelector('.pending');
-      if(index===0){label.textContent='متصل';label.style.color='var(--green)';}
-      if(index===1){label.textContent=ready?'متصل':'بانتظار المفاتيح';label.style.color=ready?'var(--green)':'var(--yellow)';}
-    });
-  }catch{$('statusBadge').textContent='● نسخة المعاينة';}
+ try{
+  const res=await fetch('/.netlify/functions/health');const d=await res.json(),ready=d.integrations?.script_generation==='configured';
+  $('statusBadge').textContent=ready?'● الذكاء الاصطناعي متصل':'● الخادم متصل · يحتاج إعداد';
+  $('serviceState').textContent=ready?'جاهز':'يحتاج إعداد';$('serviceState').style.color=ready?'var(--green)':'var(--yellow)';
+  $('serviceDetail').textContent=ready?'AI متصل':'API';
+  const labels=document.querySelectorAll('.pipeline .step .pending');
+  if(labels[0]){labels[0].textContent='متصل';labels[0].style.color='var(--green)'}
+  if(labels[1]){labels[1].textContent=ready?'متصل':'بانتظار المفاتيح';labels[1].style.color=ready?'var(--green)':'var(--yellow)'}
+  if(labels[2]){labels[2].textContent=d.integrations?.voice==='configured'?'متصل':'يحتاج مفتاح صوت';labels[2].style.color=d.integrations?.voice==='configured'?'var(--green)':'var(--yellow)'}
+  if(labels[3]){labels[3].textContent='محرر فيديو محلي';labels[3].style.color='var(--cyan)'}
+  if(labels[4]){labels[4].textContent='تصدير من المتصفح';labels[4].style.color='var(--cyan)'}
+ }catch{$('statusBadge').textContent='● نسخة المعاينة';$('serviceState').textContent='معاينة';$('serviceDetail').textContent='بدون خادم'}
 }
-render();
-checkHealth();
-loadLiveTrends();
-})();
-</script>
+render();checkHealth();loadLiveTrends();drawFrame(0);
+})();</script>
 </body></html>
