@@ -1,11 +1,15 @@
 export default async () => {
+  const openai = Boolean(Netlify.env.get("OPENAI_API_KEY"));
+  const claude = Boolean(Netlify.env.get("ANTHROPIC_API_KEY"));
   return Response.json({
     ok: true,
     service: "TREND AI STUDIO",
     status: "backend-online",
     integrations: {
       trends: "google-trends-rss",
-      script_generation: "requires-server-api-key",
+      script_generation: openai || claude ? "configured" : "requires-api-key",
+      openai: openai ? "configured" : "missing",
+      claude: claude ? "configured" : "missing",
       voice: "not-configured",
       video_rendering: "not-configured"
     },
