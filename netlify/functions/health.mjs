@@ -10,8 +10,8 @@ export default async () => {
       script_generation: openai || claude ? "configured" : "requires-api-key",
       openai: openai ? "configured" : "missing",
       claude: claude ? "configured" : "missing",
-      voice: "not-configured",
-      video_rendering: "not-configured"
+      voice: openai ? "configured" : "requires-api-key",
+      video_rendering: "browser-renderer"
     },
     timestamp: new Date().toISOString()
   }, { headers: { "cache-control": "no-store" } });
