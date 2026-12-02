@@ -1,7 +1,7 @@
 const json = (body, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
 function cleanText(value, max = 4000) {
-  return String(value ?? "").replace(/[\\u0000-\\u001f\\u007f]/g, " ").trim().slice(0, max);
+  return String(value ?? "").replace(/[\x00-\x1F\x7F]/g, " ").trim().slice(0, max);
 }
 
 export default async (request) => {
@@ -42,7 +42,7 @@ export default async (request) => {
         method: "POST",
         headers: { "authorization": "Bearer " + openaiKey, "content-type": "application/json" },
         body: JSON.stringify({
-          model: "gpt-4o-mini",
+          model: "gpt-6-luna",
           temperature: 0.75,
           response_format: { type: "json_object" },
           messages: [
@@ -70,7 +70,7 @@ export default async (request) => {
         "content-type": "application/json"
       },
       body: JSON.stringify({
-        model: "claude-3-5-haiku-20241022",
+        model: "claude-haiku-4-5-20251001",
         max_tokens: 1800,
         temperature: 0.7,
         system: "Return valid JSON only with title and script string properties. No markdown fences.",
@@ -81,7 +81,8 @@ export default async (request) => {
     const data = await response.json();
     if (!response.ok) throw new Error(data?.error?.message || "Anthropic API request failed");
     const content = (data?.content || []).filter(x => x.type === "text").map(x => x.text).join("\n");
-    const parsed = JSON.parse(content.replace(/^```json\\s*/i, "").replace(/\\s*```$/, ""));
+    const cleaned = content.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    const parsed = JSON.parse(cleaned);
     const title = cleanText(parsed.title || topic, 180);
     const script = cleanText(parsed.script, 10000);
     if (!script) throw new Error("لم يرجع النموذج نص السيناريو");
