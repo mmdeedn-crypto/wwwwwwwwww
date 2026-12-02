@@ -252,6 +252,13 @@ $('makeDraft').onclick=async()=>{
   }finally{button.disabled=false;button.textContent='إنشاء السيناريو بالذكاء الاصطناعي';}
 };
 
+function categoryFor(title){
+  const t=String(title||'').toLowerCase();
+  if(/ذكاء اصطناعي|تقنية|تكنولوجيا|هاتف|آيفون|ابل|جوجل|مايكروسوفت|برمجة|سيبراني|cyber|ai |iphone|google|tech|software/.test(t))return 'tech';
+  if(/فضاء|ناسا|كوكب|فلك|علم|اكتشاف|فيزياء|كيمياء|طقس|زلزال|space|nasa|science/.test(t))return 'science';
+  if(/تعليم|امتحان|دراسة|جامعة|مدرسة|طلاب|تعلم|منهج|نتائج|education|exam|study|school/.test(t))return 'learn';
+  return 'life';
+}
 async function loadLiveTrends(){
   const host=$('trendList');
   try{
@@ -267,7 +274,7 @@ async function loadLiveTrends(){
         const url=/^https?:\/\//i.test(n.url||'')?n.url:'';
         return '<a class="muted" style="display:block;margin-top:5px;text-decoration:none" '+(url?'href="'+esc(url)+'" target="_blank" rel="noopener"':'')+'>'+esc(n.title)+(n.source?' · '+esc(n.source):'')+'</a>';
       }).join('');
-      return '<article class="trend" data-category="all"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p>'+news+'</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
+      return '<article class="trend" data-category="'+categoryFor(item.title)+'"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p>'+news+'</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
     }).join('');
     host.querySelectorAll('[data-use-trend]').forEach(btn=>btn.addEventListener('click',()=>{
       $('topic').value=btn.getAttribute('data-use-trend');show('createModal');
