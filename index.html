@@ -58,13 +58,52 @@ button.p,.dock #mic{background:linear-gradient(135deg,#6c7bff,#9b5cff);color:#ff
 #say b{background:rgba(108,123,255,.4)}
 header{background:transparent;backdrop-filter:blur(10px)}
 .dock{border:1px solid var(--ln);backdrop-filter:blur(14px)}
+
+/* Riwaq visual and performance refinement */
+:root{--bg:#080d19;--card:#111a2c;--tx:#eef3ff;--mu:#9aa9c4;--ac:#7b83ff;--ok:#32d6a0;--ln:#26334e}
+body{background:radial-gradient(1000px 560px at 90% -15%,rgba(91,105,255,.22),transparent 65%),radial-gradient(800px 500px at -10% 90%,rgba(27,194,165,.10),transparent 60%),#080d19;color:var(--tx);min-height:100vh}
+header{max-width:1180px;margin:auto;padding:20px 22px;background:rgba(8,13,25,.76);backdrop-filter:blur(18px);border-bottom:1px solid rgba(130,150,190,.12)}
+h1{font-size:24px;letter-spacing:-.4px}
+main{max-width:1180px;padding:22px 18px}
+.card{background:linear-gradient(145deg,rgba(20,31,53,.96),rgba(13,21,37,.98));border:1px solid rgba(132,151,194,.15);border-radius:24px;padding:22px;margin-bottom:18px;box-shadow:0 16px 48px rgba(0,0,0,.22);transition:border-color .2s,transform .2s}
+#drop{position:relative;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1.5px dashed rgba(132,151,255,.48);background:radial-gradient(500px 220px at 50% 0%,rgba(108,123,255,.16),transparent 75%),linear-gradient(145deg,#121e35,#0d1729);border-radius:28px}
+#drop>div:first-child{font-size:48px!important;filter:drop-shadow(0 8px 20px rgba(108,123,255,.35))}
+#drop>div:nth-child(2){font-size:20px;font-weight:800}
+#drop.o{border-color:#8d96ff;background-color:#172343}
+.ocr-option{display:flex;align-items:center;gap:8px;color:#aebbd4;font-size:13px;cursor:pointer}
+.ocr-option input{accent-color:#858cff}
+button{background:#17243c;border:1px solid #2b3a59;color:#eaf0ff;border-radius:13px;padding:10px 15px;transition:transform .18s,border-color .18s,background .18s}
+button:hover{border-color:#7885ff;background:#202f50}
+button.p{background:linear-gradient(135deg,#6677ff,#945cff);box-shadow:0 8px 24px rgba(108,123,255,.24);border:0}
+#room{gap:18px}
+#room.dw{grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);align-items:start}
+#side .card{padding:18px}
+.board{background:#0b1425;border:1px solid #2b3a5b;border-radius:26px;box-shadow:0 22px 65px rgba(0,0,0,.35)}
+canvas{height:min(68vh,650px)}
+#say{background:rgba(13,24,43,.94);border:1px solid #344565;border-radius:18px;color:#f1f5ff;font-size:19px;box-shadow:0 12px 35px rgba(0,0,0,.28)}
+#say b{background:rgba(117,132,255,.32);padding:2px 5px}
+.tools{gap:8px}
+#chat{max-height:300px}
+#chat p{padding:10px 12px;border:1px solid rgba(130,150,190,.13);background:rgba(255,255,255,.025);border-radius:12px;margin:8px 0}
+.dock{background:rgba(17,26,44,.96);border:1px solid #34415f;border-radius:20px;box-shadow:0 18px 55px rgba(0,0,0,.4);padding:9px}
+.dock input{min-width:0}
+#mic{flex:0 0 46px}
+.bar{background:#26344f;height:8px}
+.bar i{background:linear-gradient(90deg,#6477ff,#37d6bb)}
+.ls div{padding:11px 12px;margin:3px 0;border:1px solid transparent}
+.ls div:hover{background:rgba(117,132,255,.09)}
+.ls div.c{background:rgba(117,132,255,.16);border-color:rgba(117,132,255,.3)}
+dialog{background:#111a2c;border:1px solid #34415f;box-shadow:0 25px 80px rgba(0,0,0,.5)}
+input[type=text],input[type=url],input[type=password]{background:#0b1425;border-color:#2b3a59;color:#f2f5ff}
+@media(max-width:820px){header{padding:14px}h1{font-size:19px}main{padding:14px 12px}.card{padding:17px;border-radius:20px}#room.dw{grid-template-columns:1fr}canvas{height:52vh}#say{font-size:16px}.dock{bottom:8px;width:96%}}
+
 </style>
 </head>
 <body>
 <header><h1>🎓 المدرس الذكي</h1><div><button id="home">مكتبتي</button> <button id="th">🌓</button> <button id="cfgb">⚙️</button></div></header>
 <main>
 <section id="lib">
- <div class="card" id="drop"><div style="font-size:34px">📄</div><div>اسحب ملف PDF هنا أو اضغط للاختيار</div><div class="mu">يُعالج داخل المتصفح ولا يُرفع لأي خادم</div>
+ <div class="card" id="drop"><div style="font-size:34px">📄</div><div>اسحب ملف PDF هنا أو اضغط للاختيار</div><div class="mu">يُعالج داخل المتصفح ولا يُرفع لأي خادم</div><label class="ocr-option"><input id="ocrOn" type="checkbox"> فعّل OCR للصفحات المصوّرة (أبطأ، استخدمه عند الحاجة)</label>
  <input id="file" type="file" accept="application/pdf" hidden>
  <div id="prog" style="display:none"><div class="bar"><i></i></div><div class="mu" id="pt"></div></div></div>
  <div class="card"><b>مكتبتي</b><div id="books"></div></div>
@@ -113,17 +152,33 @@ drop.ondragleave=()=>drop.classList.remove("o");
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove("o");load(e.dataTransfer.files[0])};
 $("#file").onchange=e=>load(e.target.files[0]);
 async function load(f){
- if(!f||f.type!=="application/pdf")return alert("اختر ملف PDF صحيحاً");
+ if(!f||(!f.name.toLowerCase().endsWith(".pdf")&&f.type!=="application/pdf"))return alert("اختر ملف PDF صحيحاً");
  if(f.size>60e6)return alert("الحجم يتجاوز 60MB");
  const p=$("#prog");p.style.display="block";
  try{
   const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,pg=[];let ocr=0;
-  for(let i=1;i<=pdf.numPages;i++){
-   const pgo=await pdf.getPage(i);let t=(await pgo.getTextContent()).items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim();
-   if(t.length<20){$("#pt").textContent=`OCR للصفحة ${i} (قد يستغرق وقتاً)...`;try{t=await doOcr(pgo)}catch(e){}}
-   if(t.length<20)ocr++;pg.push(t);
-   p.querySelector("i").style.width=i/pdf.numPages*100+"%";$("#pt").textContent=`تحليل الصفحة ${i} من ${pdf.numPages}`;
-   if(i%5==0)await new Promise(r=>setTimeout(r))}
+  const useOcr=$("#ocrOn").checked;
+  const batchSize=4;
+  for(let start=1;start<=pdf.numPages;start+=batchSize){
+   const end=Math.min(start+batchSize-1,pdf.numPages);
+   const batch=await Promise.all(Array.from({length:end-start+1},async(_,k)=>{
+    const pageNo=start+k,pgo=await pdf.getPage(pageNo);
+    const text=(await pgo.getTextContent()).items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim();
+    return {pageNo,pgo,text};
+   }));
+   for(const item of batch){
+    let t=item.text;
+    if(t.length<20&&useOcr){
+     $("#pt").textContent=`استخراج النص المصوّر من الصفحة ${item.pageNo}...`;
+     try{t=await doOcr(item.pgo)}catch(e){}
+    }
+    if(t.length<20)ocr++;
+    pg.push(t);
+   }
+   p.querySelector("i").style.width=end/pdf.numPages*100+"%";
+   $("#pt").textContent=`تحليل الصفحات ${start}–${end} من ${pdf.numPages}`;
+   await new Promise(r=>setTimeout(r,0));
+  }
   const ls=[],N=4;
   for(let i=0;i<pg.length;i+=N){const tx=pg.slice(i,i+N).join(" ");if(tx.trim())ls.push({t:(tx.slice(0,45)||"درس")+"…",a:i+1,b:Math.min(i+N,pg.length),x:tx})}
   if(!ls.length)throw Error("لم يُستخرج نص. الملف ممسوح ضوئياً ويحتاج OCR (غير مفعّل في هذه النسخة).");
