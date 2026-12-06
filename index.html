@@ -1,139 +1,274 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
-<meta name="description" content="منصة دراسة ذكية: ارفع كتابك، تعلم بالصوت والسبورة، اختبر نفسك وتابع تقدمك.">
-<title>رِواق AI | منصة الدراسة الذكية</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المدرس الذكي</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
-:root{--bg:#080d18;--panel:#101a2b;--panel2:#152238;--line:#263750;--ink:#edf4ff;--muted:#91a3bd;--blue:#69a9ff;--cyan:#48dfd0;--green:#42d6a0;--yellow:#f2c36d;--red:#ff7185;--purple:#9b8cff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#173a65 0,transparent 32%),radial-gradient(ellipse at 0 60%,#1a2143 0,transparent 28%),var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1500px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{border-left:1px solid #ffffff12;padding:22px 16px;position:sticky;top:0;height:100vh;background:#09111fe8;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:11px;padding:0 7px 24px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,var(--cyan),#6c7dff);display:grid;place-items:center;font-size:23px;color:#07131e}.brand b{font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px}.navlabel{font-size:10px;color:#6f83a3;padding:13px 12px 7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#a9bad1;text-align:right;padding:12px;border-radius:11px;font-size:12px;display:flex;align-items:center;gap:12px}.nav button span{font-size:17px;width:22px;text-align:center}.nav button.active,.nav button:hover{background:#1a2b45;color:#fff}.nav button.active{box-shadow:inset -3px 0 var(--cyan)}.sidebottom{position:absolute;bottom:18px;right:16px;left:16px}.profile{display:flex;align-items:center;gap:10px;background:#111e31;border:1px solid var(--line);border-radius:13px;padding:11px}.avatar{width:36px;height:36px;border-radius:50%;background:#314a70;display:grid;place-items:center}.profile small{display:block;color:var(--muted);font-size:10px}.main{min-width:0;padding:0 28px 45px}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.crumb{font-size:12px;color:var(--muted)}.topright{display:flex;align-items:center;gap:10px}.status{font-size:10px;color:var(--green);border:1px solid #42d6a044;padding:7px 10px;border-radius:30px}.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 11px}.page{display:none;padding-top:24px}.page.active{display:block}.welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:4px 0 22px}.welcome h1{font-size:clamp(23px,3vw,32px);margin:0 0 6px}.welcome p{color:var(--muted);font-size:12px;margin:0;line-height:1.8}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:1px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:11px}.btn.primary{background:linear-gradient(110deg,#477fe6,#8b72ed);border:0;color:white}.btn.good{background:#1c554b;border-color:#2a8a79}.btn.danger{color:#ff9aa9}.btn:disabled{opacity:.45;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat,.panel,.tile{background:linear-gradient(145deg,#142239,#101a2b);border:1px solid var(--line);border-radius:16px}.stat{padding:15px}.stat .sicon{font-size:19px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:8px}.stat strong{font-size:25px;display:block;margin-top:2px}.grid2{display:grid;grid-template-columns:1.3fr .9fr;gap:14px}.panel{padding:17px;margin-bottom:14px;min-width:0}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.head h2{font-size:14px;margin:0}.muted{color:var(--muted);font-size:10px}.drop{border:1.5px dashed #4d6688;border-radius:15px;background:#14233a88;padding:30px 15px;text-align:center;transition:.2s}.drop.drag{border-color:var(--cyan);background:#163e4588}.drop .upicon{font-size:34px}.drop h3{font-size:14px;margin:7px}.drop p{color:var(--muted);font-size:10px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:10px;color:var(--muted)}input,textarea,select{width:100%;background:#0b1423;border:1px solid var(--line);color:var(--ink);padding:11px;border-radius:10px;outline:none;font-size:12px}textarea{min-height:88px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.booklist,.lessonlist{display:grid;gap:8px}.bookitem,.lessonitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;background:#0d1829;border:1px solid #253853;border-radius:11px}.bookitem b,.lessonitem b{font-size:11px}.bookitem small,.lessonitem small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.bookicon{width:36px;height:40px;border-radius:8px;background:#243b5d;display:grid;place-items:center;font-size:18px;flex-shrink:0}.bookleft{display:flex;align-items:center;gap:10px;min-width:0}.empty{text-align:center;color:var(--muted);font-size:11px;padding:24px 8px}.progress{height:7px;background:#263750;border-radius:20px;overflow:hidden}.progress i{height:100%;display:block;background:linear-gradient(90deg,var(--cyan),#7787ff);border-radius:20px}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.tile{padding:15px;cursor:pointer;transition:.2s}.tile:hover{transform:translateY(-2px);border-color:#5275a0}.tile .ticon{font-size:23px}.tile b{display:block;font-size:12px;margin:8px 0 4px}.tile small{font-size:9px;color:var(--muted);line-height:1.7}.classgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:14px}.stage{background:#f2f4f8;color:#1b2638;border-radius:13px;min-height:350px;padding:24px;position:relative;overflow:hidden}.stage .tag{font-size:10px;color:#65728a}.stage h2{font-size:23px;color:#15243b;margin:14px 0}.stage p{font-size:14px;line-height:2;color:#36445b;white-space:pre-wrap}.stage ul{padding-right:20px;line-height:2;color:#33445c;font-size:13px}.boardtools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.boardtools button{font-size:10px;padding:7px 9px}.boardwrap{height:350px;background:#f8fafc;border-radius:12px;overflow:hidden;position:relative;touch-action:none}.boardwrap canvas{width:100%;height:100%;display:block;touch-action:none}.lessoncontrols{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.chatlog{height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px}.bubble{max-width:88%;padding:11px 13px;border-radius:13px;background:#1c2c44;font-size:11px;line-height:1.9;white-space:pre-wrap}.bubble.user{align-self:flex-start;background:#244b61}.bubble.ai{align-self:flex-end}.chatinput{display:flex;gap:7px;margin-top:10px}.chatinput input{flex:1}.quizq{padding:14px;background:#0c1728;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.quizq h3{font-size:12px;margin:0 0 10px}.option{display:block;width:100%;text-align:right;background:#15243a;border:1px solid #30415c;color:var(--ink);padding:9px 11px;border-radius:9px;margin:6px 0;font-size:11px}.option.selected{border-color:var(--cyan);background:#174047}.option.correct{border-color:var(--green)}.option.wrong{border-color:var(--red)}.note{background:#101e32;border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0}.note small{color:var(--muted);font-size:9px}.toast{position:fixed;bottom:20px;left:20px;background:#182b43;border:1px solid #3c597c;color:white;padding:12px 16px;border-radius:12px;font-size:11px;z-index:99;display:none;max-width:85vw}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:90}.modal.show{display:flex}.modalbox{width:min(480px,100%);background:#101d30;border:1px solid var(--line);border-radius:18px;padding:20px}.modalbox h2{font-size:16px;margin-top:0}.footerhint{font-size:9px;color:var(--muted);line-height:1.8;margin-top:10px}.hidden{display:none!important}.mobilemenu{display:none}
-@media(max-width:980px){.app{grid-template-columns:205px 1fr}.main{padding:0 18px 35px}.stats{grid-template-columns:repeat(2,1fr)}.classgrid,.grid2{grid-template-columns:1fr}}@media(max-width:680px){.app{display:block}.sidebar{position:fixed;z-index:50;right:0;top:0;width:250px;transform:translateX(105%);transition:.25s;box-shadow:0 0 40px #0008}.sidebar.open{transform:translateX(0)}.mobilemenu{display:inline-block}.main{padding:0 13px 30px}.top{height:62px}.welcome{align-items:flex-start;flex-direction:column}.featuregrid{grid-template-columns:repeat(2,1fr)}.stage{min-height:300px;padding:17px}.boardwrap{height:300px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:21px}}
-</style></head>
-<body><div class="app">
-<aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">ر</div><div><b>رِواق AI</b><small>SMART STUDY PLATFORM</small></div></div>
-<div class="navlabel">القائمة الرئيسية</div><nav class="nav">
-<button class="active" data-page="home"><span>⌂</span>الرئيسية</button>
-<button data-page="library"><span>▤</span>مكتبتي وكتبي</button>
-<button data-page="classroom"><span>◉</span>قاعة الشرح الذكي</button>
-<button data-page="assistant"><span>✦</span>اسأل المدرس</button>
-<button data-page="quiz"><span>✓</span>الاختبارات</button>
-<button data-page="notes"><span>✎</span>ملاحظاتي</button>
-<button data-page="planner"><span>▦</span>خطة المذاكرة</button>
-</nav><div class="navlabel">الحساب</div><nav class="nav"><button data-page="settings"><span>⚙</span>الإعدادات</button></nav>
-<div class="sidebottom"><div class="profile"><div class="avatar">👨‍🎓</div><div><b id="sideName">طالب رِواق</b><small>مساحة دراسة شخصية</small></div></div></div></aside>
-<main class="main"><header class="top"><div class="row"><button class="iconbtn mobilemenu" id="menuBtn">☰</button><div class="crumb" id="crumb">الرئيسية / لوحة التحكم</div></div><div class="topright"><span class="status" id="backendStatus">● جاري فحص المدرس</span><button class="iconbtn" id="profileBtn">👤</button></div></header>
-<section class="page active" id="page-home"><div class="welcome"><div><div class="eyebrow">مساحة تعلمك الذكية</div><h1>أهلاً بك في رِواق 👋</h1><p>ارفع كتابك وخلي المدرس الذكي يرتب لك الدروس ويشرحها خطوة بخطوة.</p></div><button class="btn primary" data-go="library">＋ أضف كتاباً جديداً</button></div>
-<div class="stats"><div class="stat"><span class="sicon">📚</span><strong id="statBooks">0</strong><small>كتاب في مكتبتك</small></div><div class="stat"><span class="sicon">🎓</span><strong id="statLessons">0</strong><small>درس تم إنشاؤه</small></div><div class="stat"><span class="sicon">⏱</span><strong id="statMinutes">0</strong><small>دقيقة دراسة مسجلة</small></div><div class="stat"><span class="sicon">⭐</span><strong id="statScore">—</strong><small>آخر نتيجة اختبار</small></div></div>
-<div class="grid2"><div class="panel"><div class="head"><h2>ابدأ التعلم</h2><span class="muted">خطوتك القادمة</span></div><div class="drop" id="quickDrop"><div class="upicon">📄</div><h3>ارفع كتاب PDF وابدأ رحلتك</h3><p>اسحب الملف هنا أو اختره من جهازك — تتم قراءة النص داخل المتصفح.</p><button class="btn primary" id="quickUpload">اختيار ملف PDF</button><input type="file" id="quickFile" accept="application/pdf" hidden></div></div>
-<div class="panel"><div class="head"><h2>آخر كتاب درستَه</h2><span class="muted">متابعة سريعة</span></div><div id="continueBook" class="empty">ما عندك كتب بعد. أضف كتابك الأول حتى نبدأ.</div></div></div>
-<div class="panel"><div class="head"><h2>أدواتك التعليمية</h2><span class="muted">كل ما تحتاجه للدراسة</span></div><div class="featuregrid">
-<div class="tile" data-go="classroom"><div class="ticon">🎙️</div><b>شرح صوتي وسبورة</b><small>استمع للشرح وشاهد النقاط على السبورة.</small></div>
-<div class="tile" data-go="assistant"><div class="ticon">🤖</div><b>مدرس يسأل ويجيب</b><small>اسأل عن أي فقرة من كتابك.</small></div>
-<div class="tile" data-go="quiz"><div class="ticon">🧠</div><b>اختبر معلوماتك</b><small>اختبارات مبنية على محتوى الكتاب.</small></div>
-<div class="tile" data-go="notes"><div class="ticon">📝</div><b>دفتر الملاحظات</b><small>احفظ أفكارك وملاحظاتك لكل كتاب.</small></div>
-<div class="tile" data-go="planner"><div class="ticon">📅</div><b>خطة مذاكرة</b><small>نظّم وقتك وجلساتك الدراسية.</small></div>
-<div class="tile" data-go="library"><div class="ticon">📚</div><b>مكتبة الكتب</b><small>اجمع كتبك وارجع لدروسك بأي وقت.</small></div>
-</div></div></section>
-<section class="page" id="page-library"><div class="welcome"><div><div class="eyebrow">مكتبتك الخاصة</div><h1>الكتب والمصادر</h1><p>كل كتاب تضيفه يتحول إلى مادة دراسية قابلة للشرح والمراجعة.</p></div></div>
-<div class="panel"><div class="head"><h2>إضافة كتاب جديد</h2><span class="muted">PDF فقط · حتى 25MB</span></div><div class="drop" id="mainDrop"><div class="upicon">📘</div><h3>اسحب ملف PDF إلى هنا</h3><p>أو اضغط لاختيار ملف من جهازك</p><button class="btn primary" id="choosePdf">اختيار ملف PDF</button><input type="file" id="pdfFile" accept="application/pdf" hidden></div><div class="field"><label>اسم المادة أو الكتاب (اختياري)</label><input id="bookTitle" placeholder="مثلاً: أساسيات الأحياء"></div><div id="uploadProgress" class="hidden"><div class="row" style="justify-content:space-between"><span class="muted" id="uploadLabel">جاري قراءة الملف</span><span class="muted" id="uploadPct">0%</span></div><div class="progress"><i id="uploadBar" style="width:0%"></i></div></div><p class="footerhint">الملف لا يُرفع إلى خادم المنصة في هذه النسخة؛ يتم استخراج النص محلياً وحفظه على جهازك. ملفات PDF المصورة التي لا تحتوي على نص تحتاج OCR غير متاح حالياً.</p></div>
-<div class="panel"><div class="head"><h2>مكتبتي</h2><span class="muted" id="bookCount">0 كتاب</span></div><div id="bookList" class="booklist"><div class="empty">مكتبتك فارغة حالياً.</div></div></div></section>
-<section class="page" id="page-classroom"><div class="welcome"><div><div class="eyebrow">التعلم التفاعلي</div><h1>قاعة الشرح الذكي</h1><p>شرح من محتوى كتابك مع سبورة إلكترونية وصوت متزامن.</p></div><select id="classBook" style="max-width:240px"><option value="">اختر كتاباً</option></select></div>
-<div class="panel"><div class="head"><h2 id="lessonTitle">اختر كتاباً لبدء الدرس</h2><span class="muted" id="lessonMeta">الشرح والسبورة</span></div><div class="classgrid"><div><div class="stage"><div class="tag" id="slideCounter">رِواق AI · قاعة الدرس</div><h2 id="slideTitle">أهلاً بك في قاعة الشرح</h2><p id="slideText">بعد اختيار الكتاب اضغط «حضّر الشرح» ليحلل المدرس محتوى الدرس ويقسمه إلى شرائح تعليمية.</p><ul id="slidePoints"></ul></div><div class="lessoncontrols"><button class="btn" id="prevSlide">السابق</button><div class="row"><button class="btn" id="speakBtn">🔊 استمع</button><button class="btn primary" id="playAll">▶ ابدأ الشرح</button></div><button class="btn" id="nextSlide">التالي</button></div><div class="row" style="margin-top:12px"><button class="btn primary" id="prepareLesson">✦ حضّر شرحاً بالذكاء الاصطناعي</button><button class="btn" id="stopSpeak">إيقاف الصوت</button></div></div>
-<div><div class="head"><h2>السبورة الإلكترونية</h2><span class="muted">ارسم واكتب أثناء الشرح</span></div><div class="boardtools"><button class="btn" data-tool="pen">✎ قلم</button><button class="btn" data-tool="marker">🖍 تمييز</button><button class="btn" data-tool="eraser">ممحاة</button><button class="btn" id="boardText">＋ نص</button><button class="btn" id="undoBoard">↶ تراجع</button><button class="btn danger" id="clearBoard">مسح</button></div><div class="boardwrap"><canvas id="board"></canvas></div><div class="footerhint">الكتابة والرسم على السبورة مؤقتان داخل الجلسة الحالية.</div></div></div></div></section>
-<section class="page" id="page-assistant"><div class="welcome"><div><div class="eyebrow">مساعدك الدراسي</div><h1>اسأل المدرس</h1><p>اسأل عن أي مفهوم، وخلي الإجابة تعتمد على النص المستخرج من كتابك.</p></div></div><div class="panel"><div class="row"><select id="chatBook" style="max-width:300px"><option value="">اختر كتاباً للسؤال عنه</option></select><span class="muted">الإجابة مرتبطة بالمصدر المختار</span></div><div class="chatlog" id="chatLog"><div class="bubble ai">أهلاً! اختَر كتاباً من الأعلى واسألني عن أي فقرة أو مفهوم فيه.</div></div><div class="chatinput"><input id="chatInput" placeholder="اكتب سؤالك هنا..."><button class="btn" id="voiceQuestion">🎤</button><button class="btn primary" id="sendQuestion">إرسال</button></div><div class="footerhint">إذا لم يكن خادم الذكاء الاصطناعي مفعّلاً، ستظهر لك رسالة واضحة بدلاً من إجابة وهمية.</div></div></section>
-<section class="page" id="page-quiz"><div class="welcome"><div><div class="eyebrow">قياس الفهم</div><h1>الاختبارات الذكية</h1><p>ولّد اختباراً من محتوى كتابك واعرف شنو تحتاج تراجع.</p></div></div><div class="panel"><div class="row"><select id="quizBook" style="max-width:300px"><option value="">اختر كتاباً</option></select><button class="btn primary" id="makeQuiz">إنشاء اختبار من الكتاب</button></div><div id="quizArea" style="margin-top:15px"><div class="empty">اختر كتاباً وأنشئ اختبارك الأول.</div></div></div></section>
-<section class="page" id="page-notes"><div class="welcome"><div><div class="eyebrow">دفترك الدراسي</div><h1>ملاحظاتي</h1><p>سجّل الملاحظات واربطها بكتبك حتى ترجع لها بسهولة.</p></div></div><div class="panel"><div class="field"><label>الكتاب المرتبط</label><select id="noteBook"><option value="">بدون كتاب</option></select></div><div class="field"><label>عنوان الملاحظة</label><input id="noteTitle" placeholder="عنوان مختصر"></div><div class="field"><label>المحتوى</label><textarea id="noteBody" placeholder="اكتب ملاحظتك أو ملخص الدرس..."></textarea></div><button class="btn primary" id="saveNote">حفظ الملاحظة</button></div><div class="panel"><div class="head"><h2>الملاحظات المحفوظة</h2><span class="muted" id="noteCount">0</span></div><div id="notesList"><div class="empty">لا توجد ملاحظات بعد.</div></div></div></section>
-<section class="page" id="page-planner"><div class="welcome"><div><div class="eyebrow">إدارة الوقت</div><h1>خطة المذاكرة</h1><p>قسّم الدراسة إلى جلسات قصيرة قابلة للإنجاز.</p></div></div><div class="panel"><div class="row"><select id="planBook" style="max-width:300px"><option value="">اختر كتاباً</option></select><button class="btn primary" id="makePlan">إنشاء خطة ذكية</button></div><div id="planArea" style="margin-top:14px"><div class="empty">اختر كتاباً لإنشاء خطة مذاكرة.</div></div></div><div class="panel"><div class="head"><h2>مؤقت التركيز</h2><span class="muted">جلسة بومودورو</span></div><div style="text-align:center;padding:12px"><div id="timer" style="font-size:52px;font-weight:800;direction:ltr">25:00</div><div class="row" style="justify-content:center"><button class="btn primary" id="timerStart">ابدأ</button><button class="btn" id="timerPause">إيقاف مؤقت</button><button class="btn" id="timerReset">إعادة</button></div></div></div></section>
-<section class="page" id="page-settings"><div class="welcome"><div><div class="eyebrow">تخصيص التجربة</div><h1>الإعدادات</h1><p>خصص اسمك وصوت الشرح وبيانات الدراسة.</p></div></div><div class="panel"><div class="field"><label>اسم الطالب</label><input id="studentName" placeholder="اسمك"></div><div class="field"><label>مستواك الدراسي</label><select id="studentLevel"><option>متوسط</option><option>إعدادي</option><option>جامعي</option><option>تعلم ذاتي</option></select></div><div class="field"><label>مفتاح OpenAI API الخاص بك</label><input id="apiKey" type="password" autocomplete="off" placeholder="الصق مفتاح API هنا"><small class="footerhint">يُحفظ المفتاح على هذا الجهاز فقط. استخدام API مدفوع حسب الاستهلاك؛ لا تشارك المفتاح مع أحد.</small></div><div class="field"><label>نموذج الذكاء الاصطناعي</label><select id="aiModel"><option value="gpt-5.6-sol">GPT-5.6 Sol</option><option value="gpt-6.2-sol">GPT-6.2 Sol</option><option value="gpt-6.2-astra">GPT-6.2 Astra</option><option value="gpt-5.5">GPT-5.5</option></select></div><div class="field"><label>صوت الشرح من أصوات جهازك</label><select id="voiceSelect"><option value="">الصوت الافتراضي</option></select></div><div class="field"><label>سرعة القراءة</label><input type="range" id="voiceRate" min=".7" max="1.25" step=".05" value="1"></div><div class="row"><button class="btn primary" id="saveSettings">حفظ الإعدادات</button><button class="btn" id="testApi">اختبار اتصال OpenAI</button></div></div><div class="panel"><div class="head"><h2>حالة الخدمات</h2><button class="btn" id="checkHealth">فحص مجدداً</button></div><div id="healthDetails" class="muted">يتم فحص الاتصال...</div><p class="footerhint">ملاحظة: هذه النسخة تحفظ الكتب والملاحظات والتقدم محلياً على نفس الجهاز والمتصفح. لا يوجد حالياً تسجيل دخول أو مزامنة بين الأجهزة.</p></div><div class="panel"><div class="head"><h2>إدارة البيانات</h2></div><button class="btn danger" id="clearData">حذف بيانات هذه المنصة من هذا الجهاز</button></div></section>
-</main></div><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modalbox"><h2 id="modalTitle">إشعار</h2><p id="modalText" class="muted"></p><div class="row" style="justify-content:flex-end"><button class="btn primary" id="modalClose">حسناً</button></div></div></div>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#141a2a;--mu:#6b7385;--ac:#2f5bff;--ok:#12a97a;--ln:#e4e7ef}
+[data-th=dark]{--bg:#0a0e1a;--card:#121a2e;--tx:#eaf0ff;--mu:#8e9bb8;--ac:#6c7bff;--ln:#222d4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,Tahoma,sans-serif;padding-bottom:96px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:21px;font-weight:800;margin:0}
+button{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:999px;padding:8px 15px;font:inherit;cursor:pointer;transition:.15s}
+button.p{background:var(--ac);color:#fff;border:0;font-weight:700}
+button:active{transform:scale(.96)}
+main{max-width:1100px;margin:auto;padding:8px 16px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 24px rgba(20,30,60,.06)}
+#drop{border:2px dashed var(--ln);text-align:center;padding:40px 10px;cursor:pointer}
+#drop.o{border-color:var(--ac)}
+.bar{height:7px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--ln)}
+.mu{color:var(--mu);font-size:13px}
+#room{display:none;grid-template-columns:1fr;gap:14px}
+#room.dw{grid-template-columns:1fr 340px}
+@media(max-width:820px){#room.dw{grid-template-columns:1fr}}
+#side{display:none}#room.dw #side{display:block}
+.board{position:relative;background:#fff;border-radius:26px;box-shadow:0 10px 40px rgba(20,30,60,.12);overflow:hidden}
+canvas{width:100%;height:min(62vh,560px);display:block;touch-action:none}
+#say{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:min(92%,660px);background:#fff;color:#141a2a;border-radius:20px;padding:12px 18px;box-shadow:0 8px 30px rgba(0,0,0,.16);text-align:center;font-size:18px;font-weight:700;line-height:1.9}
+#say b{background:#dbe6ff;border-radius:6px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+.tools input[type=color]{width:34px;height:34px;border:0;background:none;padding:0}
+.ls{max-height:180px;overflow:auto}
+.ls div{padding:8px;border-radius:10px;cursor:pointer;font-size:14px}
+.ls div.c{background:rgba(47,91,255,.12)}.ls div.d::before{content:"✓ ";color:var(--ok)}
+#chat{max-height:200px;overflow:auto;font-size:14px;line-height:1.8}
+#chat p{margin:4px 0}
+.dock{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(94%,720px);align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.22);z-index:9}
+body.in .dock{display:flex}
+.dock input{flex:1;border:0;background:transparent;color:var(--tx);font:inherit;font-size:16px;outline:0;padding:6px}
+.dock #mic{width:46px;height:46px;padding:0;background:#141a2a;color:#fff;border:0}
+.dock #ask{width:42px;height:42px;padding:0}
+input[type=text],input[type=url],input[type=password]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:9px;font:inherit}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:20px;max-width:420px;width:92%}
+dialog label{display:block;margin:10px 0 4px;font-size:13px}
+.qq{padding:8px 0;border-top:1px solid var(--ln)}.qq label{display:block;padding:3px 0}
+.fb{font-size:13px;margin-top:4px}.fb.g{color:var(--ok)}.fb.r{color:#e5484d}
+body{background-attachment:fixed}
+[data-th=dark] body{background:radial-gradient(900px 500px at 85% -10%,rgba(108,123,255,.22),transparent),radial-gradient(700px 400px at 0% 100%,rgba(0,214,170,.1),transparent),var(--bg)}
+[data-th=dark] .card{border:1px solid var(--ln);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+button.p,.dock #mic{background:linear-gradient(135deg,#6c7bff,#9b5cff);color:#fff;box-shadow:0 6px 20px rgba(108,123,255,.35)}
+.board{background:#0f1626;border:1px solid #222d4a;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#say{background:rgba(18,26,46,.88);backdrop-filter:blur(12px);color:#eaf0ff;border:1px solid #2a3658}
+#say b{background:rgba(108,123,255,.4)}
+header{background:transparent;backdrop-filter:blur(10px)}
+.dock{border:1px solid var(--ln);backdrop-filter:blur(14px)}
+</style>
+</head>
+<body>
+<header><h1>🎓 المدرس الذكي</h1><div><button id="home">مكتبتي</button> <button id="th">🌓</button> <button id="cfgb">⚙️</button></div></header>
+<main>
+<section id="lib">
+ <div class="card" id="drop"><div style="font-size:34px">📄</div><div>اسحب ملف PDF هنا أو اضغط للاختيار</div><div class="mu">يُعالج داخل المتصفح ولا يُرفع لأي خادم</div>
+ <input id="file" type="file" accept="application/pdf" hidden>
+ <div id="prog" style="display:none"><div class="bar"><i></i></div><div class="mu" id="pt"></div></div></div>
+ <div class="card"><b>مكتبتي</b><div id="books"></div></div>
+</section>
+<section id="room">
+ <div>
+  <div class="board"><canvas id="cv"></canvas><div id="say">اضغط «ابدأ»</div></div>
+  <div class="tools" style="justify-content:center"><button class="p" id="go">▶ ابدأ</button><button id="pz">⏸ إيقاف</button><button id="prev">⏮</button><button id="next">⏭</button><button data-t="pen">✏️</button><button data-t="er">🧽</button><input type="color" id="col" value="#ffffff"><button id="undo">↩️</button><button id="clr">🗑</button><button id="sv">💾</button><label class="mu">السرعة <input type="range" id="rate" min=".6" max="1.4" step=".1" value="1"></label></div>
+  <div class="bar"><i id="pb"></i></div><div class="mu" id="st" style="text-align:center"></div>
+ </div>
+ <div id="side">
+  <div class="card"><b id="bt"></b><div class="ls" id="ls"></div></div>
+  <div class="card"><b>مساعد الطالب</b><div class="tools"><button data-a="لخّص هذا الدرس بنقاط واضحة">لخّص</button><button data-a="استخرج أهم التعاريف في هذا الدرس">تعاريف</button><button data-a="استخرج القوانين والمعادلات في هذا الدرس">قوانين</button><button data-a="أعد شرح الدرس ببساطة أكثر مع مثال">أبسط</button><button class="p" id="qb">📝 اختبرني</button><button id="qa">📚 اختبار شامل</button></div><div id="qz"></div></div>
+  <div class="card"><b>المحادثة</b><div id="chat"></div></div>
+ </div>
+</section>
+<div class="dock"><button id="dw">☰</button><button id="mic">🎤</button><input type="text" id="q" placeholder="اسألني أي شيء..."><button class="p" id="ask">➤</button></div>
+</main>
+<dialog id="dlg"><b>إعدادات الذكاء الاصطناعي</b>
+ <p class="mu">أدخل عنوان واجهة متوافقة مع OpenAI (chat/completions). يُفضّل وسيط (Proxy) على خادمك يخفي المفتاح. تُحفظ الإعدادات في متصفحك فقط، ولا يوجد أي مفتاح داخل الملف.</p>
+ <label>عنوان الواجهة</label><input type="url" id="cu" placeholder="https://your-proxy.example.com/v1/chat/completions">
+ <label>النموذج</label><input type="text" id="cm" placeholder="model name">
+ <label>المفتاح (اختياري)</label><input type="password" id="ck"><label>واجهة الصوت TTS (متوافقة مع audio/speech، اختياري)</label><input type="url" id="tu"><label>نموذج الصوت / اسم الصوت</label><input type="text" id="tm" placeholder="tts-1"><input type="text" id="tv" placeholder="alloy" style="margin-top:6px">
+ <p><button class="p" id="csv">حفظ</button> <button id="ccl">إغلاق</button></p></dialog>
 <script>
-(function(){
-"use strict";
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const $=id=>document.getElementById(id), DB="riwaqAI_v1";
-let state={books:[],notes:[],stats:{minutes:0,lastScore:null},settings:{name:"طالب رِواق",level:"متوسط",voice:"",rate:1,apiKey:"",model:"gpt-5.6-sol"},currentBook:null,slides:[],slide:0,quiz:[],answers:{},boardHistory:[],tool:"pen"};
-let db;
-function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",3200)}
-function modal(t,m){$("modalTitle").textContent=t;$("modalText").textContent=m;$("modal").classList.add("show")}
-$("modalClose").onclick=()=>$("modal").classList.remove("show");
-function load(){try{const x=JSON.parse(localStorage.getItem(DB)||"{}");state.books=x.books||[];state.notes=x.notes||[];state.stats=x.stats||state.stats;state.settings={...state.settings,...(x.settings||{})}}catch(e){}}
-function save(){try{localStorage.setItem(DB,JSON.stringify({books:state.books,notes:state.notes,stats:state.stats,settings:state.settings}))}catch(e){toast("مساحة التخزين ممتلئة؛ احذف كتباً قديمة أو ملاحظات.")}}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function book(){return state.books.find(b=>b.id===state.currentBook)||state.books[0]||null}
-function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));const labels={home:"لوحة التحكم",library:"مكتبتي",classroom:"قاعة الشرح",assistant:"اسأل المدرس",quiz:"الاختبارات",notes:"الملاحظات",planner:"خطة المذاكرة",settings:"الإعدادات"};$("crumb").textContent="رِواق / "+(labels[name]||name);$("sidebar").classList.remove("open");if(name==="classroom")resizeBoard()}
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
-$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");$("profileBtn").onclick=()=>showPage("settings");
-function refresh(){const b=book();$("statBooks").textContent=state.books.length;$("statLessons").textContent=state.books.reduce((n,x)=>n+(x.lessons?.length||0),0);$("statMinutes").textContent=state.stats.minutes;$("statScore").textContent=state.stats.lastScore==null?"—":state.stats.lastScore+"%";$("sideName").textContent=state.settings.name||"طالب رِواق";$("bookCount").textContent=state.books.length+" كتاب";$("studentName").value=state.settings.name;$("studentLevel").value=state.settings.level;if($("apiKey"))$("apiKey").value=state.settings.apiKey||"";if($("aiModel"))$("aiModel").value=state.settings.model||"gpt-5.6-sol";
-const list=state.books.map(x=>'<div class="bookitem"><div class="bookleft"><div class="bookicon">📕</div><div style="min-width:0"><b>'+esc(x.title)+'</b><small>'+x.pages+' صفحة · '+Math.round((x.text||"").length/1000)+' ألف حرف</small></div></div><div class="row"><button class="btn" data-open="'+x.id+'">فتح</button><button class="btn danger" data-delete="'+x.id+'">حذف</button></div></div>').join("");$("bookList").innerHTML=list||'<div class="empty">مكتبتك فارغة حالياً. أضف أول كتاب حتى تبدأ.</div>';
-["classBook","chatBook","quizBook","noteBook","planBook"].forEach(id=>{const el=$(id),v=el.value;const first=id==="noteBook"?'<option value="">بدون كتاب</option>':'<option value="">اختر كتاباً</option>';el.innerHTML=first+state.books.map(x=>'<option value="'+x.id+'">'+esc(x.title)+'</option>').join("");if(state.books.some(x=>x.id===v))el.value=v;else if(b)el.value=b.id});
-$("continueBook").innerHTML=b?'<div class="bookleft"><div class="bookicon">📘</div><div style="flex:1"><b>'+esc(b.title)+'</b><small>'+b.pages+' صفحة · تمت إضافته '+new Date(b.added).toLocaleDateString("ar-IQ")+'</small><div class="progress" style="margin-top:9px"><i style="width:'+(b.progress||0)+'%"></i></div></div></div><button class="btn primary" style="margin-top:13px" data-resume="'+b.id+'">متابعة الدراسة</button>':'<div class="empty">ما عندك كتب بعد. أضف كتابك الأول حتى نبدأ.</div>';
-document.querySelectorAll("[data-open],[data-resume]").forEach(x=>x.onclick=()=>{state.currentBook=x.dataset.open||x.dataset.resume;refresh();showPage("classroom")});
-document.querySelectorAll("[data-delete]").forEach(x=>x.onclick=()=>{if(confirm("حذف هذا الكتاب ودروسه؟")){state.books=state.books.filter(b=>b.id!==x.dataset.delete);if(state.currentBook===x.dataset.delete)state.currentBook=null;save();refresh()}});
-$("noteCount").textContent=state.notes.length+" ملاحظة";$("notesList").innerHTML=state.notes.map(n=>'<div class="note"><div class="row" style="justify-content:space-between"><b>'+esc(n.title)+'</b><button class="btn danger" data-note-del="'+n.id+'">حذف</button></div><small>'+esc(n.bookTitle||"بدون كتاب")+' · '+new Date(n.date).toLocaleDateString("ar-IQ")+'</small><p style="font-size:11px;line-height:1.9;white-space:pre-wrap">'+esc(n.body)+'</p></div>').join("")||'<div class="empty">لا توجد ملاحظات بعد.</div>';document.querySelectorAll("[data-note-del]").forEach(x=>x.onclick=()=>{state.notes=state.notes.filter(n=>n.id!==x.dataset.noteDel);save();refresh()});
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert("مساحة التخزين ممتلئة. احذف كتاباً.");return false}};
+let cfg=ld("cfg",{}),books=ld("bk",[]),B=null,gen=0,steps=[],si=0,paused=false;
+
+/* ===== المكتبة ===== */
+function renderLib(){const el=$("#books");el.innerHTML=books.length?"":'<div class="mu">لا توجد كتب بعد</div>';
+ books.forEach(b=>{const d=document.createElement("div");d.className="bk";
+  d.innerHTML=`<div><b>${esc(b.name)}</b><div class="mu">${b.pg.length} صفحة · ${b.ls.length} درس · إنجاز ${Math.round(b.done.length/b.ls.length*100)}%${b.ocr?` · ${b.ocr} صفحة تحتاج OCR`:""}</div></div><div><button class="p">متابعة</button> <button>حذف</button></div>`;
+  d.querySelectorAll("button")[0].onclick=()=>open(b);
+  d.querySelectorAll("button")[1].onclick=()=>{if(confirm("حذف الكتاب؟")){books=books.filter(x=>x!==b);sv("bk",books);renderLib()}};
+  el.append(d)})}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* ===== رفع وتحليل PDF ===== */
+const drop=$("#drop");
+drop.onclick=()=>$("#file").click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("o")};
+drop.ondragleave=()=>drop.classList.remove("o");
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove("o");load(e.dataTransfer.files[0])};
+$("#file").onchange=e=>load(e.target.files[0]);
+async function load(f){
+ if(!f||f.type!=="application/pdf")return alert("اختر ملف PDF صحيحاً");
+ if(f.size>60e6)return alert("الحجم يتجاوز 60MB");
+ const p=$("#prog");p.style.display="block";
+ try{
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,pg=[];let ocr=0;
+  for(let i=1;i<=pdf.numPages;i++){
+   const pgo=await pdf.getPage(i);let t=(await pgo.getTextContent()).items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim();
+   if(t.length<20){$("#pt").textContent=`OCR للصفحة ${i} (قد يستغرق وقتاً)...`;try{t=await doOcr(pgo)}catch(e){}}
+   if(t.length<20)ocr++;pg.push(t);
+   p.querySelector("i").style.width=i/pdf.numPages*100+"%";$("#pt").textContent=`تحليل الصفحة ${i} من ${pdf.numPages}`;
+   if(i%5==0)await new Promise(r=>setTimeout(r))}
+  const ls=[],N=4;
+  for(let i=0;i<pg.length;i+=N){const tx=pg.slice(i,i+N).join(" ");if(tx.trim())ls.push({t:(tx.slice(0,45)||"درس")+"…",a:i+1,b:Math.min(i+N,pg.length),x:tx})}
+  if(!ls.length)throw Error("لم يُستخرج نص. الملف ممسوح ضوئياً ويحتاج OCR (غير مفعّل في هذه النسخة).");
+  const b={id:Date.now(),name:f.name.replace(/\.pdf$/i,""),pg,ls,ocr,cur:0,done:[]};
+  books.push(b);if(sv("bk",books)){renderLib();$("#pt").textContent=ocr?`اكتمل، لكن ${ocr} صفحة بلا نص (تحتاج OCR)`:"اكتمل التحليل ✓"}else books.pop();
+ }catch(e){$("#pt").textContent="خطأ: "+e.message}
 }
-async function readPDF(file){if(!file||(!(file.type==="application/pdf")&&!/\\.pdf$/i.test(file.name||""))){toast("اختَر ملف PDF صحيحاً");return}if(file.size>25*1024*1024){toast("حجم الملف أكبر من 25MB");return}if(!window.pdfjsLib){modal("مكتبة PDF غير متاحة","تحقق من اتصال الإنترنت ثم أعد المحاولة.");return}
-$("uploadProgress").classList.remove("hidden");$("uploadBar").style.width="0%";let text="",pages=0;
-try{const buf=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buf}).promise;pages=pdf.numPages;
-for(let i=1;i<=pages;i++){const p=await pdf.getPage(i),c=await p.getTextContent(),line=c.items.map(z=>z.str).join(" ");if(line.trim())text+="\n[صفحة "+i+"] "+line;$("uploadPct").textContent=Math.round(i/pages*100)+"%";$("uploadBar").style.width=(i/pages*100)+"%";$("uploadLabel").textContent="قراءة الصفحة "+i+" من "+pages}
-if(text.replace(/\s/g,"").length<80){modal("الملف يبدو مصوراً","لم أستطع استخراج نص كافٍ من هذا PDF. قد يكون الكتاب صوراً ممسوحة ويحتاج OCR.");return}
-const title=$("bookTitle").value.trim()||file.name.replace(/\.pdf$/i,"");const item={id:"b"+Date.now(),title,pages,text,added:Date.now(),progress:0,lessons:[]};state.books.unshift(item);state.currentBook=item.id;save();refresh();$("bookTitle").value="";toast("تمت إضافة الكتاب بنجاح");showPage("classroom")
-}catch(e){modal("تعذر قراءة PDF",e.message||"حدث خطأ أثناء قراءة الملف.")}finally{setTimeout(()=>$("uploadProgress").classList.add("hidden"),1200)}
-}
-$("quickUpload").onclick=()=>$("quickFile").click();$("choosePdf").onclick=()=>$("pdfFile").click();$("quickFile").onchange=e=>readPDF(e.target.files[0]);$("pdfFile").onchange=e=>readPDF(e.target.files[0]);
-["quickDrop","mainDrop"].forEach(id=>{const el=$(id);el.ondragover=e=>{e.preventDefault();el.classList.add("drag")};el.ondragleave=()=>el.classList.remove("drag");el.ondrop=e=>{e.preventDefault();el.classList.remove("drag");readPDF(e.dataTransfer.files[0])}});
-$("classBook").onchange=e=>{state.currentBook=e.target.value;state.slides=[];renderSlide()};
-function chunksFor(b,question){const raw=b.text||"";if(!question)return raw.slice(0,16000);const terms=question.toLowerCase().split(/[\s،,.؟!؛:()]+/).filter(x=>x.length>2);const pages=raw.split(/(?=\[صفحة \d+\])/g);const ranked=pages.map((p,i)=>({p,i,score:terms.reduce((n,t)=>n+(p.toLowerCase().includes(t)?1:0),0)})).sort((a,b)=>b.score-a.score||a.i-b.i);let out="",used=0;for(const x of ranked){if(!x.score)continue;const part=x.p.slice(0,2600);if(used+part.length>16000)continue;out+=part+"\n";used+=part.length;if(used>12500)break}return out||raw.slice(0,16000)}
-async function ai(mode,extra){
-const b=book();if(!b)throw new Error("اختر كتاباً أولاً");
-const key=(state.settings.apiKey||"").trim();if(!key)throw new Error("أدخل مفتاح OpenAI API من الإعدادات أولاً.");
-const prompts={
-teach:"حوّل محتوى الكتاب إلى شرح دراسي عربي واضح. أرجع JSON فقط بهذا الشكل: {title:string,slides:[{title:string,narration:string,board:string[]}]}. أنشئ 4 إلى 7 شرائح. narration نص شرح، وboard نقاط قصيرة أو معادلات أو مخطط نصي للسبورة. لا تخترع معلومات خارج المصدر.",
-ask:"أجب عن سؤال الطالب اعتماداً حصراً على مقتطف الكتاب. أرجع JSON فقط: {answer:string,evidence:string}. إذا لم تجد الإجابة فقل إن المصدر لا يحتوي معلومات كافية ولا تخمن.",
-quiz:"أنشئ 5 أسئلة اختيار من متعدد من محتوى الكتاب. أرجع JSON فقط: {questions:[{question:string,options:[string,string,string,string],correct:number,explanation:string}]}. correct رقم من 0 إلى 3.",
-plan:"أنشئ خطة مذاكرة عملية. أرجع JSON فقط: {title:string,sessions:[{name:string,duration:string,goal:string,tasks:string[]}]}. أنشئ 4 إلى 6 جلسات."
-};
-const inputText="عنوان الكتاب: "+b.title+"\nالمستوى: "+state.settings.level+"\nمحتوى الكتاب المستخرج:\n"+chunksFor(b,extra?.question)+"\n\n"+(mode==="ask"?"سؤال الطالب: "+(extra?.question||""):"نفّذ المهمة: "+mode);
-const response=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:state.settings.model||"gpt-5.6-sol",instructions:"أنت مدرس خبير في رِواق AI. التزم بالمصدر واشرح بالعربية ولا تخترع. "+(prompts[mode]||prompts.ask),input:inputText,text:{format:{type:"json_object"}},max_output_tokens:3500,store:false})});
-let data;try{data=await response.json()}catch(e){throw new Error("تعذر قراءة رد OpenAI. تحقق من الإنترنت.")};
-if(!response.ok){const msg=data?.error?.message||("خطأ HTTP "+response.status);if(response.status===401)throw new Error("مفتاح API غير صحيح أو غير مفعل.");if(response.status===429)throw new Error("وصلت إلى حد الاستخدام أو الرصيد؛ تحقق من الفوترة.");throw new Error(msg)}
-let out=data.output_text;if(!out&&Array.isArray(data.output)){out=data.output.flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n")}
-if(!out)throw new Error("وصل رد فارغ من النموذج.");
-try{return JSON.parse(out)}catch(e){throw new Error("رد النموذج لم يكن بصيغة JSON متوقعة. أعد المحاولة.")}
-}
-$("prepareLesson").onclick=async()=>{const b=book();if(!b){toast("أضف كتاباً أولاً");return}if(!b.lessons.length){const parts=b.text.split(/(?=\[صفحة \d+\])/g).filter(x=>x.trim());b.lessons=parts.slice(0,20).map((x,i)=>({title:"جزء "+(i+1),text:x.slice(0,4500)}));save()}$("prepareLesson").disabled=true;$("prepareLesson").textContent="جاري تحضير الشرح...";try{const r=await ai("teach");state.slides=r.slides||[];state.slide=0;if(!state.slides.length)throw new Error("لم يتم إنشاء شرائح");$("lessonTitle").textContent=r.title||b.title;renderSlide();toast("تم تحضير الدرس بالاعتماد على كتابك")}catch(e){modal("تعذر تحضير الشرح",e.message)}finally{$("prepareLesson").disabled=false;$("prepareLesson").textContent="✦ حضّر شرحاً بالذكاء الاصطناعي"}};
-function drawBoard(items){if(!canvas.clientWidth)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.fillStyle="#f8fafc";ctx.fillRect(0,0,w,h);ctx.fillStyle="#1d3557";ctx.font="bold 18px IBM Plex Sans Arabic";ctx.fillText("ملخص الشريحة",w-18,34);ctx.font="15px IBM Plex Sans Arabic";items.forEach((t,i)=>ctx.fillText("• "+String(t).slice(0,52),w-18,75+i*38));}
-function renderSlide(){const s=state.slides[state.slide];if(!s){$("slideTitle").textContent="حضّر شرحاً للبدء";$("slideText").textContent="اضغط زر تحضير الشرح حتى ينشئ المدرس شرائح من كتابك."; $("slidePoints").innerHTML="";$("slideCounter").textContent="رِواق AI";return}$("slideTitle").textContent=s.title||"الشرح";$("slideText").textContent=s.narration||"";$("slidePoints").innerHTML=(s.board||[]).map(x=>"<li>"+esc(x)+"</li>").join("");$("slideCounter").textContent="الشريحة "+(state.slide+1)+" من "+state.slides.length;$("lessonMeta").textContent="الشريحة "+(state.slide+1)+" · شرح مرتبط بالمصدر";drawBoard(s.board||[])}
-$("prevSlide").onclick=()=>{if(state.slide>0){state.slide--;renderSlide()}};$("nextSlide").onclick=()=>{if(state.slide<state.slides.length-1){state.slide++;renderSlide()}};
-function speak(text,onend){if(!("speechSynthesis"in window)){toast("ميزة الصوت غير مدعومة في هذا المتصفح");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ar-IQ";u.rate=Number(state.settings.rate)||1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.name===state.settings.voice)||voices.find(x=>x.lang==="ar-IQ")||voices.find(x=>x.lang.startsWith("ar"));if(v)u.voice=v;if(onend)u.onend=onend;speechSynthesis.speak(u)}
-$("speakBtn").onclick=()=>{const s=state.slides[state.slide];if(s)speak(s.narration||s.title)};
-$("playAll").onclick=()=>{if(!state.slides.length){toast("حضّر الشرح أولاً");return}let i=state.slide;const next=()=>{if(i>=state.slides.length)return;state.slide=i;renderSlide();speak(state.slides[i].narration||state.slides[i].title,()=>{i++;next()})};next()};
-$("stopSpeak").onclick=()=>speechSynthesis.cancel();
-let canvas=$("board"),ctx=canvas.getContext("2d"),drawing=false,last=null;
-function resizeBoard(){const r=canvas.getBoundingClientRect();if(!r.width)return;const old=document.createElement("canvas");old.width=canvas.width;old.height=canvas.height;old.getContext("2d").drawImage(canvas,0,0);canvas.width=Math.round(r.width*devicePixelRatio);canvas.height=Math.round(r.height*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.fillStyle="#f8fafc";ctx.fillRect(0,0,r.width,r.height);if(old.width)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height)}
-window.addEventListener("resize",resizeBoard);function boardSave(){state.boardHistory.push(canvas.toDataURL());if(state.boardHistory.length>15)state.boardHistory.shift()}
-canvas.addEventListener("pointerdown",e=>{drawing=true;last={x:e.offsetX,y:e.offsetY};boardSave();canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener("pointermove",e=>{if(!drawing)return;const x=e.offsetX,y=e.offsetY;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(x,y);ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=state.tool==="eraser"?"#f8fafc":state.tool==="marker"?"rgba(255,210,60,.35)":"#2553a5";ctx.lineWidth=state.tool==="eraser"?24:state.tool==="marker"?18:3;ctx.stroke();last={x,y}});
-canvas.addEventListener("pointerup",()=>drawing=false);canvas.addEventListener("pointercancel",()=>drawing=false);
-document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{state.tool=b.dataset.tool;toast("الأداة: "+b.textContent)});
-$("undoBoard").onclick=()=>{const data=state.boardHistory.pop();if(data){const im=new Image();im.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width/devicePixelRatio,canvas.height/devicePixelRatio)};im.src=data}};
-$("clearBoard").onclick=()=>{boardSave();resizeBoard()};$("boardText").onclick=()=>{const t=prompt("اكتب النص الذي تريد إضافته للسبورة");if(t){boardSave();ctx.fillStyle="#18365f";ctx.font="bold 18px IBM Plex Sans Arabic";ctx.fillText(t,canvas.clientWidth-20,40)}};
-function addBubble(t,who){const el=document.createElement("div");el.className="bubble "+who;el.textContent=t;$("chatLog").appendChild(el);$("chatLog").scrollTop=$("chatLog").scrollHeight}
-async function ask(){const q=$("chatInput").value.trim(),b=book();if(!q)return;if(!b){toast("اختر كتاباً أولاً");return}addBubble(q,"user");$("chatInput").value="";addBubble("أراجع محتوى الكتاب وأجهز الإجابة...","ai");const pending=$("chatLog").lastChild;try{const r=await ai("ask",{question:q});pending.textContent=(r.answer||"")+(r.evidence?"\n\nمن المصدر: "+r.evidence:"")}catch(e){pending.textContent="ما كدرت أجيب من الكتاب: "+e.message}}
-$("sendQuestion").onclick=ask;$("chatInput").onkeydown=e=>{if(e.key==="Enter")ask()};
-$("voiceQuestion").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("الإملاء الصوتي غير مدعوم هنا");return}const rec=new SR();rec.lang="ar-IQ";rec.onresult=e=>{$("chatInput").value=e.results[0][0].transcript;ask()};rec.start()};
-$("makeQuiz").onclick=async()=>{const id=$("quizBook").value;if(!id){toast("اختر كتاباً");return}state.currentBook=id;$("quizArea").innerHTML='<div class="empty">جاري إعداد أسئلة من محتوى الكتاب...</div>';try{const r=await ai("quiz");state.quiz=r.questions||[];state.answers={};renderQuiz()}catch(e){$("quizArea").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}};
-["chatBook","quizBook","planBook"].forEach(id=>$(id).addEventListener("change",e=>{state.currentBook=e.target.value}));
-function renderQuiz(){if(!state.quiz.length){$("quizArea").innerHTML='<div class="empty">لم يتم إنشاء اختبار بعد.</div>';return}$("quizArea").innerHTML=state.quiz.map((q,i)=>'<div class="quizq"><h3>'+(i+1)+'. '+esc(q.question)+'</h3>'+q.options.map((o,j)=>'<button class="option '+(state.answers[i]===j?"selected":"")+'" data-q="'+i+'" data-a="'+j+'">'+esc(o)+'</button>').join("")+'<div class="muted" id="explain'+i+'"></div></div>').join("")+'<button class="btn primary" id="gradeQuiz">تصحيح الاختبار</button>';$("quizArea").querySelectorAll("[data-q]").forEach(x=>x.onclick=()=>{state.answers[x.dataset.q]=Number(x.dataset.a);renderQuiz()});$("gradeQuiz").onclick=()=>{let score=0;state.quiz.forEach((q,i)=>{if(state.answers[i]===Number(q.correct))score++;const box=$("explain"+i);box.textContent="الإجابة الصحيحة: "+q.options[q.correct]+(q.explanation?" — "+q.explanation:"")});const pct=Math.round(score/state.quiz.length*100);state.stats.lastScore=pct;save();$("statScore").textContent=pct+"%";toast("نتيجتك "+score+" من "+state.quiz.length+" ("+pct+"%)")}}
-$("saveNote").onclick=()=>{const title=$("noteTitle").value.trim(),body=$("noteBody").value.trim(),b=state.books.find(x=>x.id===$("noteBook").value);if(!body){toast("اكتب محتوى الملاحظة");return}state.notes.unshift({id:"n"+Date.now(),title:title||"ملاحظة جديدة",body,bookId:b?.id||"",bookTitle:b?.title||"",date:Date.now()});$("noteTitle").value="";$("noteBody").value="";save();refresh();toast("تم حفظ الملاحظة")};
-$("makePlan").onclick=async()=>{const id=$("planBook").value;if(!id){toast("اختر كتاباً");return}state.currentBook=id;$("planArea").innerHTML='<div class="empty">جاري بناء خطة المذاكرة...</div>';try{const r=await ai("plan");$("planArea").innerHTML="<h3>"+esc(r.title||"خطة المذاكرة")+"</h3>"+(r.sessions||[]).map((s,i)=>'<div class="note"><b>الجلسة '+(i+1)+': '+esc(s.name)+'</b><small> · '+esc(s.duration)+'</small><p>'+esc(s.goal||"")+'</p><ul>'+s.tasks.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul></div>").join("")}catch(e){$("planArea").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}};
-let timerSecs=1500,timerInt=null;function showTimer(){$("timer").textContent=String(Math.floor(timerSecs/60)).padStart(2,"0")+":"+String(timerSecs%60).padStart(2,"0")}$("timerStart").onclick=()=>{if(timerInt)return;timerInt=setInterval(()=>{if(timerSecs>0){timerSecs--;showTimer()}else{clearInterval(timerInt);timerInt=null;state.stats.minutes+=25;save();refresh();toast("أحسنت! أكملت جلسة تركيز")}},1000)};$("timerPause").onclick=()=>{clearInterval(timerInt);timerInt=null};$("timerReset").onclick=()=>{clearInterval(timerInt);timerInt=null;timerSecs=1500;showTimer()};
-function fillVoices(){const voices=speechSynthesis.getVoices();$("voiceSelect").innerHTML='<option value="">الصوت الافتراضي</option>'+voices.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+" ("+esc(v.lang)+")</option>").join("");$("voiceSelect").value=state.settings.voice||""}if("speechSynthesis"in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}
-$("saveSettings").onclick=()=>{state.settings.name=$("studentName").value.trim()||"طالب رِواق";state.settings.level=$("studentLevel").value;state.settings.voice=$("voiceSelect").value;state.settings.rate=Number($("voiceRate").value);state.settings.apiKey=$("apiKey").value.trim();state.settings.model=$("aiModel").value;save();refresh();health();toast("تم حفظ الإعدادات")};
-$("testApi").onclick=async()=>{state.settings.apiKey=$("apiKey").value.trim();state.settings.model=$("aiModel").value;if(!state.settings.apiKey){toast("أدخل مفتاح API أولاً");return}$("testApi").disabled=true;$("testApi").textContent="جاري الاختبار...";try{const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+state.settings.apiKey},body:JSON.stringify({model:state.settings.model,instructions:"Reply with exactly OK.",input:"Connection test",max_output_tokens:20,store:false})});const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||"HTTP "+r.status);save();health();toast("اتصال OpenAI ناجح")}catch(e){modal("فشل الاتصال بـ OpenAI",e.message+"\nإذا ظهر خطأ شبكة أو CORS فقد يمنع المتصفح الاتصال المباشر.")}finally{$("testApi").disabled=false;$("testApi").textContent="اختبار اتصال OpenAI"}};
-function health(){const ready=!!(state.settings.apiKey||"").trim();$("backendStatus").textContent=ready?"● مفتاح OpenAI محفوظ محلياً":"● بانتظار مفتاح API";$("backendStatus").style.color=ready?"var(--green)":"var(--yellow)";$("healthDetails").textContent=ready?"المدرس الذكي جاهز للاتصال المباشر بـ OpenAI · لا توجد خوادم وسيطة · PDF والصوت يعملان من المتصفح.":"المنصة تعمل محلياً. أضف مفتاح OpenAI API من الإعدادات لتفعيل الشرح والأسئلة والاختبارات الذكية."}
-$("checkHealth").onclick=health;$("clearData").onclick=()=>{if(confirm("سيتم حذف الكتب والملاحظات والتقدم المحفوظة على هذا الجهاز. هل أنت متأكد؟")){localStorage.removeItem(DB);state.books=[];state.notes=[];state.stats={minutes:0,lastScore:null};state.currentBook=null;refresh();toast("تم حذف بيانات المنصة محلياً")}};
-load();refresh();health();resizeBoard();
-})();</script></body></html>
+
+let tw;
+async function doOcr(p){
+ if(!window.Tesseract)await new Promise((a,b)=>{const e=document.createElement("script");e.src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js";e.onload=a;e.onerror=b;document.head.append(e)});
+ if(!tw)tw=await Tesseract.createWorker("ara+eng");
+ const v=p.getViewport({scale:2}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;
+ await p.render({canvasContext:c.getContext("2d"),viewport:v}).promise;
+ return(await tw.recognize(c)).data.text.replace(/\s+/g," ").trim()}
+/* ===== غرفة الدراسة ===== */
+function open(b){B=b;$("#lib").style.display="none";$("#room").style.display="grid";document.body.classList.add("in");$("#bt").textContent=b.name;lsRender();setTimeout(initCv,0)}
+$("#home").onclick=()=>{stop();$("#room").style.display="none";document.body.classList.remove("in");$("#lib").style.display="block";renderLib()};
+function lsRender(){const el=$("#ls");el.innerHTML="";B.ls.forEach((l,i)=>{const d=document.createElement("div");d.textContent=`${i+1}. ${l.t} (ص ${l.a}-${l.b})`;
+ if(i==B.cur)d.className="c";if(B.done.includes(i))d.classList.add("d");d.onclick=()=>{stop();B.cur=i;sv("bk",books);lsRender()};el.append(d)});
+ $("#pb").style.width=B.done.length/B.ls.length*100+"%"}
+$("#prev").onclick=()=>{if(B.cur>0){stop();B.cur--;sv("bk",books);lsRender()}};
+$("#next").onclick=()=>{if(B.cur<B.ls.length-1){stop();B.cur++;sv("bk",books);lsRender()}};
+
+/* ===== الذكاء الاصطناعي ===== */
+async function ai(m){
+ if(!cfg.url)throw Error("noai");
+ const r=await fetch(cfg.url,{method:"POST",headers:{"Content-Type":"application/json",...(cfg.key?{Authorization:"Bearer "+cfg.key}:{})},body:JSON.stringify({model:cfg.model,messages:m})});
+ if(!r.ok)throw Error("فشل الاتصال بالذكاء الاصطناعي: "+r.status);
+ return(await r.json()).choices[0].message.content}
+async function makeSteps(l){
+ try{const o=await ai([{role:"system",content:'أنت مدرس عربي. اشرح الدرس من نص الكتاب فقط ولا تخترع معلومات. أعد JSON فقط: [{"say":"نص منطوق قصير","board":"سطر قصير يُكتب على السبورة (ويمكن أن يكون معادلة)","draw":null أو {"type":"rect|circle|arrow|line|table","x":0-1,"y":0.45-0.8,"w":0-1,"h":0-1,"r":عدد الصفوف,"c":عدد الأعمدة,"cells":["نص لكل خلية"]}}] من 4 إلى 8 خطوات متدرجة. استعمل الأشكال والجداول فقط عند الحاجة.'},{role:"user",content:l.x.slice(0,6000)}]);
+  const j=JSON.parse(o.match(/\[[\s\S]*\]/)[0]);if(j.length)return j}
+ catch(e){if(e.message!=="noai")$("#st").textContent="تعذر الشرح الذكي، وضع القراءة المباشرة. "+e.message}
+ const s=l.x.split(/(?<=[.!؟?])\s+/).filter(x=>x.length>3),r=[];
+ for(let i=0;i<s.length;i+=2)r.push({say:s.slice(i,i+2).join(" "),board:s[i].split(" ").slice(0,8).join(" ")});
+ return r}
+function retrieve(q){const w=q.split(/\s+/).filter(x=>x.length>2);
+ return B.pg.map((t,i)=>({i:i+1,t,s:w.reduce((a,x)=>a+(t.includes(x)?1:0),0)})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,3)}
+async function ask(q,L){
+ stop(true);const c=$("#chat");c.innerHTML+=`<p><b>أنت:</b> ${esc(q)}</p>`;
+ const ctx=L?[{i:B.ls[B.cur].a+"-"+B.ls[B.cur].b,t:B.ls[B.cur].x}]:retrieve(q);let a;
+ try{a=await ai([{role:"system",content:"أجب بالعربية اعتماداً على مقاطع الكتاب فقط واذكر رقم الصفحة. إن لم تجد الجواب فقل ذلك صراحة، وافصل أي معلومة إضافية عن الكتاب."},{role:"user",content:"مقاطع الكتاب:\n"+ctx.map(x=>`[ص ${x.i}] ${x.t.slice(0,L?5000:1500)}`).join("\n")+"\n\nالسؤال: "+q}])}
+ catch(e){a=e.message==="noai"?"فعّل الذكاء الاصطناعي من ⚙️ الإعدادات.":e.message;
+  if(e.message==="noai"&&ctx.length)a+=" أقرب نص في الكتاب (ص "+ctx[0].i+"): "+ctx[0].t.slice(0,250)}
+ c.innerHTML+=`<p><b>المدرس:</b> ${esc(a)}</p>`;c.scrollTop=1e9;
+ await speak(a);
+ if(steps.length&&si<steps.length)$("#say").innerHTML+=' <button class="p" id="rs">متابعة الشرح</button>',$("#rs").onclick=play}
+$("#ask").onclick=()=>{const q=$("#q").value.trim();if(q){$("#q").value="";ask(q)}};
+$("#q").onkeydown=e=>{if(e.key==="Enter")$("#ask").click()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("#mic").onclick=()=>{if(!SR)return alert("المتصفح لا يدعم التعرف على الكلام");stop(true);
+ const r=new SR();r.lang="ar-IQ";$("#st").textContent="🎤 أستمع...";
+ r.onresult=e=>{$("#st").textContent="";ask(e.results[0][0].transcript)};r.onerror=()=>$("#st").textContent="تعذر الاستماع";r.onend=()=>{};r.start()};
+
+/* ===== الصوت ===== */
+let au=null;
+async function speakSrv(t,hl){
+ try{const r=await fetch(cfg.tts,{method:"POST",headers:{"Content-Type":"application/json",...(cfg.key?{Authorization:"Bearer "+cfg.key}:{})},body:JSON.stringify({model:cfg.tm||"tts-1",voice:cfg.tv||"alloy",input:t,speed:+$("#rate").value})});
+  if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());
+  return new Promise(res=>{au=new Audio(u);au.ontimeupdate=()=>hl&&au.duration&&hl(Math.floor(t.length*au.currentTime/au.duration));au.onended=res;au.onerror=res;au.play().catch(res)})}
+ catch(e){$("#st").textContent="تعذر صوت الخادم، استخدمت صوت المتصفح";const c=cfg.tts;cfg.tts="";const x=await speak(t,hl);cfg.tts=c;return x}}
+function speak(t,hl){if(cfg.tts)return speakSrv(t,hl);return new Promise(res=>{
+ if(!window.speechSynthesis)return res();
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=+$("#rate").value;
+ const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith("ar"));if(v)u.voice=v;
+ u.onboundary=e=>hl&&hl(e.charIndex);u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+function showSay(t,ci){const m=t.slice(ci).match(/^\S+/);$("#say").innerHTML=m?esc(t.slice(0,ci))+"<b>"+esc(m[0])+"</b>"+esc(t.slice(ci+m[0].length)):esc(t)}
+$("#pz").onclick=()=>{paused=!paused;paused?speechSynthesis.pause():speechSynthesis.resume();if(au)paused?au.pause():au.play();$("#pz").textContent=paused?"▶ استئناف":"⏸ إيقاف"};
+function stop(keep){gen++;if(au){const a=au;au=null;a.pause();a.onended&&a.onended()}speechSynthesis.cancel();paused=false;$("#pz").textContent="⏸ إيقاف";if(!keep){steps=[];si=0}}
+$("#go").onclick=async()=>{stop();const g=gen;$("#say").textContent="جارٍ تحضير الدرس...";steps=await makeSteps(B.ls[B.cur]);if(g!==gen)return;si=0;clearBoard();play()};
+async function play(){const g=++gen;
+ while(si<steps.length&&g===gen){const s=steps[si];
+  await Promise.all([speak(s.say,i=>g===gen&&showSay(s.say,i)),(async()=>{await writeBoard(s.board,g);await drawShape(s.draw,g)})()]);
+  if(g!==gen)return;si++}
+ if(g===gen){$("#say").textContent="انتهى الدرس ✓ اضغط «اختبرني» أو اسأل أي سؤال أو انتقل للتالي.";if(!B.done.includes(B.cur))B.done.push(B.cur);B.cur=Math.min(B.cur,B.ls.length-1);sv("bk",books);lsRender()}}
+
+/* ===== السبورة ===== */
+let cv,cx,tool="pen",hist=[],ty=40,dr=false;
+function initCv(){cv=$("#cv");const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cx=cv.getContext("2d");cx.scale(d,d);cx.lineCap="round";cx.lineJoin="round";cx.fillStyle="#0f1626";cx.fillRect(0,0,cv.clientWidth,cv.clientHeight);ty=40}
+function snap(){hist.push(cx.getImageData(0,0,cv.width,cv.height));if(hist.length>25)hist.shift()}
+function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+document.addEventListener("pointerdown",e=>{if(e.target!==cv)return;snap();dr=true;const[x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);
+ cx.strokeStyle=tool==="er"?"#0f1626":$("#col").value;cx.lineWidth=tool==="er"?24:3});
+document.addEventListener("pointermove",e=>{if(!dr)return;const[x,y]=pos(e);cx.lineTo(x,y);cx.stroke()});
+document.addEventListener("pointerup",()=>dr=false);
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>tool=b.dataset.t);
+$("#undo").onclick=()=>{const h=hist.pop();if(h){cx.save();cx.setTransform(1,0,0,1,0,0);cx.putImageData(h,0,0);cx.restore()}};
+function clearBoard(){snap();cx.save();cx.setTransform(1,0,0,1,0,0);cx.fillStyle="#0f1626";cx.fillRect(0,0,cv.width,cv.height);cx.restore();ty=60}
+$("#clr").onclick=clearBoard;
+$("#sv").onclick=()=>{const a=document.createElement("a");a.download="board.png";a.href=cv.toDataURL();a.click()};
+async function writeBoard(t,g){if(!t||!cx)return;snap();cx.font="bold 30px Tajawal,Tahoma";cx.direction="rtl";cx.textAlign="right";
+ const W=cv.clientWidth-30;let line="";
+ for(const w of t.split(" ")){
+  if(cx.measureText(line+" "+w).width>W){ty+=50;line=""}
+  if(ty>cv.clientHeight-20){clearBoard()}
+  const prev=line;line=(line?line+" ":"")+w;
+  cx.fillStyle="#0f1626";cx.fillRect(0,ty-34,cv.clientWidth,46);cx.fillStyle="#ffe28a";cx.fillText(line,cv.clientWidth-20,ty);
+  await new Promise(r=>setTimeout(r,160));if(g!==gen)return}
+ ty+=48}
+
+function poly(a,b,n=24){const p=[];for(let i=0;i<=n;i++)p.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);return p}
+async function drawShape(d,g){
+ if(!d||!d.type||!cx)return;snap();
+ const W=cv.clientWidth,H=cv.clientHeight,x=(d.x||.1)*W,y=(d.y||.55)*H,w=(d.w||.25)*W,h=(d.h||.2)*H;let L=[];
+ if(d.type==="rect")L=[[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]]];
+ else if(d.type==="circle"){const p=[];for(let i=0;i<=40;i++){const t=i/40*6.2832;p.push([x+w/2+Math.cos(t)*w/2,y+h/2+Math.sin(t)*h/2])}L=[p]}
+ else if(d.type==="table"){const R=d.r||3,C=d.c||3;for(let i=0;i<=R;i++)L.push(poly([x,y+h*i/R],[x+w,y+h*i/R]));for(let j=0;j<=C;j++)L.push(poly([x+w*j/C,y],[x+w*j/C,y+h]))}
+ else{L=[poly([x,y],[x+w,y+h])];if(d.type==="arrow"){const a=Math.atan2(h,w),X=x+w,Y=y+h;L.push([[X-18*Math.cos(a-.4),Y-18*Math.sin(a-.4)],[X,Y],[X-18*Math.cos(a+.4),Y-18*Math.sin(a+.4)]])}}
+ cx.strokeStyle="#ff8a5c";cx.lineWidth=4;
+ for(const q of L){cx.beginPath();cx.moveTo(...q[0]);for(const t of q.slice(1)){cx.lineTo(...t);cx.stroke();await new Promise(r=>setTimeout(r,14));if(g!==gen)return}}
+ if(d.type==="table"&&Array.isArray(d.cells)){const R=d.r||3,C=d.c||3;cx.font="bold 22px Tajawal,Tahoma";cx.fillStyle="#ffe28a";cx.textAlign="center";
+  d.cells.forEach((t,k)=>cx.fillText(String(t),x+w*((k%C)+.5)/C,y+h*(Math.floor(k/C)+.62)/R));cx.textAlign="right"}}
+/* ===== مساعد الطالب والاختبارات ===== */
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(B){stop(true);ask(b.dataset.a,1)}});
+let Q=[];
+$("#qb").onclick=()=>quiz();$("#qa").onclick=()=>quiz(0,1);
+async function quiz(focus,all){
+ const z=$("#qz");z.textContent="جارٍ إنشاء الاختبار...";
+ try{const o=await ai([{role:"system",content:'أنشئ 5 أسئلة من نص الدرس فقط (اختيار من متعدد، صح/خطأ، إكمال فراغ). JSON فقط: [{"t":"mc|tf|fill","q":"","o":["","","",""],"a":"mc: رقم الخيار من 0، tf: true أو false، fill: الكلمة","e":"شرح موجز"}]'+(focus?' ركز على المفاهيم التي أخطأ فيها الطالب: '+focus:'')},{role:"user",content:all?B.ls.filter((_,i)=>i%Math.ceil(B.ls.length/6)==0).map(l=>l.x.slice(0,1000)).join("\n"):B.ls[B.cur].x.slice(0,6000)}]);
+  Q=JSON.parse(o.match(/\[[\s\S]*\]/)[0])}
+ catch(e){z.textContent=e.message==="noai"?"فعّل الذكاء الاصطناعي من ⚙️ الإعدادات لإنشاء الاختبارات.":"تعذر إنشاء الاختبار: "+e.message;return}
+ z.innerHTML=Q.map((q,i)=>`<div class="qq"><p>${i+1}. ${esc(String(q.q))}</p>`+(q.t==="mc"?(q.o||[]).map((o,j)=>`<label><input type=radio name=q${i} value=${j}> ${esc(String(o))}</label>`).join(""):q.t==="tf"?`<label><input type=radio name=q${i} value=true> صح</label><label><input type=radio name=q${i} value=false> خطأ</label>`:`<input type=text id=q${i}>`)+`<div class="fb" id=f${i}></div></div>`).join("")+'<button class="p" id="gr">تصحيح</button><div id="sc"></div>';
+ $("#gr").onclick=grade}
+function grade(){let ok=0;const bad=[];
+ Q.forEach((q,i)=>{let v;
+  if(q.t==="fill")v=($("#q"+i).value||"").trim();else{const x=document.querySelector(`input[name=q${i}]:checked`);v=x?x.value:""}
+  const a=String(q.a),c=q.t==="fill"?!!v&&(a.includes(v)||v.includes(a)):v===a;
+  const ans=q.t==="mc"?(q.o||[])[+a]:q.t==="tf"?(a==="true"?"صح":"خطأ"):a;
+  const f=$("#f"+i);f.className="fb "+(c?"g":"r");f.textContent=(c?"✓ صحيح. ":"✗ الجواب: "+ans+". ")+(q.e||"");
+  c?ok++:bad.push(String(q.q))});
+ $("#sc").innerHTML=`<p><b>الدرجة: ${ok} من ${Q.length}</b></p>`+(bad.length?'<button id="xq">اختبار إضافي على أخطائي</button>':"");
+ B.sc=(B.sc||[]).concat({l:B.cur,s:ok,n:Q.length});B.weak=(B.weak||[]).concat(bad).slice(-10);sv("bk",books);
+ if(bad.length)$("#xq").onclick=()=>quiz(bad.join(" | "))}
+
+/* ===== الإعدادات ===== */
+$("#cfgb").onclick=()=>{$("#cu").value=cfg.url||"";$("#tu").value=cfg.tts||"";$("#tm").value=cfg.tm||"";$("#tv").value=cfg.tv||"";$("#cm").value=cfg.model||"";$("#ck").value=cfg.key||"";$("#dlg").showModal()};
+$("#ccl").onclick=()=>$("#dlg").close();
+$("#csv").onclick=()=>{cfg={...cfg,url:$("#cu").value.trim(),model:$("#cm").value.trim(),key:$("#ck").value.trim(),tts:$("#tu").value.trim(),tm:$("#tm").value.trim(),tv:$("#tv").value.trim()};sv("cfg",cfg);$("#dlg").close()};
+speechSynthesis&&(speechSynthesis.onvoiceschanged=()=>{});
+addEventListener("offline",()=>$("#st").textContent="لا يوجد اتصال بالإنترنت");
+document.documentElement.dataset.th=cfg.th||"dark";
+$("#th").onclick=()=>{cfg.th=(cfg.th||"dark")==="dark"?"light":"dark";document.documentElement.dataset.th=cfg.th;sv("cfg",cfg)};
+$("#dw").onclick=()=>$("#room").classList.toggle("dw");
+renderLib();
+</script>
+</body>
+</html>
