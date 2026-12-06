@@ -1,503 +1,120 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020">
-<meta name="description" content="TREND AI STUDIO - اكتشاف أفكار المحتوى وصناعة الفيديوهات القصيرة">
-<title>TREND AI STUDIO</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="منصة دراسة ذكية: ارفع كتابك، تعلم بالصوت والسبورة، اختبر نفسك وتابع تقدمك.">
+<title>رِواق AI | منصة الدراسة الذكية</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
-:root{--bg:#080d18;--panel:#101a2b;--panel2:#152238;--line:#263750;--ink:#edf4ff;--muted:#91a3bd;--blue:#58aaff;--cyan:#48dfd0;--green:#42d6a0;--yellow:#f2c36d;--red:#ff7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#173a65 0,transparent 32%),radial-gradient(ellipse at 0 50%,#1a2143 0,transparent 30%),var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px;width:calc(100% - 30px);margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}.logo{height:43px;width:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#42c7ee,#625be9);box-shadow:0 8px 28px #368cff40;font-size:22px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;font-weight:500}.topright{display:flex;align-items:center;gap:10px}.status{font-size:10px;padding:7px 11px;border-radius:30px;border:1px solid #e9b95755;background:#e9b95712;color:var(--yellow)}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#243955;color:#bfe3ff;font-size:12px;font-weight:800}.hero{padding:30px 0 20px;display:flex;justify-content:space-between;align-items:end;gap:15px}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(25px,4vw,38px);margin:6px 0}.hero p{font-size:12px;color:var(--muted);margin:0;line-height:1.9}.primary{border:0;background:linear-gradient(110deg,#3299ed,#665ce8);color:white;padding:12px 17px;border-radius:12px;font-size:11px;font-weight:800;box-shadow:0 8px 24px #398fff30}.ghost{border:1px solid #344967;background:#18263b;color:#dce9fb;padding:10px 13px;border-radius:11px;font-size:11px}.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:8px 0 18px}.stat,.panel{background:linear-gradient(150deg,#121e31,#0e1727);border:1px solid var(--line);border-radius:17px}.stat{padding:14px 16px}.stat small{color:var(--muted);font-size:10px}.stat strong{display:block;font-size:25px;margin-top:4px}.stat em{font-style:normal;font-size:9px;color:var(--green);margin-right:5px}.main{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(270px,.8fr);gap:14px;align-items:start}.panel{padding:17px;margin-bottom:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panelhead h2{font-size:15px;margin:0}.muted{color:var(--muted);font-size:10px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#111e31;border:1px solid #2b3c56;color:#aebed4;padding:8px 12px;border-radius:9px;font-size:10px}.tab.active{background:#203e60;color:#dff2ff;border-color:#3f8bc8}.trendlist{display:grid;gap:9px}.trend{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;background:#0b1422;border:1px solid #25364f;padding:11px;border-radius:13px}.trendicon{height:35px;width:35px;border-radius:11px;background:#1c3550;display:grid;place-items:center;font-size:16px}.trend h3{font-size:12px;margin:0 0 4px}.trend p{font-size:9px;color:var(--muted);margin:0;line-height:1.7}.score{font-size:10px;color:var(--green);font-weight:800;white-space:nowrap}.tag{font-size:9px;color:#a9d8ff;background:#17304b;border-radius:20px;padding:5px 8px;white-space:nowrap}.sidebox{background:#0b1422;border:1px solid #25364f;border-radius:13px;padding:13px;margin:9px 0}.sidebox strong{font-size:12px}.sidebox p{font-size:10px;line-height:1.8;color:var(--muted);margin:5px 0 0}.pipeline{display:grid;gap:8px}.step{display:flex;align-items:center;gap:10px;font-size:10px;color:#c2d0e3}.dot{width:25px;height:25px;border-radius:9px;display:grid;place-items:center;background:#1b304a;color:var(--cyan);font-size:11px}.step small{display:block;color:var(--muted);font-size:9px}.step .pending{margin-right:auto;color:var(--yellow);font-size:9px}.empty{padding:20px;text-align:center;color:var(--muted);font-size:11px;line-height:2}.modalback{position:fixed;inset:0;background:#020610c9;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modalback.show{display:flex}.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:#111c2e;border:1px solid #344965;border-radius:19px;padding:20px;box-shadow:0 25px 90px #0009}.modal h2{font-size:17px;margin:0 0 5px}.modal p{font-size:10px;color:var(--muted);line-height:1.8}.field{margin:12px 0}.field label{display:block;font-size:10px;color:#c6d5e8;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#091321;border:1px solid #30415d;border-radius:10px;color:var(--ink);padding:11px;outline:none;font-size:11px}.field textarea{min-height:150px;resize:vertical;line-height:1.9}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;justify-content:flex-start;margin-top:15px;flex-wrap:wrap}.notice{background:#302719;border:1px solid #70572c;color:#f2d69b;border-radius:11px;padding:10px 12px;font-size:10px;line-height:1.8;margin-top:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1b3550;border:1px solid #4777a7;color:#e5f4ff;padding:10px 16px;border-radius:12px;font-size:11px;display:none;z-index:20}.footer{text-align:center;color:#647791;font-size:9px;padding:20px 0 30px}.hidden{display:none!important}
-@media(max-width:850px){.main{grid-template-columns:1fr}.gridstats{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}.hero .primary{width:100%}}@media(max-width:420px){.shell{width:calc(100% - 20px)}.gridstats{gap:7px}.stat{padding:11px}.stat strong{font-size:21px}.panel{padding:13px}.two{grid-template-columns:1fr}.trend{grid-template-columns:32px minmax(0,1fr)}.trend .tag{grid-column:2;justify-self:start}}
-
-/* TREND AI STUDIO — visual refinement */
-:root{
- --bg:#070b14;--panel:#0d1524;--panel2:#121e31;--line:#23344d;
- --ink:#dce7f5;--muted:#8294ad;--blue:#62a9ff;--cyan:#45d9d0;
- --green:#48d6a1;--yellow:#edbd66;--red:#f07889;
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#152238;--line:#263750;--ink:#edf4ff;--muted:#91a3bd;--blue:#69a9ff;--cyan:#48dfd0;--green:#42d6a0;--yellow:#f2c36d;--red:#ff7185;--purple:#9b8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#173a65 0,transparent 32%),radial-gradient(ellipse at 0 60%,#1a2143 0,transparent 28%),var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1500px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{border-left:1px solid #ffffff12;padding:22px 16px;position:sticky;top:0;height:100vh;background:#09111fe8;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:11px;padding:0 7px 24px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,var(--cyan),#6c7dff);display:grid;place-items:center;font-size:23px;color:#07131e}.brand b{font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px}.navlabel{font-size:10px;color:#6f83a3;padding:13px 12px 7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#a9bad1;text-align:right;padding:12px;border-radius:11px;font-size:12px;display:flex;align-items:center;gap:12px}.nav button span{font-size:17px;width:22px;text-align:center}.nav button.active,.nav button:hover{background:#1a2b45;color:#fff}.nav button.active{box-shadow:inset -3px 0 var(--cyan)}.sidebottom{position:absolute;bottom:18px;right:16px;left:16px}.profile{display:flex;align-items:center;gap:10px;background:#111e31;border:1px solid var(--line);border-radius:13px;padding:11px}.avatar{width:36px;height:36px;border-radius:50%;background:#314a70;display:grid;place-items:center}.profile small{display:block;color:var(--muted);font-size:10px}.main{min-width:0;padding:0 28px 45px}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.crumb{font-size:12px;color:var(--muted)}.topright{display:flex;align-items:center;gap:10px}.status{font-size:10px;color:var(--green);border:1px solid #42d6a044;padding:7px 10px;border-radius:30px}.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 11px}.page{display:none;padding-top:24px}.page.active{display:block}.welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:4px 0 22px}.welcome h1{font-size:clamp(23px,3vw,32px);margin:0 0 6px}.welcome p{color:var(--muted);font-size:12px;margin:0;line-height:1.8}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:1px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:11px}.btn.primary{background:linear-gradient(110deg,#477fe6,#8b72ed);border:0;color:white}.btn.good{background:#1c554b;border-color:#2a8a79}.btn.danger{color:#ff9aa9}.btn:disabled{opacity:.45;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat,.panel,.tile{background:linear-gradient(145deg,#142239,#101a2b);border:1px solid var(--line);border-radius:16px}.stat{padding:15px}.stat .sicon{font-size:19px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:8px}.stat strong{font-size:25px;display:block;margin-top:2px}.grid2{display:grid;grid-template-columns:1.3fr .9fr;gap:14px}.panel{padding:17px;margin-bottom:14px;min-width:0}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.head h2{font-size:14px;margin:0}.muted{color:var(--muted);font-size:10px}.drop{border:1.5px dashed #4d6688;border-radius:15px;background:#14233a88;padding:30px 15px;text-align:center;transition:.2s}.drop.drag{border-color:var(--cyan);background:#163e4588}.drop .upicon{font-size:34px}.drop h3{font-size:14px;margin:7px}.drop p{color:var(--muted);font-size:10px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:10px;color:var(--muted)}input,textarea,select{width:100%;background:#0b1423;border:1px solid var(--line);color:var(--ink);padding:11px;border-radius:10px;outline:none;font-size:12px}textarea{min-height:88px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.booklist,.lessonlist{display:grid;gap:8px}.bookitem,.lessonitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;background:#0d1829;border:1px solid #253853;border-radius:11px}.bookitem b,.lessonitem b{font-size:11px}.bookitem small,.lessonitem small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.bookicon{width:36px;height:40px;border-radius:8px;background:#243b5d;display:grid;place-items:center;font-size:18px;flex-shrink:0}.bookleft{display:flex;align-items:center;gap:10px;min-width:0}.empty{text-align:center;color:var(--muted);font-size:11px;padding:24px 8px}.progress{height:7px;background:#263750;border-radius:20px;overflow:hidden}.progress i{height:100%;display:block;background:linear-gradient(90deg,var(--cyan),#7787ff);border-radius:20px}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.tile{padding:15px;cursor:pointer;transition:.2s}.tile:hover{transform:translateY(-2px);border-color:#5275a0}.tile .ticon{font-size:23px}.tile b{display:block;font-size:12px;margin:8px 0 4px}.tile small{font-size:9px;color:var(--muted);line-height:1.7}.classgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:14px}.stage{background:#f2f4f8;color:#1b2638;border-radius:13px;min-height:350px;padding:24px;position:relative;overflow:hidden}.stage .tag{font-size:10px;color:#65728a}.stage h2{font-size:23px;color:#15243b;margin:14px 0}.stage p{font-size:14px;line-height:2;color:#36445b;white-space:pre-wrap}.stage ul{padding-right:20px;line-height:2;color:#33445c;font-size:13px}.boardtools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.boardtools button{font-size:10px;padding:7px 9px}.boardwrap{height:350px;background:#f8fafc;border-radius:12px;overflow:hidden;position:relative;touch-action:none}.boardwrap canvas{width:100%;height:100%;display:block;touch-action:none}.lessoncontrols{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.chatlog{height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px}.bubble{max-width:88%;padding:11px 13px;border-radius:13px;background:#1c2c44;font-size:11px;line-height:1.9;white-space:pre-wrap}.bubble.user{align-self:flex-start;background:#244b61}.bubble.ai{align-self:flex-end}.chatinput{display:flex;gap:7px;margin-top:10px}.chatinput input{flex:1}.quizq{padding:14px;background:#0c1728;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.quizq h3{font-size:12px;margin:0 0 10px}.option{display:block;width:100%;text-align:right;background:#15243a;border:1px solid #30415c;color:var(--ink);padding:9px 11px;border-radius:9px;margin:6px 0;font-size:11px}.option.selected{border-color:var(--cyan);background:#174047}.option.correct{border-color:var(--green)}.option.wrong{border-color:var(--red)}.note{background:#101e32;border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0}.note small{color:var(--muted);font-size:9px}.toast{position:fixed;bottom:20px;left:20px;background:#182b43;border:1px solid #3c597c;color:white;padding:12px 16px;border-radius:12px;font-size:11px;z-index:99;display:none;max-width:85vw}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:90}.modal.show{display:flex}.modalbox{width:min(480px,100%);background:#101d30;border:1px solid var(--line);border-radius:18px;padding:20px}.modalbox h2{font-size:16px;margin-top:0}.footerhint{font-size:9px;color:var(--muted);line-height:1.8;margin-top:10px}.hidden{display:none!important}.mobilemenu{display:none}
+@media(max-width:980px){.app{grid-template-columns:205px 1fr}.main{padding:0 18px 35px}.stats{grid-template-columns:repeat(2,1fr)}.classgrid,.grid2{grid-template-columns:1fr}}@media(max-width:680px){.app{display:block}.sidebar{position:fixed;z-index:50;right:0;top:0;width:250px;transform:translateX(105%);transition:.25s;box-shadow:0 0 40px #0008}.sidebar.open{transform:translateX(0)}.mobilemenu{display:inline-block}.main{padding:0 13px 30px}.top{height:62px}.welcome{align-items:flex-start;flex-direction:column}.featuregrid{grid-template-columns:repeat(2,1fr)}.stage{min-height:300px;padding:17px}.boardwrap{height:300px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:21px}}
+</style></head>
+<body><div class="app">
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">ر</div><div><b>رِواق AI</b><small>SMART STUDY PLATFORM</small></div></div>
+<div class="navlabel">القائمة الرئيسية</div><nav class="nav">
+<button class="active" data-page="home"><span>⌂</span>الرئيسية</button>
+<button data-page="library"><span>▤</span>مكتبتي وكتبي</button>
+<button data-page="classroom"><span>◉</span>قاعة الشرح الذكي</button>
+<button data-page="assistant"><span>✦</span>اسأل المدرس</button>
+<button data-page="quiz"><span>✓</span>الاختبارات</button>
+<button data-page="notes"><span>✎</span>ملاحظاتي</button>
+<button data-page="planner"><span>▦</span>خطة المذاكرة</button>
+</nav><div class="navlabel">الحساب</div><nav class="nav"><button data-page="settings"><span>⚙</span>الإعدادات</button></nav>
+<div class="sidebottom"><div class="profile"><div class="avatar">👨‍🎓</div><div><b id="sideName">طالب رِواق</b><small>مساحة دراسة شخصية</small></div></div></div></aside>
+<main class="main"><header class="top"><div class="row"><button class="iconbtn mobilemenu" id="menuBtn">☰</button><div class="crumb" id="crumb">الرئيسية / لوحة التحكم</div></div><div class="topright"><span class="status" id="backendStatus">● جاري فحص المدرس</span><button class="iconbtn" id="profileBtn">👤</button></div></header>
+<section class="page active" id="page-home"><div class="welcome"><div><div class="eyebrow">مساحة تعلمك الذكية</div><h1>أهلاً بك في رِواق 👋</h1><p>ارفع كتابك وخلي المدرس الذكي يرتب لك الدروس ويشرحها خطوة بخطوة.</p></div><button class="btn primary" data-go="library">＋ أضف كتاباً جديداً</button></div>
+<div class="stats"><div class="stat"><span class="sicon">📚</span><strong id="statBooks">0</strong><small>كتاب في مكتبتك</small></div><div class="stat"><span class="sicon">🎓</span><strong id="statLessons">0</strong><small>درس تم إنشاؤه</small></div><div class="stat"><span class="sicon">⏱</span><strong id="statMinutes">0</strong><small>دقيقة دراسة مسجلة</small></div><div class="stat"><span class="sicon">⭐</span><strong id="statScore">—</strong><small>آخر نتيجة اختبار</small></div></div>
+<div class="grid2"><div class="panel"><div class="head"><h2>ابدأ التعلم</h2><span class="muted">خطوتك القادمة</span></div><div class="drop" id="quickDrop"><div class="upicon">📄</div><h3>ارفع كتاب PDF وابدأ رحلتك</h3><p>اسحب الملف هنا أو اختره من جهازك — تتم قراءة النص داخل المتصفح.</p><button class="btn primary" id="quickUpload">اختيار ملف PDF</button><input type="file" id="quickFile" accept="application/pdf" hidden></div></div>
+<div class="panel"><div class="head"><h2>آخر كتاب درستَه</h2><span class="muted">متابعة سريعة</span></div><div id="continueBook" class="empty">ما عندك كتب بعد. أضف كتابك الأول حتى نبدأ.</div></div></div>
+<div class="panel"><div class="head"><h2>أدواتك التعليمية</h2><span class="muted">كل ما تحتاجه للدراسة</span></div><div class="featuregrid">
+<div class="tile" data-go="classroom"><div class="ticon">🎙️</div><b>شرح صوتي وسبورة</b><small>استمع للشرح وشاهد النقاط على السبورة.</small></div>
+<div class="tile" data-go="assistant"><div class="ticon">🤖</div><b>مدرس يسأل ويجيب</b><small>اسأل عن أي فقرة من كتابك.</small></div>
+<div class="tile" data-go="quiz"><div class="ticon">🧠</div><b>اختبر معلوماتك</b><small>اختبارات مبنية على محتوى الكتاب.</small></div>
+<div class="tile" data-go="notes"><div class="ticon">📝</div><b>دفتر الملاحظات</b><small>احفظ أفكارك وملاحظاتك لكل كتاب.</small></div>
+<div class="tile" data-go="planner"><div class="ticon">📅</div><b>خطة مذاكرة</b><small>نظّم وقتك وجلساتك الدراسية.</small></div>
+<div class="tile" data-go="library"><div class="ticon">📚</div><b>مكتبة الكتب</b><small>اجمع كتبك وارجع لدروسك بأي وقت.</small></div>
+</div></div></section>
+<section class="page" id="page-library"><div class="welcome"><div><div class="eyebrow">مكتبتك الخاصة</div><h1>الكتب والمصادر</h1><p>كل كتاب تضيفه يتحول إلى مادة دراسية قابلة للشرح والمراجعة.</p></div></div>
+<div class="panel"><div class="head"><h2>إضافة كتاب جديد</h2><span class="muted">PDF فقط · حتى 25MB</span></div><div class="drop" id="mainDrop"><div class="upicon">📘</div><h3>اسحب ملف PDF إلى هنا</h3><p>أو اضغط لاختيار ملف من جهازك</p><button class="btn primary" id="choosePdf">اختيار ملف PDF</button><input type="file" id="pdfFile" accept="application/pdf" hidden></div><div class="field"><label>اسم المادة أو الكتاب (اختياري)</label><input id="bookTitle" placeholder="مثلاً: أساسيات الأحياء"></div><div id="uploadProgress" class="hidden"><div class="row" style="justify-content:space-between"><span class="muted" id="uploadLabel">جاري قراءة الملف</span><span class="muted" id="uploadPct">0%</span></div><div class="progress"><i id="uploadBar" style="width:0%"></i></div></div><p class="footerhint">الملف لا يُرفع إلى خادم المنصة في هذه النسخة؛ يتم استخراج النص محلياً وحفظه على جهازك. ملفات PDF المصورة التي لا تحتوي على نص تحتاج OCR غير متاح حالياً.</p></div>
+<div class="panel"><div class="head"><h2>مكتبتي</h2><span class="muted" id="bookCount">0 كتاب</span></div><div id="bookList" class="booklist"><div class="empty">مكتبتك فارغة حالياً.</div></div></div></section>
+<section class="page" id="page-classroom"><div class="welcome"><div><div class="eyebrow">التعلم التفاعلي</div><h1>قاعة الشرح الذكي</h1><p>شرح من محتوى كتابك مع سبورة إلكترونية وصوت متزامن.</p></div><select id="classBook" style="max-width:240px"><option value="">اختر كتاباً</option></select></div>
+<div class="panel"><div class="head"><h2 id="lessonTitle">اختر كتاباً لبدء الدرس</h2><span class="muted" id="lessonMeta">الشرح والسبورة</span></div><div class="classgrid"><div><div class="stage"><div class="tag" id="slideCounter">رِواق AI · قاعة الدرس</div><h2 id="slideTitle">أهلاً بك في قاعة الشرح</h2><p id="slideText">بعد اختيار الكتاب اضغط «حضّر الشرح» ليحلل المدرس محتوى الدرس ويقسمه إلى شرائح تعليمية.</p><ul id="slidePoints"></ul></div><div class="lessoncontrols"><button class="btn" id="prevSlide">السابق</button><div class="row"><button class="btn" id="speakBtn">🔊 استمع</button><button class="btn primary" id="playAll">▶ ابدأ الشرح</button></div><button class="btn" id="nextSlide">التالي</button></div><div class="row" style="margin-top:12px"><button class="btn primary" id="prepareLesson">✦ حضّر شرحاً بالذكاء الاصطناعي</button><button class="btn" id="stopSpeak">إيقاف الصوت</button></div></div>
+<div><div class="head"><h2>السبورة الإلكترونية</h2><span class="muted">ارسم واكتب أثناء الشرح</span></div><div class="boardtools"><button class="btn" data-tool="pen">✎ قلم</button><button class="btn" data-tool="marker">🖍 تمييز</button><button class="btn" data-tool="eraser">ممحاة</button><button class="btn" id="boardText">＋ نص</button><button class="btn" id="undoBoard">↶ تراجع</button><button class="btn danger" id="clearBoard">مسح</button></div><div class="boardwrap"><canvas id="board"></canvas></div><div class="footerhint">الكتابة والرسم على السبورة مؤقتان داخل الجلسة الحالية.</div></div></div></div></section>
+<section class="page" id="page-assistant"><div class="welcome"><div><div class="eyebrow">مساعدك الدراسي</div><h1>اسأل المدرس</h1><p>اسأل عن أي مفهوم، وخلي الإجابة تعتمد على النص المستخرج من كتابك.</p></div></div><div class="panel"><div class="row"><select id="chatBook" style="max-width:300px"><option value="">اختر كتاباً للسؤال عنه</option></select><span class="muted">الإجابة مرتبطة بالمصدر المختار</span></div><div class="chatlog" id="chatLog"><div class="bubble ai">أهلاً! اختَر كتاباً من الأعلى واسألني عن أي فقرة أو مفهوم فيه.</div></div><div class="chatinput"><input id="chatInput" placeholder="اكتب سؤالك هنا..."><button class="btn" id="voiceQuestion">🎤</button><button class="btn primary" id="sendQuestion">إرسال</button></div><div class="footerhint">إذا لم يكن خادم الذكاء الاصطناعي مفعّلاً، ستظهر لك رسالة واضحة بدلاً من إجابة وهمية.</div></div></section>
+<section class="page" id="page-quiz"><div class="welcome"><div><div class="eyebrow">قياس الفهم</div><h1>الاختبارات الذكية</h1><p>ولّد اختباراً من محتوى كتابك واعرف شنو تحتاج تراجع.</p></div></div><div class="panel"><div class="row"><select id="quizBook" style="max-width:300px"><option value="">اختر كتاباً</option></select><button class="btn primary" id="makeQuiz">إنشاء اختبار من الكتاب</button></div><div id="quizArea" style="margin-top:15px"><div class="empty">اختر كتاباً وأنشئ اختبارك الأول.</div></div></div></section>
+<section class="page" id="page-notes"><div class="welcome"><div><div class="eyebrow">دفترك الدراسي</div><h1>ملاحظاتي</h1><p>سجّل الملاحظات واربطها بكتبك حتى ترجع لها بسهولة.</p></div></div><div class="panel"><div class="field"><label>الكتاب المرتبط</label><select id="noteBook"><option value="">بدون كتاب</option></select></div><div class="field"><label>عنوان الملاحظة</label><input id="noteTitle" placeholder="عنوان مختصر"></div><div class="field"><label>المحتوى</label><textarea id="noteBody" placeholder="اكتب ملاحظتك أو ملخص الدرس..."></textarea></div><button class="btn primary" id="saveNote">حفظ الملاحظة</button></div><div class="panel"><div class="head"><h2>الملاحظات المحفوظة</h2><span class="muted" id="noteCount">0</span></div><div id="notesList"><div class="empty">لا توجد ملاحظات بعد.</div></div></div></section>
+<section class="page" id="page-planner"><div class="welcome"><div><div class="eyebrow">إدارة الوقت</div><h1>خطة المذاكرة</h1><p>قسّم الدراسة إلى جلسات قصيرة قابلة للإنجاز.</p></div></div><div class="panel"><div class="row"><select id="planBook" style="max-width:300px"><option value="">اختر كتاباً</option></select><button class="btn primary" id="makePlan">إنشاء خطة ذكية</button></div><div id="planArea" style="margin-top:14px"><div class="empty">اختر كتاباً لإنشاء خطة مذاكرة.</div></div></div><div class="panel"><div class="head"><h2>مؤقت التركيز</h2><span class="muted">جلسة بومودورو</span></div><div style="text-align:center;padding:12px"><div id="timer" style="font-size:52px;font-weight:800;direction:ltr">25:00</div><div class="row" style="justify-content:center"><button class="btn primary" id="timerStart">ابدأ</button><button class="btn" id="timerPause">إيقاف مؤقت</button><button class="btn" id="timerReset">إعادة</button></div></div></div></section>
+<section class="page" id="page-settings"><div class="welcome"><div><div class="eyebrow">تخصيص التجربة</div><h1>الإعدادات</h1><p>خصص اسمك وصوت الشرح وبيانات الدراسة.</p></div></div><div class="panel"><div class="field"><label>اسم الطالب</label><input id="studentName" placeholder="اسمك"></div><div class="field"><label>مستواك الدراسي</label><select id="studentLevel"><option>متوسط</option><option>إعدادي</option><option>جامعي</option><option>تعلم ذاتي</option></select></div><div class="field"><label>صوت الشرح من أصوات جهازك</label><select id="voiceSelect"><option value="">الصوت الافتراضي</option></select></div><div class="field"><label>سرعة القراءة</label><input type="range" id="voiceRate" min=".7" max="1.25" step=".05" value="1"></div><button class="btn primary" id="saveSettings">حفظ الإعدادات</button></div><div class="panel"><div class="head"><h2>حالة الخدمات</h2><button class="btn" id="checkHealth">فحص مجدداً</button></div><div id="healthDetails" class="muted">يتم فحص الاتصال...</div><p class="footerhint">ملاحظة: هذه النسخة تحفظ الكتب والملاحظات والتقدم محلياً على نفس الجهاز والمتصفح. لا يوجد حالياً تسجيل دخول أو مزامنة بين الأجهزة.</p></div><div class="panel"><div class="head"><h2>إدارة البيانات</h2></div><button class="btn danger" id="clearData">حذف بيانات هذه المنصة من هذا الجهاز</button></div></section>
+</main></div><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modalbox"><h2 id="modalTitle">إشعار</h2><p id="modalText" class="muted"></p><div class="row" style="justify-content:flex-end"><button class="btn primary" id="modalClose">حسناً</button></div></div></div>
+<script>
+(function(){
+"use strict";
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $=id=>document.getElementById(id), DB="riwaqAI_v1";
+let state={books:[],notes:[],stats:{minutes:0,lastScore:null},settings:{name:"طالب رِواق",level:"متوسط",voice:"",rate:1},currentBook:null,slides:[],slide:0,quiz:[],answers:{},boardHistory:[],tool:"pen"};
+let db;
+function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",3200)}
+function modal(t,m){$("modalTitle").textContent=t;$("modalText").textContent=m;$("modal").classList.add("show")}
+$("modalClose").onclick=()=>$("modal").classList.remove("show");
+function load(){try{const x=JSON.parse(localStorage.getItem(DB)||"{}");state.books=x.books||[];state.notes=x.notes||[];state.stats=x.stats||state.stats;state.settings={...state.settings,...(x.settings||{})}}catch(e){}}
+function save(){try{localStorage.setItem(DB,JSON.stringify({books:state.books,notes:state.notes,stats:state.stats,settings:state.settings}))}catch(e){toast("مساحة التخزين ممتلئة؛ احذف كتباً قديمة أو ملاحظات.")}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function book(){return state.books.find(b=>b.id===state.currentBook)||state.books[0]||null}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));const labels={home:"لوحة التحكم",library:"مكتبتي",classroom:"قاعة الشرح",assistant:"اسأل المدرس",quiz:"الاختبارات",notes:"الملاحظات",planner:"خطة المذاكرة",settings:"الإعدادات"};$("crumb").textContent="رِواق / "+(labels[name]||name);$("sidebar").classList.remove("open");if(name==="classroom")resizeBoard()}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");$("profileBtn").onclick=()=>showPage("settings");
+function refresh(){const b=book();$("statBooks").textContent=state.books.length;$("statLessons").textContent=state.books.reduce((n,x)=>n+(x.lessons?.length||0),0);$("statMinutes").textContent=state.stats.minutes;$("statScore").textContent=state.stats.lastScore==null?"—":state.stats.lastScore+"%";$("sideName").textContent=state.settings.name||"طالب رِواق";$("bookCount").textContent=state.books.length+" كتاب";$("studentName").value=state.settings.name;$("studentLevel").value=state.settings.level;
+const list=state.books.map(x=>'<div class="bookitem"><div class="bookleft"><div class="bookicon">📕</div><div style="min-width:0"><b>'+esc(x.title)+'</b><small>'+x.pages+' صفحة · '+Math.round((x.text||"").length/1000)+' ألف حرف</small></div></div><div class="row"><button class="btn" data-open="'+x.id+'">فتح</button><button class="btn danger" data-delete="'+x.id+'">حذف</button></div></div>').join("");$("bookList").innerHTML=list||'<div class="empty">مكتبتك فارغة حالياً. أضف أول كتاب حتى تبدأ.</div>';
+["classBook","chatBook","quizBook","noteBook","planBook"].forEach(id=>{const el=$(id),v=el.value;const first=id==="noteBook"?'<option value="">بدون كتاب</option>':'<option value="">اختر كتاباً</option>';el.innerHTML=first+state.books.map(x=>'<option value="'+x.id+'">'+esc(x.title)+'</option>').join("");if(state.books.some(x=>x.id===v))el.value=v;else if(b)el.value=b.id});
+$("continueBook").innerHTML=b?'<div class="bookleft"><div class="bookicon">📘</div><div style="flex:1"><b>'+esc(b.title)+'</b><small>'+b.pages+' صفحة · تمت إضافته '+new Date(b.added).toLocaleDateString("ar-IQ")+'</small><div class="progress" style="margin-top:9px"><i style="width:'+(b.progress||0)+'%"></i></div></div></div><button class="btn primary" style="margin-top:13px" data-resume="'+b.id+'">متابعة الدراسة</button>':'<div class="empty">ما عندك كتب بعد. أضف كتابك الأول حتى نبدأ.</div>';
+document.querySelectorAll("[data-open],[data-resume]").forEach(x=>x.onclick=()=>{state.currentBook=x.dataset.open||x.dataset.resume;refresh();showPage("classroom")});
+document.querySelectorAll("[data-delete]").forEach(x=>x.onclick=()=>{if(confirm("حذف هذا الكتاب ودروسه؟")){state.books=state.books.filter(b=>b.id!==x.dataset.delete);if(state.currentBook===x.dataset.delete)state.currentBook=null;save();refresh()}});
+$("noteCount").textContent=state.notes.length+" ملاحظة";$("notesList").innerHTML=state.notes.map(n=>'<div class="note"><div class="row" style="justify-content:space-between"><b>'+esc(n.title)+'</b><button class="btn danger" data-note-del="'+n.id+'">حذف</button></div><small>'+esc(n.bookTitle||"بدون كتاب")+' · '+new Date(n.date).toLocaleDateString("ar-IQ")+'</small><p style="font-size:11px;line-height:1.9;white-space:pre-wrap">'+esc(n.body)+'</p></div>').join("")||'<div class="empty">لا توجد ملاحظات بعد.</div>';document.querySelectorAll("[data-note-del]").forEach(x=>x.onclick=()=>{state.notes=state.notes.filter(n=>n.id!==x.dataset.noteDel);save();refresh()});
 }
-html{background:#070b14;scroll-behavior:smooth}
-body{
- background:
- radial-gradient(ellipse at 88% 0%,rgba(43,103,168,.20),transparent 36%),
- radial-gradient(ellipse at 8% 38%,rgba(77,59,154,.13),transparent 34%),
- linear-gradient(180deg,#080d18 0%,#070b14 100%);
- color:var(--ink);letter-spacing:.05px
+async function readPDF(file){if(!file||file.type!=="application/pdf"){toast("اختَر ملف PDF صحيحاً");return}if(file.size>25*1024*1024){toast("حجم الملف أكبر من 25MB");return}if(!window.pdfjsLib){modal("مكتبة PDF غير متاحة","تحقق من اتصال الإنترنت ثم أعد المحاولة.");return}
+$("uploadProgress").classList.remove("hidden");$("uploadBar").style.width="0%";let text="",pages=0;
+try{const buf=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buf}).promise;pages=pdf.numPages;
+for(let i=1;i<=pages;i++){const p=await pdf.getPage(i),c=await p.getTextContent(),line=c.items.map(z=>z.str).join(" ");if(line.trim())text+="\\n[صفحة "+i+"] "+line;$("uploadPct").textContent=Math.round(i/pages*100)+"%";$("uploadBar").style.width=(i/pages*100)+"%";$("uploadLabel").textContent="قراءة الصفحة "+i+" من "+pages}
+if(text.replace(/\\s/g,"").length<80){modal("الملف يبدو مصوراً","لم أستطع استخراج نص كافٍ من هذا PDF. قد يكون الكتاب صوراً ممسوحة ويحتاج OCR.");return}
+const title=$("bookTitle").value.trim()||file.name.replace(/\\.pdf$/i,"");const item={id:"b"+Date.now(),title,pages,text,added:Date.now(),progress:0,lessons:[]};state.books.unshift(item);state.currentBook=item.id;save();refresh();$("bookTitle").value="";toast("تمت إضافة الكتاب بنجاح");showPage("classroom")
+}catch(e){modal("تعذر قراءة PDF",e.message||"حدث خطأ أثناء قراءة الملف.")}finally{setTimeout(()=>$("uploadProgress").classList.add("hidden"),1200)}
 }
-.shell{max-width:1320px;width:min( calc(100% - 48px),1320px)}
-.top{height:82px;border-bottom:1px solid rgba(130,164,205,.13)}
-.brand{font-size:15px;gap:13px}
-.logo{height:46px;width:46px;border-radius:15px;background:linear-gradient(145deg,#42d6d0,#397fe4 60%,#735be8);box-shadow:0 7px 30px rgba(58,139,230,.24)}
-.brand small{font-size:9px;color:#7188a6;letter-spacing:2.4px;margin-top:3px}
-.status{background:rgba(237,189,102,.08);border-color:rgba(237,189,102,.25);color:#e5bd79}
-.avatar{background:#182b45;color:#9dc9ff;border:1px solid #294765}
-.hero{padding:48px 0 30px;align-items:center}
-.eyebrow{color:#55d8d0;letter-spacing:2.2px;font-size:10px}
-.hero h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.7px;margin:10px 0}
-.hero p{font-size:13px;max-width:610px;color:#8fa2bc}
-.primary{background:linear-gradient(115deg,#287fcb,#5364d9);border:1px solid rgba(134,187,255,.25);padding:14px 20px;border-radius:13px;box-shadow:0 10px 30px rgba(38,112,197,.20);transition:transform .18s,filter .18s}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.ghost{background:#111e30;border-color:#2a405d;color:#c2d4ea;transition:.18s}
-.ghost:hover{background:#172b43;border-color:#4776a6}
-.gridstats{gap:13px;margin:12px 0 22px}
-.stat,.panel{background:linear-gradient(145deg,rgba(17,29,47,.96),rgba(10,18,31,.98));border:1px solid rgba(105,139,181,.19);box-shadow:0 12px 36px rgba(0,0,0,.13)}
-.stat{padding:18px 19px;border-radius:17px;position:relative;overflow:hidden}
-.stat:after{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,#43d7d0,#4f8fe8);opacity:.75}
-.stat small{font-size:10px;color:#8da1bb}
-.stat strong{font-size:27px;color:#e1ebf8;font-weight:700;margin-top:7px}
-.stat em{color:#56cfa8;font-size:9px}
-.main{grid-template-columns:minmax(0,1.62fr) minmax(285px,.78fr);gap:17px}
-.panel{padding:20px;border-radius:19px;margin-bottom:17px}
-.panelhead{margin-bottom:17px}
-.panelhead h2{font-size:15px;color:#e0eaf7;font-weight:700}
-.muted{color:#8297b2}
-.tabs{gap:7px;margin-bottom:17px}
-.tab{background:#0c1727;border:1px solid #263a55;color:#91a5c0;padding:9px 14px;border-radius:10px;transition:.18s}
-.tab:hover{border-color:#4777a6;color:#d0e4fb}
-.tab.active{background:linear-gradient(120deg,#183c5d,#263967);border-color:#397db1;color:#d8efff;box-shadow:inset 0 0 0 1px rgba(87,168,231,.08)}
-.notice{background:rgba(210,164,84,.075);border:1px solid rgba(210,164,84,.20);color:#d9bd88;padding:12px 14px;border-radius:12px;margin:0 0 14px}
-.trendlist{gap:10px}
-.trend{background:linear-gradient(105deg,#0a1422,#0d192a);border:1px solid #223650;padding:13px;border-radius:14px;transition:border-color .18s,transform .18s}
-.trend:hover{border-color:#3a638b;transform:translateY(-1px)}
-.trendicon{background:linear-gradient(145deg,#17334b,#1d2c4a);border:1px solid #2a4763}
-.trend h3{font-size:12px;color:#dce8f6}
-.trend p{color:#8094ae}
-.score{color:#59d2a6}
-.tag{background:#142b43;color:#a9d7ff;border:1px solid #284866;padding:6px 10px}
-.sidebox{background:linear-gradient(120deg,#0a1422,#0e1b2c);border:1px solid #20344d;border-radius:13px;padding:14px}
-.sidebox strong{color:#d5e3f3}
-.sidebox p{color:#8397b1}
-.pipeline{gap:11px}
-.step{color:#c7d7e9;padding:2px 0}
-.dot{background:#173149;color:#54d8d0;border:1px solid #2a4b68}
-.step small{color:#7f94ae;margin-top:3px}
-.step .pending{color:#d7b36f}
-.modalback{backdrop-filter:blur(9px);background:rgba(2,6,14,.78)}
-.modal{background:linear-gradient(145deg,#111e31,#0b1422);border:1px solid #2d4563;border-radius:20px}
-.modal h2{color:#e2edf9}
-.field label{color:#b9cbe0}
-.field input,.field select,.field textarea{background:#080f1b;border-color:#293e59;color:#e0eaf7}
-.field input::placeholder,.field textarea::placeholder{color:#627790}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#4d9bd9;box-shadow:0 0 0 3px rgba(77,155,217,.10)}
-.toast{background:#132b42;border-color:#38678d;color:#dceeff}
-.footer{color:#61758f;border-top:1px solid rgba(130,164,205,.10);margin-top:10px}
-@media(max-width:850px){
- .shell{width:calc(100% - 28px)}
- .hero{padding:32px 0 22px}
- .main{grid-template-columns:1fr}
- .hero .primary{width:auto;min-width:190px}
-}
-@media(max-width:520px){
- .shell{width:calc(100% - 22px)}
- .top{height:70px}
- .brand{font-size:12px;gap:9px}
- .logo{width:39px;height:39px}
- .status{font-size:9px;padding:6px 8px}
- .hero{padding:27px 0 20px}
- .hero h1{font-size:28px}
- .hero p{font-size:11px}
- .hero .primary{width:100%}
- .gridstats{gap:8px}
- .stat{padding:13px}
- .stat strong{font-size:22px}
- .panel{padding:14px;border-radius:16px}
- .panelhead h2{font-size:13px}
- .tabs{gap:5px}
- .tab{padding:8px 10px;font-size:9px}
- .trend{padding:10px;gap:8px}
- .trend h3{font-size:11px}
-}
-
-
-/* LIGHT EDITION — clean white workspace with vivid indigo accents */
-:root{
- --bg:#f5f7fc;--panel:#ffffff;--panel2:#f7f8ff;--line:#e5e9f2;
- --ink:#20283b;--muted:#78839a;--blue:#5367e8;--cyan:#16a6a1;
- --green:#168b69;--yellow:#a86a12;--red:#d84b62;
- color-scheme:light;
-}
-html{background:#f5f7fc;scroll-behavior:smooth}
-body{
- background:
- radial-gradient(ellipse at 90% 0%,rgba(94,112,238,.11),transparent 34%),
- radial-gradient(ellipse at 0% 42%,rgba(36,181,174,.07),transparent 30%),
- #f5f7fc;
- color:var(--ink);
-}
-.shell{max-width:1320px;width:min(calc(100% - 44px),1320px)}
-.top{border-bottom:1px solid #e6eaf2}
-.brand{color:#20283b}
-.logo{background:linear-gradient(145deg,#5367e8,#7968e9);box-shadow:0 8px 24px rgba(83,103,232,.22)}
-.brand small{color:#8993a8}
-.status{background:#fff8e9;border-color:#f0dfb9;color:#9b681e}
-.avatar{background:#edf0ff;color:#5367d8;border:1px solid #dce2ff}
-.eyebrow{color:#5367d8}
-.hero h1{color:#20283b}
-.hero p{color:#77839a}
-.primary{background:linear-gradient(115deg,#5367e8,#7965df);color:#fff;border:0;box-shadow:0 9px 22px rgba(83,103,232,.19)}
-.primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
-.ghost{background:#fff;border:1px solid #dfe4ef;color:#46516a}
-.ghost:hover{background:#f5f6ff;border-color:#cbd2f7}
-.stat,.panel{background:#fff;border:1px solid #e6eaf2;box-shadow:0 8px 26px rgba(31,45,82,.045)}
-.stat{border-radius:17px}
-.stat small,.muted{color:#7d879c}
-.stat strong{color:#252e43}
-.stat em{color:#168b69}
-.stat:after{background:linear-gradient(180deg,#20b5aa,#6573ed)}
-.panelhead h2{color:#252e43}
-.tab{background:#f7f8fc;border:1px solid #e5e8f1;color:#657089}
-.tab:hover{background:#f0f2ff;border-color:#cdd3fa;color:#4c5ed0}
-.tab.active{background:#eef0ff;border-color:#cbd1ff;color:#4e5fd1;box-shadow:none}
-.notice{background:#f4f6ff;border:1px solid #dfe4ff;color:#5966a3}
-.trend{background:#fff;border:1px solid #e8ebf3;box-shadow:0 3px 12px rgba(31,45,82,.025)}
-.trend:hover{border-color:#cbd2fa;transform:translateY(-1px)}
-.trendicon{background:#f0f2ff;border:1px solid #e1e5ff}
-.trend h3{color:#273149}
-.trend p{color:#8791a5}
-.score{color:#168b69}
-.tag{background:#f0f2ff;border:1px solid #e0e4ff;color:#5364ce}
-.sidebox{background:#fafbff;border:1px solid #e8ebf4}
-.sidebox strong{color:#303a51}
-.sidebox p{color:#7d879b}
-.step{color:#414d65}
-.step small{color:#8993a7}
-.dot{background:#eff1ff;border:1px solid #e1e5ff;color:#5969dc}
-.step .pending{color:#a47731}
-.modalback{background:rgba(28,36,61,.36);backdrop-filter:blur(8px)}
-.modal{background:#fff;border:1px solid #e4e8f1;box-shadow:0 24px 80px rgba(32,42,72,.18)}
-.modal h2{color:#252e43}
-.field label{color:#515d75}
-.field input,.field select,.field textarea{background:#fbfcff;border:1px solid #dfe4ee;color:#263149}
-.field input::placeholder,.field textarea::placeholder{color:#a1a9b8}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#7885ec;box-shadow:0 0 0 3px rgba(91,108,226,.11)}
-.toast{background:#252e48;border:1px solid #46527b;color:#fff;box-shadow:0 8px 24px rgba(32,42,72,.18)}
-.footer{color:#929bad;border-top:1px solid #e8ebf2}
-.empty{color:#8a94a8}
-@media(max-width:850px){.shell{width:calc(100% - 28px)}}
-@media(max-width:520px){.shell{width:calc(100% - 22px)}}
-
-
-/* FINAL VISUAL SYSTEM — calm white + one indigo accent */
-:root{
-  --bg:#f7f8fc;--panel:#ffffff;--panel2:#f4f5fb;--line:#e8eaf1;
-  --ink:#20243a;--muted:#7b8194;--blue:#5965d8;--cyan:#5965d8;
-  --green:#5965d8;--yellow:#5965d8;--red:#5965d8;color-scheme:light;
-}
-html,body{background:#f7f8fc!important;color:#20243a}
-body{background:#f7f8fc!important}
-.top{border-bottom:1px solid #e9eaf0}
-.logo{background:#5965d8!important;box-shadow:none!important}
-.status{background:#f1f2ff!important;border:1px solid #e0e2fb!important;color:#5965d8!important}
-.avatar{background:#f1f2ff!important;border:1px solid #e0e2fb!important;color:#5965d8!important}
-.eyebrow,.score{color:#5965d8!important}
-.primary{background:#5965d8!important;border:1px solid #5965d8!important;box-shadow:none!important}
-.primary:hover{background:#4d58c5!important;filter:none}
-.ghost{background:#fff!important;border:1px solid #e3e5ed!important;color:#424861!important;box-shadow:none!important}
-.ghost:hover{background:#f6f7fc!important;border-color:#cfd2e7!important}
-.stat,.panel{background:#fff!important;border:1px solid #e9eaf0!important;box-shadow:0 4px 16px rgba(30,35,70,.035)!important}
-.stat:after{background:#5965d8!important;opacity:.65}
-.stat em{color:#5965d8!important}
-.tab{background:#fff!important;border:1px solid #e8e9ef!important;color:#73798d!important}
-.tab.active{background:#f0f1ff!important;border-color:#dfe1fb!important;color:#5965d8!important}
-.notice{background:#f7f7fc!important;border:1px solid #ececf4!important;color:#666d83!important}
-.trend{background:#fff!important;border:1px solid #ececf2!important;box-shadow:none!important}
-.trend:hover{border-color:#d8daf2!important;transform:none}
-.trendicon,.dot{background:#f1f2ff!important;border:1px solid #e6e7fa!important;color:#5965d8!important}
-.tag{background:#f1f2ff!important;border:1px solid #e4e5fa!important;color:#5965d8!important}
-.sidebox{background:#fafaff!important;border:1px solid #ececf3!important}
-.step .pending{color:#777d91!important}
-.modalback{background:rgba(25,29,50,.28)!important}
-.modal{background:#fff!important;border:1px solid #e8e9ef!important;box-shadow:0 18px 60px rgba(30,35,70,.14)!important}
-.field input,.field select,.field textarea{background:#fff!important;border:1px solid #e3e5ed!important;color:#252a40!important}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#9299e6!important;box-shadow:0 0 0 3px rgba(89,101,216,.08)!important}
-.toast{background:#252943!important;border:1px solid #252943!important;color:#fff!important}
-.footer{border-top:1px solid #e9eaf0!important;color:#9297a7!important}
-
-
-/* Balanced mixed-color dark theme */
-:root{
- --bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#26334d;
- --ink:#edf2ff;--muted:#9aa8c2;--blue:#7c83ff;--cyan:#39c6d8;
- --green:#37c99a;--yellow:#f4bd61;--red:#ff7188;color-scheme:dark;
-}
-html,body{background:#0b1020!important;color:#edf2ff}
-body{background:radial-gradient(ellipse at 12% 0%,rgba(124,131,255,.16),transparent 32%),radial-gradient(ellipse at 92% 15%,rgba(57,198,216,.10),transparent 28%),#0b1020!important}
-.top{border-bottom:1px solid #26334d}
-.brand{color:#f1f4ff}.brand small{color:#8796b4}
-.logo{background:linear-gradient(135deg,#6975f5,#9a68e8)!important;box-shadow:0 8px 25px rgba(105,117,245,.25)!important}
-.status{background:#18253b!important;border:1px solid #34506a!important;color:#63d8c8!important}
-.avatar{background:#202a49!important;border:1px solid #414c7a!important;color:#aeb5ff!important}
-.eyebrow{color:#8f96ff!important}.hero h1{color:#f2f4ff}.hero p{color:#a0abc2}
-.primary{background:linear-gradient(115deg,#6575f5,#9668e8)!important;border:0!important;color:#fff!important;box-shadow:0 8px 24px rgba(105,117,245,.22)!important}
-.primary:hover{filter:brightness(1.1)}
-.ghost{background:#182238!important;border:1px solid #33415d!important;color:#dce5fa!important}
-.ghost:hover{background:#202d48!important;border-color:#5968a2!important}
-.stat,.panel{background:rgba(18,26,45,.96)!important;border:1px solid #263550!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important}
-.stat small,.muted{color:#9aa8c2!important}.stat strong,.panelhead h2{color:#edf2ff!important}
-.stat em{color:#42cdb8!important}.stat:after{background:linear-gradient(180deg,#38c6d8,#8179f6)!important}
-.tab{background:#172139!important;border:1px solid #2b3854!important;color:#aab6ce!important}
-.tab.active{background:#292c55!important;border-color:#6269c8!important;color:#c4c8ff!important;box-shadow:0 0 0 1px rgba(124,131,255,.08)!important}
-.notice{background:#17233b!important;border:1px solid #2b4260!important;color:#b7c7e4!important}
-.trend{background:#151f34!important;border:1px solid #2b3955!important;box-shadow:none!important}
-.trend:hover{border-color:#6570bf!important;transform:translateY(-1px)}
-.trend h3,.sidebox strong{color:#edf2ff!important}.trend p,.sidebox p{color:#9aa8c2!important}
-.trendicon,.dot{background:#242b50!important;border:1px solid #414b7e!important;color:#b8bdff!important}
-.tag{background:#24294c!important;border:1px solid #414a7c!important;color:#c4c8ff!important}
-.sidebox{background:#172238!important;border:1px solid #2b3a56!important}
-.step{color:#d7e0f2!important}.step small{color:#9aa8c2!important}.step .pending{color:#f0c16f!important}
-.modalback{background:rgba(3,7,18,.76)!important;backdrop-filter:blur(9px)}
-.modal{background:#121a2d!important;border:1px solid #33415f!important;box-shadow:0 24px 80px rgba(0,0,0,.5)!important}
-.modal h2{color:#f1f4ff!important}.field label{color:#c4cee2!important}
-.field input,.field select,.field textarea{background:#0d1527!important;border:1px solid #34415d!important;color:#edf2ff!important}
-.field input::placeholder,.field textarea::placeholder{color:#71809d!important}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#7b83ef!important;box-shadow:0 0 0 3px rgba(124,131,255,.14)!important}
-.toast{background:#202944!important;border:1px solid #4a5881!important;color:#fff!important}
-.footer{color:#8190aa!important;border-top:1px solid #26334d!important}
-.empty{color:#9aa8c2!important}
-
-
-/* Creator studio */
-.production{width:min(980px,100%)}
-.studioGrid{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(260px,1fr);gap:18px;align-items:start}
-.previewWrap{position:relative;max-width:330px;margin:auto;background:#050914;border:1px solid #35405e;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px #0005}
-#videoCanvas{display:block;width:100%;height:auto;aspect-ratio:9/16}
-.previewHint{position:absolute;bottom:9px;left:9px;right:9px;text-align:center;font-size:10px;color:#e6ebff;background:#080e1dbb;border:1px solid #ffffff20;border-radius:8px;padding:6px}
-.studioControls{min-width:0}
-.actions.vertical{display:grid;grid-template-columns:1fr;gap:9px}
-.renderStatus{margin-top:12px;padding:12px;border:1px solid #34415f;border-radius:11px;background:#101a2d;color:#c6d2eb;font-size:11px;line-height:1.8;min-height:45px}
-.voiceAudio{width:100%;margin-top:12px}
-.downloadLink{display:block;margin-top:12px;padding:12px;text-align:center;text-decoration:none;border-radius:11px;background:#23365b;color:#e6eaff;border:1px solid #5968a5;font-size:12px;font-weight:700}
-button:disabled{opacity:.48;cursor:not-allowed}
-@media(max-width:680px){.studioGrid{grid-template-columns:1fr}.previewWrap{width:min(100%,270px)}.production{max-height:92vh;overflow:auto}}
-
-</style>
-</head>
-<body>
-<header class="shell top"><div class="brand"><div class="logo">✦</div><div>TREND AI STUDIO<small>DISCOVER · CREATE · PUBLISH</small></div></div><div class="topright"><span class="status" id="statusBadge">● جارٍ فحص الخدمات...</span><div class="avatar">A</div></div></header>
-<section class="shell hero"><div><div class="eyebrow">YOUR AI CONTENT WORKSPACE</div><h1>من الفكرة إلى الفيديو 🎬</h1><p>اكتشف المواضيع التي تستحق التغطية، جهّز السيناريو، ثم حوّله إلى فيديو قصير جاهز للنشر.</p></div><button class="primary" id="newVideo">＋ إنشاء فيديو جديد</button></section>
-<section class="shell gridstats">
-<div class="stat"><small>أفكار محفوظة</small><strong id="ideasCount">0</strong><em>في مكتبتك</em></div>
-<div class="stat"><small>مسودات الفيديو</small><strong id="draftCount">0</strong><em>قابلة للتعديل</em></div>
-<div class="stat"><small>مدة الفيديو المستهدفة</small><strong>30–60<em>ث</em></strong></div>
-<div class="stat"><small>حالة خدمات الإنتاج</small><strong id="serviceState" style="font-size:17px;color:var(--yellow)">قيد الفحص</strong><em id="serviceDetail">الخدمات</em></div>
-</section>
-<main class="shell main">
-<div>
-<section class="panel"><div class="panelhead"><h2>🔥 رادار الأفكار والترندات</h2><span class="muted">جميع المجالات</span></div><div class="tabs"><button class="tab active" data-filter="all">الكل</button><button class="tab" data-filter="tech">تقنية</button><button class="tab" data-filter="life">حياة ومجتمع</button><button class="tab" data-filter="learn">تعليم</button><button class="tab" data-filter="science">علوم</button></div>
-<div class="notice">الترندات هنا تُجلب مباشرة من Google Trends للعراق. يتم تحديث البيانات دورياً، وقد يتعذر المصدر أحياناً.</div><div class="trendlist" id="trendList"><div class="empty">جارٍ جلب الترندات الحقيقية...</div></div></section>
-<section class="panel"><div class="panelhead"><h2>🗂️ مكتبة المحتوى</h2><span class="muted" id="libraryLabel">آخر أعمالك</span></div><div id="library" class="empty">لم تنشئ أي مسودات بعد.<br>ابدأ باختيار فكرة واضغط «إنشاء فيديو جديد».</div></section>
-</div>
-<aside>
-<section class="panel"><div class="panelhead"><h2>⚙️ خط إنتاج الفيديو</h2><span class="muted">مراحل العمل</span></div><div class="pipeline">
-<div class="step"><span class="dot">01</span><div>اكتشاف الموضوع<small>ترندات + احتياجات الجمهور</small></div><span class="pending">بانتظار الربط</span></div>
-<div class="step"><span class="dot">02</span><div>كتابة السيناريو<small>Hook · محتوى · خاتمة</small></div><span class="pending">تجهيز</span></div>
-<div class="step"><span class="dot">03</span><div>التعليق الصوتي<small>صوت طبيعي بلغتك</small></div><span class="pending">تحتاج خدمة صوت</span></div>
-<div class="step"><span class="dot">04</span><div>المشاهد والمونتاج<small>لقطات · ترجمة · موسيقى</small></div><span class="pending">تحتاج محرك فيديو</span></div>
-<div class="step"><span class="dot">05</span><div>تصدير MP4<small>عمودي 9:16</small></div><span class="pending">بانتظار الربط</span></div>
-</div></section>
-<section class="panel"><div class="panelhead"><h2>🔌 الخدمات المطلوبة</h2></div>
-<div class="sidebox"><strong>محرك الذكاء الاصطناعي</strong><p>لتقييم الترندات وكتابة السيناريوهات.</p></div>
-<div class="sidebox"><strong>خدمة تحويل النص إلى صوت</strong><p>لإنتاج تعليق صوتي طبيعي وتنزيله.</p></div>
-<div class="sidebox"><strong>محرك تركيب الفيديو</strong><p>لدمج الصوت والمشاهد والترجمة وإخراج MP4.</p></div>
-<div class="sidebox"><strong>مصادر الترندات</strong><p>لجلب بيانات حديثة بدلاً من الاعتماد على أمثلة ثابتة.</p></div>
-<button class="ghost" style="width:100%" id="settingsBtn">عرض متطلبات الربط</button></section>
-</aside>
-</main>
-<footer class="shell footer">TREND AI STUDIO · Built for creators · Ali Al-Mamoori</footer>
-<div class="modalback" id="createModal"><div class="modal"><div class="panelhead"><div><h2>إنشاء مشروع فيديو جديد</h2><p>أنشئ سيناريو Shorts فعلياً بالذكاء الاصطناعي من موضوعك.</p></div><button class="ghost" id="closeModal">✕</button></div>
-<div class="field"><label>موضوع الفيديو</label><input id="topic" placeholder="مثلاً: 5 أخطاء يقع بها المبتدئون في الأمن السيبراني"></div>
-<div class="two"><div class="field"><label>لغة الفيديو</label><select id="language"><option value="ar-IQ">العربية – اللهجة العراقية</option><option value="ar">العربية الفصحى</option><option value="en">English</option></select></div><div class="field"><label>مدة الفيديو</label><select id="duration"><option value="30">30 ثانية</option><option value="45" selected>45 ثانية</option><option value="60">60 ثانية</option></select></div></div>
-<div class="two"><div class="field"><label>أسلوب التقديم</label><select id="style"><option>مشوق وسريع</option><option>تعليمي مبسط</option><option>قصة قصيرة</option><option>معلومات وحقائق</option></select></div><div class="field"><label>الجمهور</label><select id="audience"><option>عام</option><option>شباب</option><option>طلاب</option><option>مهتمون بالتقنية</option></select></div></div>
-<div class="field"><label>ملاحظات إضافية (اختياري)</label><input id="notes" placeholder="مصادر تريد الاعتماد عليها أو نقاط محددة"></div>
-<div class="notice">سيتم إرسال الموضوع إلى خادم المنصة لتوليد سيناريو قصير. مفاتيح الخدمات لا تظهر في المتصفح.</div>
-<div class="actions"><button class="primary" id="makeDraft">إنشاء السيناريو بالذكاء الاصطناعي</button><button class="ghost" id="cancelCreate">إلغاء</button></div></div></div>
-<div class="modalback" id="scriptModal"><div class="modal"><div class="panelhead"><div><h2>محرر السيناريو</h2><p>راجع النص وعدّله قبل مرحلة الإنتاج.</p></div><button class="ghost" id="closeScript">✕</button></div><div class="field"><label>عنوان الفيديو</label><input id="scriptTitle"></div><div class="field"><label>السيناريو</label><textarea id="scriptText"></textarea></div><div class="actions"><button class="primary" id="saveScript">حفظ المسودة</button><button class="ghost" id="downloadScript">تنزيل TXT</button><button class="ghost" id="copyScript">نسخ النص</button><button class="ghost" id="deleteScript">حذف المسودة</button><button class="primary" id="openProduction">🎬 صناعة الفيديو</button></div><div class="notice">السيناريو مولد بالذكاء الاصطناعي. راجع الحقائق والأرقام والمصادر قبل النشر، لأن التوليد لا يضمن صحة كل معلومة.</div></div></div>
-<div class="modalback" id="productionModal"><div class="modal production"><div class="panelhead"><div><h2>استوديو صناعة الـ Shorts</h2><p>حوّل السيناريو إلى مشاهد عمودية مع تعليق صوتي وترجمة على الشاشة.</p></div><button class="ghost" id="closeProduction">✕</button></div><div class="studioGrid"><div class="previewWrap"><canvas id="videoCanvas" width="720" height="1280"></canvas><div class="previewHint" id="previewHint">معاينة الفيديو العمودي 9:16</div></div><div class="studioControls"><div class="notice">يمكن توليد تعليق صوتي عند توفر مفتاح OpenAI في خادم Netlify. التصدير يعتمد على دعم المتصفح وقد يكون WebM بدلاً من MP4.</div><div class="field"><label>صوت الراوي</label><select id="voiceChoice"><option value="nova">Nova — أنثوي هادئ</option><option value="onyx">Onyx — رجالي عميق</option><option value="alloy">Alloy — متوازن</option><option value="shimmer">Shimmer — واضح</option><option value="echo">Echo — رجالي</option></select></div><div class="actions vertical"><button class="primary" id="generateVoice">① إنشاء التعليق الصوتي</button><button class="ghost" id="previewVoice" disabled>▶ استماع للصوت</button><button class="ghost" id="renderVideo">② تصدير الفيديو</button></div><div class="renderStatus" id="renderStatus">جاهز لتحضير الفيديو.</div><audio id="voiceAudio" controls class="voiceAudio hidden"></audio><a id="videoDownload" class="downloadLink hidden" download>تنزيل الفيديو النهائي</a></div></div><div class="notice">ملاحظة: إذا لم يكن الصوت متاحاً، يمكن تصدير نسخة مرئية صامتة. لا يتم نشر الفيديو تلقائياً على حساباتك.</div></div></div>
-<div class="toast" id="toast"></div>
-<script>(()=>{'use strict';
-const $=id=>document.getElementById(id);
-let drafts=JSON.parse(localStorage.getItem('trendStudioDrafts')||'[]'),activeId=null,voiceBlob=null,voiceUrl='',videoUrl='';
-const show=id=>$(id).classList.add('show'),hide=id=>$(id).classList.remove('show');
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
-function persist(){localStorage.setItem('trendStudioDrafts',JSON.stringify(drafts));render()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- $('ideasCount').textContent=document.querySelectorAll('#trendList .trend').length||'—';
- $('draftCount').textContent=drafts.length;$('libraryLabel').textContent=drafts.length+' مسودة';
- if(!drafts.length){$('library').className='empty';$('library').innerHTML='لم تنشئ أي مسودات بعد.<br>ابدأ باختيار فكرة واضغط «إنشاء فيديو جديد».';return}
- $('library').className='trendlist';
- $('library').innerHTML=drafts.map(d=>'<article class="trend"><div class="trendicon">🎬</div><div><h3>'+esc(d.title)+'</h3><p>'+esc(d.languageLabel)+' · '+d.duration+' ثانية · '+new Date(d.updated).toLocaleDateString('ar-IQ')+'</p></div><button class="tag" data-open="'+esc(d.id)+'">فتح المسودة</button></article>').join('');
- $('library').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDraft(b.dataset.open));
-}
-function makeLocalScript(p){
- const hook=p.language==='en'?'Here is the key idea: '+p.topic+'.':'خل نبدأ بسؤال مهم: '+p.topic+'؟';
- const body=p.language==='en'?'Explain the main idea in simple terms. Give one practical example, then explain why it matters to the viewer. Verify every factual claim with reliable sources before publishing.':'اشرح الفكرة الأساسية بكلام بسيط ومباشر. وضّح شنو أهميتها للمشاهد، وقدّم مثالاً عملياً يساعد على فهمها. لا تضيف أرقام أو ادعاءات قبل التحقق منها بمصادر موثوقة.';
- const ending=p.language==='en'?'What do you think? Follow for more useful videos.':'شنو رأيكم؟ اكتبولنا بالتعليقات، وتابعونا للمزيد من المعلومات المفيدة.';
- return hook+'\\n\\n'+body+'\\n\\n'+ending+'\\n\\n[ملاحظة تحريرية: هذه مسودة محلية وليست توليداً بالذكاء الاصطناعي. أضف المصادر وتحقق من المعلومات قبل النشر.]';
-}
-function categoryFor(title){
- const t=String(title||'').toLowerCase();
- if(/ذكاء اصطناعي|تقنية|تكنولوجيا|هاتف|آيفون|ابل|جوجل|مايكروسوفت|برمجة|سيبراني|cyber|ai |iphone|google|tech|software/.test(t))return 'tech';
- if(/فضاء|ناسا|كوكب|فلك|علم|اكتشاف|فيزياء|كيمياء|طقس|زلزال|space|nasa|science/.test(t))return 'science';
- if(/تعليم|امتحان|دراسة|جامعة|مدرسة|طلاب|تعلم|منهج|نتائج|education|exam|study|school/.test(t))return 'learn';
- return 'life';
-}
-function attachTrendActions(){
- $('trendList').querySelectorAll('[data-use-trend]').forEach(btn=>btn.addEventListener('click',()=>{$('topic').value=btn.getAttribute('data-use-trend');show('createModal')}));
-}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
- document.querySelectorAll('#trendList .trend').forEach(t=>t.classList.toggle('hidden',b.dataset.filter!=='all'&&t.dataset.category!==b.dataset.filter));
-});
-$('newVideo').onclick=()=>show('createModal');
-$('closeModal').onclick=$('cancelCreate').onclick=()=>hide('createModal');
-$('closeScript').onclick=()=>hide('scriptModal');
-$('makeDraft').onclick=async()=>{
- const topic=$('topic').value.trim();if(!topic){toast('اكتب موضوع الفيديو أولاً');$('topic').focus();return}
- const payload={topic,language:$('language').value,duration:Number($('duration').value),style:$('style').value,audience:$('audience').value,notes:$('notes').value.trim()};
- const button=$('makeDraft');button.disabled=true;button.textContent='جاري توليد السيناريو...';
- try{
-  const response=await fetch('/.netlify/functions/generate-script',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(payload)});
-  const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'تعذر توليد السيناريو');
-  const langLabel=payload.language==='ar-IQ'?'عراقي':payload.language==='ar'?'عربي فصيح':'English';
-  const d={id:String(Date.now()),title:data.title||topic,script:data.script,duration:payload.duration,style:payload.style,audience:payload.audience,languageLabel:langLabel,updated:Date.now(),provider:data.provider||'AI'};
-  drafts.unshift(d);persist();hide('createModal');openDraft(d.id);toast('تم إنشاء السيناريو وحفظ المسودة');
- }catch(error){
-  const msg=String(error?.message||'');
-  if(/Failed to fetch|NetworkError|Unexpected token|JSON|404/i.test(msg)){
-   const langLabel=payload.language==='ar-IQ'?'عراقي':payload.language==='ar'?'عربي فصيح':'English';
-   const d={id:String(Date.now()),title:payload.topic,script:makeLocalScript(payload),duration:payload.duration,style:payload.style,audience:payload.audience,languageLabel:langLabel,updated:Date.now(),provider:'Local draft'};
-   drafts.unshift(d);persist();hide('createModal');openDraft(d.id);
-   toast('أنشأنا مسودة محلية؛ خادم AI غير منشور على هذا الرابط');
-  }else toast(msg||'تعذر الاتصال بخادم الذكاء الاصطناعي');
- }
- finally{button.disabled=false;button.textContent='إنشاء السيناريو بالذكاء الاصطناعي'}
-};
-async function loadLiveTrends(){
- const host=$('trendList');
- try{
-  const response=await fetch('/.netlify/functions/trends',{headers:{accept:'application/json'}});
-  const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'تعذر تحميل الترندات');
-  const items=data.trends||[];$('ideasCount').textContent=items.length;
-  if(!items.length){host.innerHTML='<div class="empty">لا توجد ترندات حالياً من المصدر.</div>';return}
-  host.innerHTML=items.map(item=>{
-   const link=/^https?:\/\//i.test(item.link||'')?item.link:'https://trends.google.com/trending?geo=IQ';
-   const news=(item.news||[]).filter(n=>n.title).slice(0,2).map(n=>'<a class="muted" style="display:block;margin-top:5px;text-decoration:none" href="'+esc(/^https?:\/\//i.test(n.url||'')?n.url:'#')+'" target="_blank" rel="noopener">'+esc(n.title)+(n.source?' · '+esc(n.source):'')+'</a>').join('');
-   return '<article class="trend" data-category="'+categoryFor(item.title)+'"><div class="trendicon">🔥</div><div><h3>'+esc(item.title)+'</h3><p>Google Trends · العراق'+(item.traffic?' · '+esc(item.traffic):'')+(item.pubDate?' · '+esc(item.pubDate):'')+'</p>'+news+'</div><div class="trendActions"><button class="tag" data-use-trend="'+esc(item.title)+'">استخدم الفكرة</button><a class="tag" href="'+esc(link)+'" target="_blank" rel="noopener">المصدر</a></div></article>';
-  }).join('');attachTrendActions();
- }catch(error){
-  const ideas=[
-   ['كيف تكشف الأخبار المزيفة قبل مشاركتها؟','learn','🧠'],
-   ['أدوات AI تختصر وقت الدراسة والعمل','tech','🤖'],
-   ['لماذا يتغير الطقس بسرعة؟','science','🌦️'],
-   ['عادة يومية تحسن التركيز','life','🎯'],
-   ['كيف تحمي حساباتك من التصيد؟','tech','🛡️'],
-   ['حقائق علمية نستخدمها كل يوم','science','🔬']
-  ];
-  host.innerHTML='<div class="notice">اقتراحات أفكار عامة — ليست ترندات لحظية. يتطلب جلب الترندات الحية نشر خادم Netlify.</div>'+ideas.map(x=>'<article class="trend" data-category="'+x[1]+'"><div class="trendicon">'+x[2]+'</div><div><h3>'+x[0]+'</h3><p>فكرة مقترحة · تحقق من الطلب والمصادر قبل النشر</p></div><button class="tag" data-use-trend="'+x[0]+'">استخدم الفكرة</button></article>').join('');
-  attachTrendActions();$('ideasCount').textContent='6';
- }
-}
-function openDraft(id){
- const d=drafts.find(x=>x.id===id);if(!d)return;activeId=id;
- $('scriptTitle').value=d.title;$('scriptText').value=d.script;show('scriptModal');
-}
-$('saveScript').onclick=()=>{
- const d=drafts.find(x=>x.id===activeId);if(!d)return;
- d.title=$('scriptTitle').value.trim()||'فيديو بدون عنوان';d.script=$('scriptText').value;d.updated=Date.now();persist();hide('scriptModal');toast('تم حفظ التعديلات');
-};
-$('downloadScript').onclick=()=>{
- const title=$('scriptTitle').value.trim()||'TREND-AI-SCRIPT';
- const blob=new Blob([title+'\n\n'+$('scriptText').value+'\n\n— TREND AI STUDIO'],{type:'text/plain;charset=utf-8'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=title+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
-$('deleteScript').onclick=()=>{
- if(!activeId||!confirm('متأكد تريد حذف هذه المسودة؟'))return;
- drafts=drafts.filter(x=>x.id!==activeId);activeId=null;persist();hide('scriptModal');toast('تم حذف المسودة');
-};
-$('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText($('scriptText').value);toast('تم نسخ السيناريو')}catch{$('scriptText').select();document.execCommand('copy');toast('تم نسخ السيناريو')}};
-$('openProduction').onclick=()=>{hide('scriptModal');show('productionModal');drawFrame(0)};
-$('closeProduction').onclick=()=>hide('productionModal');
-function sceneList(){
- const raw=$('scriptText').value.trim().split(/(?<=[.!؟?。])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
- const chunks=[];for(let i=0;i<raw.length;i+=2)chunks.push(raw.slice(i,i+2).join(' '));
- return chunks.slice(0,12).length?chunks.slice(0,12):[$('scriptText').value.trim()||$('scriptTitle').value];
-}
-function drawFrame(index,progress=0){
- const c=$('videoCanvas'),ctx=c.getContext('2d'),scenes=sceneList(),title=$('scriptTitle').value||'فيديو جديد',scene=scenes[Math.max(0,Math.min(index,scenes.length-1))]||'';
- const palettes=[['#111a3a','#442c75','#1d7185'],['#102c3a','#244c70','#59428d'],['#241b45','#57336e','#155c72'],['#122b43','#26356e','#6b3976']];
- const p=palettes[index%palettes.length],g=ctx.createLinearGradient(0,0,720,1280);g.addColorStop(0,p[0]);g.addColorStop(.58,p[1]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillRect(0,0,720,1280);
- ctx.globalAlpha=.15;for(let i=0;i<8;i++){ctx.beginPath();ctx.arc((i*127+index*31)%760,(i*197+80)%1300,70+(i%3)*28,0,Math.PI*2);ctx.fillStyle=i%2?'#66e5e2':'#a99bff';ctx.fill()}ctx.globalAlpha=1;
- ctx.fillStyle='#bfcaff';ctx.font='700 24px Arial';ctx.textAlign='right';ctx.fillText('TREND AI STUDIO',650,86);
- ctx.fillStyle='#ffffff';ctx.font='bold 46px Arial';wrapText(ctx,title,650,190,560,62,3);
- ctx.fillStyle='#ffffff';ctx.font='bold 43px Arial';wrapText(ctx,scene,650,570,560,70,5);
- ctx.fillStyle='#d9e5ff';ctx.font='24px Arial';ctx.fillText('تابع للمزيد من المحتوى',650,1125);
- ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(60,1190,600,7);ctx.fillStyle='#6ee7db';ctx.fillRect(60,1190,600*Math.max(0,Math.min(1,progress)),7);
- ctx.fillStyle='#fff';ctx.font='22px Arial';ctx.textAlign='left';ctx.fillText(String(index+1).padStart(2,'0')+' / '+scenes.length,60,1240);
-}
-function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
- const words=String(text||'').split(/\s+/);let line='',lines=[];
- for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}
- if(line)lines.push(line);lines=lines.slice(0,maxLines);
- lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));
-}
-$('generateVoice').onclick=async()=>{
- const text=$('scriptText').value.trim();if(!text){toast('اكتب السيناريو أولاً');return}
- const b=$('generateVoice');b.disabled=true;b.textContent='جاري إنشاء الصوت...';$('renderStatus').textContent='يتم إرسال النص إلى خدمة الصوت الآمنة...';
- try{
-  const res=await fetch('/.netlify/functions/generate-voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:$('voiceChoice').value,language:drafts.find(x=>x.id===activeId)?.languageLabel||'عراقي'})});
-  if(!res.ok){let msg='تعذر توليد الصوت';try{msg=(await res.json()).error||msg}catch{}throw new Error(msg)}
-  voiceBlob=await res.blob();if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=URL.createObjectURL(voiceBlob);
-  $('voiceAudio').src=voiceUrl;$('voiceAudio').classList.remove('hidden');$('previewVoice').disabled=false;
-  $('renderStatus').textContent='تم إنشاء التعليق الصوتي. يمكنك الاستماع ثم تصدير الفيديو.';toast('الصوت جاهز');
- }catch(e){$('renderStatus').textContent=e.message+' — تحقق من نشر Netlify وإعداد OPENAI_API_KEY.';toast(e.message)}
- finally{b.disabled=false;b.textContent='① إنشاء التعليق الصوتي'}
-};
-$('previewVoice').onclick=()=>{if(voiceUrl){$('voiceAudio').play().catch(()=>toast('اضغط تشغيل الصوت من المشغل'))}};
-$('renderVideo').onclick=async()=>{
- if(!window.MediaRecorder||!$('videoCanvas').captureStream){toast('المتصفح لا يدعم تسجيل الفيديو من الاستوديو');return}
- const b=$('renderVideo');b.disabled=true;$('videoDownload').classList.add('hidden');$('renderStatus').textContent='جاري تجهيز المشاهد...';
- try{
-  const scenes=sceneList(),duration=Math.max(15,Number(drafts.find(x=>x.id===activeId)?.duration||45))*1000;
-  const stream=$('videoCanvas').captureStream(30);
-  const audio=$('voiceAudio');
-  if(voiceUrl&&audio.captureStream){const astream=audio.captureStream();astream.getAudioTracks().forEach(t=>stream.addTrack(t))}
-  const mime=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';
-  const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  const done=new Promise((resolve,reject)=>{recorder.onerror=()=>reject(new Error('فشل تسجيل الفيديو'));recorder.onstop=resolve});
-  recorder.start(500);
-  const started=performance.now();let raf=0;
-  const draw=now=>{const elapsed=now-started,progress=Math.min(1,elapsed/duration),idx=Math.min(scenes.length-1,Math.floor(progress*scenes.length));drawFrame(idx,progress);if(progress<1)raf=requestAnimationFrame(draw);else cancelAnimationFrame(raf)};
-  draw(started);
-  if(voiceUrl){audio.currentTime=0;await audio.play().catch(()=>{});}
-  await new Promise(resolve=>setTimeout(resolve,duration));if(recorder.state!=='inactive')recorder.stop();await done;
-  stream.getTracks().forEach(t=>t.stop());
-  const type=recorder.mimeType||'video/webm',blob=new Blob(chunks,{type});if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(blob);
-  const ext=type.includes('mp4')?'mp4':'webm';$('videoDownload').href=videoUrl;$('videoDownload').download='trend-short-'+Date.now()+'.'+ext;$('videoDownload').textContent='⬇ تنزيل الفيديو النهائي ('+ext.toUpperCase()+')';$('videoDownload').classList.remove('hidden');
-  $('renderStatus').textContent='اكتمل التصدير. '+(voiceUrl?'تم تضمين مسار الصوت إذا كان المتصفح يدعم تسجيله.':'الفيديو صامت؛ أنشئ التعليق الصوتي أولاً.')+' الحجم: '+(blob.size/1024/1024).toFixed(1)+' MB';toast('تم تجهيز الفيديو للتنزيل');
- }catch(e){$('renderStatus').textContent=e.message||'حدث خطأ أثناء التصدير';toast('تعذر تصدير الفيديو')}
- finally{b.disabled=false}
-};
-$('settingsBtn').onclick=async()=>{
- try{const res=await fetch('/.netlify/functions/health');const d=await res.json();toast('AI: '+(d.integrations?.script_generation||'غير معروف')+' · الصوت: '+(d.integrations?.voice||'غير معروف')+' · الفيديو: تصدير من المتصفح')}
- catch{toast('نسخة GitHub Pages: واجهة محلية؛ يلزم نشر Netlify لتفعيل AI والصوت والترندات الحية')}
-};
-async function checkHealth(){
- try{
-  const res=await fetch('/.netlify/functions/health');const d=await res.json(),ready=d.integrations?.script_generation==='configured';
-  $('statusBadge').textContent=ready?'● الذكاء الاصطناعي متصل':'● الخادم متصل · يحتاج إعداد';
-  $('serviceState').textContent=ready?'جاهز':'يحتاج إعداد';$('serviceState').style.color=ready?'var(--green)':'var(--yellow)';
-  $('serviceDetail').textContent=ready?'AI متصل':'API';
-  const labels=document.querySelectorAll('.pipeline .step .pending');
-  if(labels[0]){labels[0].textContent='متصل';labels[0].style.color='var(--green)'}
-  if(labels[1]){labels[1].textContent=ready?'متصل':'بانتظار المفاتيح';labels[1].style.color=ready?'var(--green)':'var(--yellow)'}
-  if(labels[2]){labels[2].textContent=d.integrations?.voice==='configured'?'متصل':'يحتاج مفتاح صوت';labels[2].style.color=d.integrations?.voice==='configured'?'var(--green)':'var(--yellow)'}
-  if(labels[3]){labels[3].textContent='محرر فيديو محلي';labels[3].style.color='var(--cyan)'}
-  if(labels[4]){labels[4].textContent='تصدير من المتصفح';labels[4].style.color='var(--cyan)'}
- }catch{$('statusBadge').textContent='● نسخة المعاينة';$('serviceState').textContent='معاينة';$('serviceDetail').textContent='بدون خادم'}
-}
-render();checkHealth();loadLiveTrends();drawFrame(0);
-})();</script>
-</body></html>
+$("quickUpload").onclick=()=>$("quickFile").click();$("choosePdf").onclick=()=>$("pdfFile").click();$("quickFile").onchange=e=>readPDF(e.target.files[0]);$("pdfFile").onchange=e=>readPDF(e.target.files[0]);
+["quickDrop","mainDrop"].forEach(id=>{const el=$(id);el.ondragover=e=>{e.preventDefault();el.classList.add("drag")};el.ondragleave=()=>el.classList.remove("drag");el.ondrop=e=>{e.preventDefault();el.classList.remove("drag");readPDF(e.dataTransfer.files[0])}});
+$("classBook").onchange=e=>{state.currentBook=e.target.value;state.slides=[];renderSlide()};
+function chunksFor(b){return b.text.slice(0,16000)}
+async function ai(mode,extra){const b=book();if(!b)throw new Error("اختر كتاباً أولاً");const response=await fetch("/.netlify/functions/teacher",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mode,text:chunksFor(b),title:b.title,level:state.settings.level,...(extra||{})})});let data;try{data=await response.json()}catch(e){throw new Error("خدمة المدرس غير متاحة على هذا الرابط. يلزم نشر المشروع على Netlify.")}if(!response.ok||!data.ok)throw new Error(data.error||"تعذر إكمال الطلب");return data.result}
+$("prepareLesson").onclick=async()=>{const b=book();if(!b){toast("أضف كتاباً أولاً");return}if(!b.lessons.length){const parts=b.text.split(/(?=\\[صفحة \\d+\\])/g).filter(x=>x.trim());b.lessons=parts.slice(0,20).map((x,i)=>({title:"جزء "+(i+1),text:x.slice(0,4500)}));save()}$("prepareLesson").disabled=true;$("prepareLesson").textContent="جاري تحضير الشرح...";try{const r=await ai("teach");state.slides=r.slides||[];state.slide=0;if(!state.slides.length)throw new Error("لم يتم إنشاء شرائح");$("lessonTitle").textContent=r.title||b.title;renderSlide();toast("تم تحضير الدرس بالاعتماد على كتابك")}catch(e){modal("تعذر تحضير الشرح",e.message)}finally{$("prepareLesson").disabled=false;$("prepareLesson").textContent="✦ حضّر شرحاً بالذكاء الاصطناعي"}};
+function renderSlide(){const s=state.slides[state.slide];if(!s){$("slideTitle").textContent="حضّر شرحاً للبدء";$("slideText").textContent="اضغط زر تحضير الشرح حتى ينشئ المدرس شرائح من كتابك."; $("slidePoints").innerHTML="";$("slideCounter").textContent="رِواق AI";return}$("slideTitle").textContent=s.title||"الشرح";$("slideText").textContent=s.narration||"";$("slidePoints").innerHTML=(s.board||[]).map(x=>"<li>"+esc(x)+"</li>").join("");$("slideCounter").textContent="الشريحة "+(state.slide+1)+" من "+state.slides.length;$("lessonMeta").textContent="الشريحة "+(state.slide+1)+" · شرح مرتبط بالمصدر";drawBoard(s.board||[])}
+$("prevSlide").onclick=()=>{if(state.slide>0){state.slide--;renderSlide()}};$("nextSlide").onclick=()=>{if(state.slide<state.slides.length-1){state.slide++;renderSlide()}};
+function speak(text,onend){if(!("speechSynthesis"in window)){toast("ميزة الصوت غير مدعومة في هذا المتصفح");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ar-IQ";u.rate=Number(state.settings.rate)||1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.name===state.settings.voice)||voices.find(x=>x.lang==="ar-IQ")||voices.find(x=>x.lang.startsWith("ar"));if(v)u.voice=v;if(onend)u.onend=onend;speechSynthesis.speak(u)}
+$("speakBtn").onclick=()=>{const s=state.slides[state.slide];if(s)speak(s.narration||s.title)};
+$("playAll").onclick=()=>{if(!state.slides.length){toast("حضّر الشرح أولاً");return}let i=state.slide;const next=()=>{if(i>=state.slides.length)return;state.slide=i;renderSlide();speak(state.slides[i].narration||state.slides[i].title,()=>{i++;next()})};next()};
+$("stopSpeak").onclick=()=>speechSynthesis.cancel();
+let canvas=$("board"),ctx=canvas.getContext("2d"),drawing=false,last=null;
+function resizeBoard(){const r=canvas.getBoundingClientRect();if(!r.width)return;const old=document.createElement("canvas");old.width=canvas.width;old.height=canvas.height;old.getContext("2d").drawImage(canvas,0,0);canvas.width=Math.round(r.width*devicePixelRatio);canvas.height=Math.round(r.height*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.fillStyle="#f8fafc";ctx.fillRect(0,0,r.width,r.height);if(old.width)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height)}
+window.addEventListener("resize",resizeBoard);function boardSave(){state.boardHistory.push(canvas.toDataURL());if(state.boardHistory.length>15)state.boardHistory.shift()}
+canvas.addEventListener("pointerdown",e=>{drawing=true;last={x:e.offsetX,y:e.offsetY};boardSave();canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(!drawing)return;const x=e.offsetX,y=e.offsetY;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(x,y);ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=state.tool==="eraser"?"#f8fafc":state.tool==="marker"?"rgba(255,210,60,.35)":"#2553a5";ctx.lineWidth=state.tool==="eraser"?24:state.tool==="marker"?18:3;ctx.stroke();last={x,y}});
+canvas.addEventListener("pointerup",()=>drawing=false);canvas.addEventListener("pointercancel",()=>drawing=false);
+document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{state.tool=b.dataset.tool;toast("الأداة: "+b.textContent)});
+$("undoBoard").onclick=()=>{const data=state.boardHistory.pop();if(data){const im=new Image();im.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width/devicePixelRatio,canvas.height/devicePixelRatio)};im.src=data}};
+$("clearBoard").onclick=()=>{boardSave();resizeBoard()};$("boardText").onclick=()=>{const t=prompt("اكتب النص الذي تريد إضافته للسبورة");if(t){boardSave();ctx.fillStyle="#18365f";ctx.font="bold 18px IBM Plex Sans Arabic";ctx.fillText(t,canvas.clientWidth-20,40)}};
+function addBubble(t,who){const el=document.createElement("div");el.className="bubble "+who;el.textContent=t;$("chatLog").appendChild(el);$("chatLog").scrollTop=$("chatLog").scrollHeight}
+async function ask(){const q=$("chatInput").value.trim(),b=book();if(!q)return;if(!b){toast("اختر كتاباً أولاً");return}addBubble(q,"user");$("chatInput").value="";addBubble("أراجع محتوى الكتاب وأجهز الإجابة...","ai");const pending=$("chatLog").lastChild;try{const r=await ai("ask",{question:q});pending.textContent=(r.answer||"")+(r.evidence?"\\n\\nمن المصدر: "+r.evidence:"")}catch(e){pending.textContent="ما كدرت أجيب من الكتاب: "+e.message}}
+$("sendQuestion").onclick=ask;$("chatInput").onkeydown=e=>{if(e.key==="Enter")ask()};
+$("voiceQuestion").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("الإملاء الصوتي غير مدعوم هنا");return}const rec=new SR();rec.lang="ar-IQ";rec.onresult=e=>{$("chatInput").value=e.results[0][0].transcript;ask()};rec.start()};
+$("makeQuiz").onclick=async()=>{const id=$("quizBook").value;if(!id){toast("اختر كتاباً");return}state.currentBook=id;$("quizArea").innerHTML='<div class="empty">جاري إعداد أسئلة من محتوى الكتاب...</div>';try{const r=await ai("quiz");state.quiz=r.questions||[];state.answers={};renderQuiz()}catch(e){$("quizArea").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}};
+function renderQuiz(){if(!state.quiz.length){$("quizArea").innerHTML='<div class="empty">لم يتم إنشاء اختبار بعد.</div>';return}$("quizArea").innerHTML=state.quiz.map((q,i)=>'<div class="quizq"><h3>'+(i+1)+'. '+esc(q.question)+'</h3>'+q.options.map((o,j)=>'<button class="option '+(state.answers[i]===j?"selected":"")+'" data-q="'+i+'" data-a="'+j+'">'+esc(o)+'</button>').join("")+'<div class="muted" id="explain'+i+'"></div></div>').join("")+'<button class="btn primary" id="gradeQuiz">تصحيح الاختبار</button>';$("quizArea").querySelectorAll("[data-q]").forEach(x=>x.onclick=()=>{state.answers[x.dataset.q]=Number(x.dataset.a);renderQuiz()});$("gradeQuiz").onclick=()=>{let score=0;state.quiz.forEach((q,i)=>{if(state.answers[i]===Number(q.correct))score++;const box=$("explain"+i);box.textContent="الإجابة الصحيحة: "+q.options[q.correct]+(q.explanation?" — "+q.explanation:"")});const pct=Math.round(score/state.quiz.length*100);state.stats.lastScore=pct;save();$("statScore").textContent=pct+"%";toast("نتيجتك "+score+" من "+state.quiz.length+" ("+pct+"%)")}}
+$("saveNote").onclick=()=>{const title=$("noteTitle").value.trim(),body=$("noteBody").value.trim(),b=state.books.find(x=>x.id===$("noteBook").value);if(!body){toast("اكتب محتوى الملاحظة");return}state.notes.unshift({id:"n"+Date.now(),title:title||"ملاحظة جديدة",body,bookId:b?.id||"",bookTitle:b?.title||"",date:Date.now()});$("noteTitle").value="";$("noteBody").value="";save();refresh();toast("تم حفظ الملاحظة")};
+$("makePlan").onclick=async()=>{const id=$("planBook").value;if(!id){toast("اختر كتاباً");return}state.currentBook=id;$("planArea").innerHTML='<div class="empty">جاري بناء خطة المذاكرة...</div>';try{const r=await ai("plan");$("planArea").innerHTML="<h3>"+esc(r.title||"خطة المذاكرة")+"</h3>"+(r.sessions||[]).map((s,i)=>'<div class="note"><b>الجلسة '+(i+1)+': '+esc(s.name)+'</b><small> · '+esc(s.duration)+'</small><p>'+esc(s.goal||"")+'</p><ul>'+s.tasks.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul></div>").join("")}catch(e){$("planArea").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}};
+let timerSecs=1500,timerInt=null;function showTimer(){$("timer").textContent=String(Math.floor(timerSecs/60)).padStart(2,"0")+":"+String(timerSecs%60).padStart(2,"0")}$("timerStart").onclick=()=>{if(timerInt)return;timerInt=setInterval(()=>{if(timerSecs>0){timerSecs--;showTimer()}else{clearInterval(timerInt);timerInt=null;state.stats.minutes+=25;save();refresh();toast("أحسنت! أكملت جلسة تركيز")}},1000)};$("timerPause").onclick=()=>{clearInterval(timerInt);timerInt=null};$("timerReset").onclick=()=>{clearInterval(timerInt);timerInt=null;timerSecs=1500;showTimer()};
+function fillVoices(){const voices=speechSynthesis.getVoices();$("voiceSelect").innerHTML='<option value="">الصوت الافتراضي</option>'+voices.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+" ("+esc(v.lang)+")</option>").join("");$("voiceSelect").value=state.settings.voice||""}if("speechSynthesis"in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}
+$("saveSettings").onclick=()=>{state.settings.name=$("studentName").value.trim()||"طالب رِواق";state.settings.level=$("studentLevel").value;state.settings.voice=$("voiceSelect").value;state.settings.rate=Number($("voiceRate").value);save();refresh();toast("تم حفظ الإعدادات")};
+async function health(){try{const r=await fetch("/.netlify/functions/health");const d=await r.json();$("backendStatus").textContent=d.integrations?.ai_teacher==="configured"?"● المدرس الذكي متصل":"● الذكاء الاصطناعي يحتاج إعداد";$("backendStatus").style.color=d.integrations?.ai_teacher==="configured"?"var(--green)":"var(--yellow)";$("healthDetails").textContent="الخادم: متصل · المدرس: "+(d.integrations?.ai_teacher==="configured"?"مفعّل":"بحاجة إلى مفتاح API في Netlify")+" · PDF: قراءة محلية · الصوت: حسب أصوات جهازك"}catch(e){$("backendStatus").textContent="● وضع محلي";$("backendStatus").style.color="var(--yellow)";$("healthDetails").textContent="تعذر الوصول إلى Netlify Functions. الواجهة تعمل، لكن ميزات الذكاء الاصطناعي تتطلب نشر الموقع عبر Netlify وإعداد المفتاح."}}
+$("checkHealth").onclick=health;$("clearData").onclick=()=>{if(confirm("سيتم حذف الكتب والملاحظات والتقدم المحفوظة على هذا الجهاز. هل أنت متأكد؟")){localStorage.removeItem(DB);state.books=[];state.notes=[];state.stats={minutes:0,lastScore:null};state.currentBook=null;refresh();toast("تم حذف بيانات المنصة محلياً")}};
+load();refresh();health();resizeBoard();
+})();</script></body></html>
