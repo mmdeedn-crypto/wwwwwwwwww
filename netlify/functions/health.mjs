@@ -3,15 +3,15 @@ export default async () => {
   const claude = Boolean(Netlify.env.get("ANTHROPIC_API_KEY"));
   return Response.json({
     ok: true,
-    service: "TREND AI STUDIO",
+    service: "SMART STUDY AI",
     status: "backend-online",
     integrations: {
-      trends: "google-trends-rss",
-      script_generation: openai || claude ? "configured" : "requires-api-key",
+      ai_teacher: openai || claude ? "configured" : "requires-api-key",
       openai: openai ? "configured" : "missing",
       claude: claude ? "configured" : "missing",
-      voice: openai ? "configured" : "requires-api-key",
-      video_rendering: "browser-renderer"
+      voice: "browser-speech-or-ai-voice",
+      pdf: "browser-pdfjs",
+      storage: "local-device"
     },
     timestamp: new Date().toISOString()
   }, { headers: { "cache-control": "no-store" } });
