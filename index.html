@@ -136,7 +136,7 @@ async function fetchWithTimeout(url,options={},ms=5500){
  try{return await fetch(url,{...options,signal:controller.signal})}finally{clearTimeout(timer)}
 }
 async function callAI(mode,question=""){
- const passages=splitPassages(retrieve(question||"المفاهيم الرئيسية والتعاريف والأفكار المهمة")));
+ const passages=splitPassages(retrieve(question||"المفاهيم الرئيسية والتعاريف والأفكار المهمة"));
  if(!passages.length)throw Error("لم أجد نصاً مناسباً في المصادر. أضف ملفاً يحتوي على نص أولاً.");
  const payload={mode,question,passages,apiKey:localStorage.getItem("riwaq_openai_key")||""};
  const failures=[];
