@@ -11,6 +11,33 @@
 @media(max-width:1000px){.app{grid-template-columns:220px minmax(0,1fr)}.main{padding:0 22px 60px}.workspace{grid-template-columns:minmax(0,1fr) 270px}}
 @media(max-width:760px){.app{display:block}.sidebar{position:fixed;right:0;top:0;width:280px;transform:translateX(105%);transition:.25s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{padding:0 14px 90px}.topbar{height:64px}.mobile-menu{display:inline-flex}.content{padding-top:17px}.hero{padding:18px 2px}.hero h1{font-size:29px}.gridstats{gap:8px}.stat{padding:12px}.stat .num{font-size:21px}.workspace{display:none!important;grid-template-columns:1fr;gap:12px}.workspace.visible{display:grid!important}.workside{position:static;grid-row:1}.workmain{grid-row:2}.notebooks{grid-template-columns:1fr 1fr}.notebook-card{min-height:140px;padding:14px}.toolgrid{grid-template-columns:1fr 1fr}.panel{padding:14px}.chatlog{max-height:48vh}.notebook-title h1{font-size:21px}}
 @media(max-width:390px){.notebooks{grid-template-columns:1fr}.gridstats{grid-template-columns:1fr 1fr}.gridstats .stat:last-child{display:none}.top-actions .softbtn{font-size:12px;padding:8px}}
+
+/* Riwaq 2.0 visual refresh */
+:root{color-scheme:light;--bg:#f4f5f8;--surface:#fff;--surface2:#f8f9fc;--surface3:#edf0f7;--line:#e4e7ef;--text:#18233b;--muted:#69758d;--accent:#5546d8;--accent2:#0b9c83;--danger:#d94b66;--shadow:0 18px 55px #26324b12}
+body{background:linear-gradient(135deg,#f6f7fb 0%,#eef1f8 55%,#f8f6f2 100%);color:var(--text)}
+.sidebar{background:#fff;border-left:1px solid #e8eaf1;box-shadow:8px 0 35px #26324b08}
+.brand{border-color:#edf0f5}.brandmark{background:linear-gradient(145deg,#5546d8,#1bb69b);color:#fff;box-shadow:0 9px 22px #5546d82b}
+.brand strong{color:#18233b}.brand small,.navlabel,.muted,.crumb{color:#748099}
+.newbtn,.primary,.send{background:linear-gradient(120deg,#5849db,#7768eb);box-shadow:0 8px 20px #5849db25;color:#fff}
+.nav button{color:#59657c}.nav button.active,.nav button:hover{background:#f0efff;border-color:#e1ddff;color:#4033bd}
+.recent button{color:#5f6b81}.status{background:#f8fafc;border-color:#e6eaf1;color:#64718a}
+.main{background:transparent}.topbar{border-color:#e5e8f0}.iconbtn,.softbtn{background:#fff;border-color:#e2e6ef;color:#44516a}
+.hero{padding:35px 32px 32px;border:1px solid #e6e8f1;border-radius:25px;background:radial-gradient(circle at 90% 5%,#ddd9ff 0,transparent 38%),linear-gradient(115deg,#fff,#f7f8ff);box-shadow:0 15px 40px #27324b0a}
+.eyebrow{color:#5849d7}.hero h1{color:#17223b;letter-spacing:-1px}.hero p{color:#66728a}
+.stat,.panel,.notebook-card{background:#fff;border:1px solid #e6e9f0;box-shadow:0 10px 28px #26324b09}
+.stat{border-radius:17px}.stat .num{color:#202c47}.stat .label{color:#78839a}
+.section-head h2{color:#1c2943}.notebook-card{border-radius:19px}.notebook-card:hover{border-color:#aaa1f6;box-shadow:0 15px 35px #5549d51a}
+.notebook-card .cover{background:#f0efff;color:#5546d8}.notebook-card h3{color:#1e2b45}.notebook-card p{color:#78839a}
+.panel{border-radius:20px}.workspace .panel{background:#fff}.source-add{background:#f8f9ff;border-color:#c9c5ed;color:#293650}.source-add small{color:#78839a}
+.source-item{background:#f8f9fc;border-color:#e6e9f0}.fileicon{background:#efedff;color:#5849d7}
+.tabs{border-color:#e7eaf1}.tab{color:#707b91}.tab.active{background:#f0efff;border-color:#dcd7ff;color:#493cc5}
+.chatlog{background:#fafbfe;border-radius:15px}.welcome h3{color:#202c45}.welcome p{color:#748099}
+.msg.ai{background:#fff;border-color:#e5e8f0;color:#28344e}.msg.user{background:#eeedff;border-color:#dcd8ff;color:#352b93}
+.ref{background:#f0f8f6;border-color:#cce8e1;color:#167b69}.composer{background:#fff;border-color:#dfe4ee}.composer textarea{color:#202c45}
+.suggestions button,.toolcard{background:#fff;border-color:#e4e7ef;color:#44516a}.toolcard:hover{border-color:#aaa1f6;background:#faf9ff}.toolcard b{color:#1f2b45}.toolcard small{color:#78839a}
+.empty{border-color:#dfe4ed;color:#748099}.modal{background:#1c254266}.modalbox{background:#fff;border-color:#e3e7ef;color:#1d2943}.field input,.field textarea{background:#f8f9fc;border-color:#e1e5ee;color:#202c45}
+#backendStatus{color:#34425d}
+@media(max-width:760px){.hero{padding:25px 20px;border-radius:20px}.sidebar{background:#fff}.workspace .workside .panel{box-shadow:0 8px 22px #26324b0b}}
 </style></head>
 <body>
 <div class="app">
@@ -29,8 +56,8 @@
  <div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuBtn">☰</button><span class="crumb" id="crumb">مساحة المعرفة / الرئيسية</span></div><div class="top-actions"><button class="softbtn" id="helpBtn">كيف يعمل رِواق؟</button></div></div>
  <div class="content">
   <section id="homeView">
-   <div class="hero"><div class="eyebrow">YOUR PERSONAL KNOWLEDGE SPACE</div><h1>كل مصادر معرفتك،<br>في مكان واحد.</h1><p>أنشئ دفتراً، أضف كتبك ومراجعك، ثم اسأل رِواق عنها. إجابات مرتبطة بمصادرك، مع إمكانية الرجوع إلى الصفحات التي استندت إليها.</p></div>
-   <div class="gridstats"><div class="stat"><div class="label">دفاترك</div><div class="num" id="statBooks">0</div></div><div class="stat"><div class="label">المصادر المضافة</div><div class="num" id="statSources">0</div></div><div class="stat"><div class="label">الصفحات المقروءة</div><div class="num" id="statPages">0</div></div></div>
+   <div class="hero"><div class="eyebrow">RIWAQ AI · SMART LEARNING WORKSPACE</div><h1>تعلّم بذكاء،<br>واجمع معرفتك بمكان واحد.</h1><p>أنشئ دفتراً، أضف كتبك ومراجعك، ثم اسأل رِواق عنها. إجابات مرتبطة بمصادرك، مع إمكانية الرجوع إلى الصفحات التي استندت إليها.</p></div>
+   <div class="section-head" style="margin-top:24px"><h2>ابدأ بسرعة</h2><span class="small muted">مساحة عملك التعليمية</span></div><div class="toolgrid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:22px"><button class="toolcard" id="quickCreate"><span style="font-size:22px">＋</span><b>دفتر جديد</b><small>ابدأ مادة أو مشروعاً من الصفر.</small></button><button class="toolcard" id="quickLibrary"><span style="font-size:22px">▤</span><b>مكتبة دفاتري</b><small>ارجع إلى مصادر وملاحظاتك.</small></button><button class="toolcard" id="quickSettings"><span style="font-size:22px">⚙</span><b>إعدادات المنصة</b><small>الخصوصية والنسخ الاحتياطي.</small></button></div><div class="gridstats"><div class="stat"><div class="label">دفاترك</div><div class="num" id="statBooks">0</div></div><div class="stat"><div class="label">المصادر المضافة</div><div class="num" id="statSources">0</div></div><div class="stat"><div class="label">الصفحات المقروءة</div><div class="num" id="statPages">0</div></div></div>
    <div class="section-head"><h2>دفاترك</h2><button class="primary" id="newBook2">＋ دفتر جديد</button></div><div class="notebooks" id="notebooks"></div>
   </section>
   <section id="libraryView" style="display:none"><div class="hero"><div class="eyebrow">YOUR NOTEBOOKS</div><h1>دفاتري</h1><p>كل دفتر مساحة مستقلة لمصادرك ومحادثاتك وموادك الدراسية.</p></div><div class="notebooks" id="libraryCards"></div></section>
@@ -119,7 +146,7 @@ function renderCards(cards,box){if(!cards.length){box.textContent="لم يتم �
 $$("[data-tab]").forEach(x=>x.onclick=()=>showTab(x.dataset.tab));$$("[data-mode]").forEach(x=>x.onclick=()=>studio(x.dataset.mode));$$("[data-prompt]").forEach(x=>x.onclick=()=>sendQuestion(x.dataset.prompt));
 $("#sendBtn").onclick=()=>sendQuestion($("#question").value);$("#question").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendQuestion($("#question").value)}};
 $("#sourceFiles").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
-$("#newBook").onclick=$("#newBook2").onclick=askCreate;$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+$("#newBook").onclick=$("#newBook2").onclick=askCreate;$("#quickCreate").onclick=askCreate;$("#quickLibrary").onclick=()=>showView("library");$("#quickSettings").onclick=()=>showView("settings");$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
 $$("[data-view]").forEach(x=>x.onclick=()=>showView(x.dataset.view));$("#renameBook").onclick=async()=>{const n=prompt("اسم الدفتر الجديد",state.current.name);if(n?.trim()){state.current.name=n.trim();$("#bookTitle").textContent=state.current.name;$("#crumb").textContent="دفاتري / "+state.current.name;await saveBook(state.current);renderHome()}};
 $("#notes").oninput=()=>{if(!state.current)return;state.current.notes=$("#notes").value;clearTimeout($("#notes").timer);$("#notesStatus").textContent="جارٍ الحفظ...";$("#notes").timer=setTimeout(()=>saveBook(state.current).then(()=>$("#notesStatus").textContent="تم الحفظ تلقائياً"),400)};
 async function health(){if(location.hostname.endsWith("github.io")){$("#backendStatus").textContent="المدرس الذكي المجاني متاح عبر مزود خارجي";$("#settingsHealth").textContent="رِواق يستخدم مزوداً مجانياً بلا مفتاح عند عدم توفر الخادم الخاص. قد توجد حدود للطلبات.";return null}try{const r=await fetch("/.netlify/functions/health"),d=await r.json();const configured=d.integrations?.ai_teacher==="configured";$("#backendStatus").textContent=configured?"خدمة الذكاء الاصطناعي جاهزة":"الخادم يعمل — يحتاج مفتاح API";$("#settingsHealth").textContent=configured?"الخادم متصل ومزود الذكاء الاصطناعي مضبوط.":"الخادم متصل، لكن لم تتم إضافة مفتاح API بعد.";return d}catch(e){$("#backendStatus").textContent="خدمة الذكاء الاصطناعي غير متاحة على هذا الاستضافة";$("#settingsHealth").textContent="تعذر الوصول إلى الخادم. تأكد من نشر الموقع عبر Netlify."}}
