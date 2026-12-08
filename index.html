@@ -502,7 +502,7 @@ body[data-theme] .eyebrow{color:var(--accent2)!important}
    </div>
    <aside class="workside">
     <div class="panel"><div class="section-head" style="margin:0 0 13px"><h2>مصادر المادة</h2><span class="small muted" id="sourceCount">0</span></div>
-     <button type="button" class="source-add" id="pickFiles"><span class="upload-icon">＋</span><strong>رفع ملف للدراسة</strong><small>PDF أو TXT أو Markdown · يمكنك اختيار عدة ملفات</small></button><input id="sourceFiles" type="file" accept=".pdf,.txt,.md,text/plain,application/pdf" multiple hidden><label class="small muted" style="display:flex;gap:7px;align-items:center;margin-top:12px"><input type="checkbox" id="ocrToggle"> محاولة قراءة صفحات PDF المصوّرة (OCR أبطأ)</label><div id="uploadProgress" style="display:none"><div class="progress"><span id="uploadBar"></span></div><div class="small muted" id="uploadLabel"></div></div><div class="source-list" id="sourceList"></div>
+     <button type="button" class="source-add" id="pickFiles"><span class="upload-icon">＋</span><strong>رفع ملف للدراسة</strong><small>PDF، صور، Word، TXT أو Markdown · يمكنك اختيار عدة ملفات</small></button><input id="sourceFiles" type="file" accept=".pdf,.txt,.md,.docx,.png,.jpg,.jpeg,.webp,.bmp,text/plain,application/pdf,image/*,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden><label class="small muted" style="display:flex;gap:7px;align-items:center;margin-top:12px"><input type="checkbox" id="ocrToggle"> فرض OCR على صفحات PDF (أبطأ، للملفات المصوّرة)</label><div id="uploadProgress" style="display:none"><div class="progress"><span id="uploadBar"></span></div><div class="small muted" id="uploadLabel"></div></div><div class="source-list" id="sourceList"></div>
     </div>
     <div class="panel"><h3 style="font-size:14px;margin:0 0 8px">عن هذا المادة</h3><div class="small muted" id="bookMeta">أضف مصادرك حتى يبدأ مِداد بتحليلها.</div></div>
    </aside>
@@ -615,31 +615,39 @@ function pdfTextLooksCorrupt(value){
  const bad=(text.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length;
  return (arabic.length>=10&&single/Math.max(1,arabic.length)>.18)||isolated>Math.max(12,text.length*.08)||bad>0;
 }
+async function ensureOCRWorker(){
+ if(!window.Tesseract)await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js";sc.onload=res;sc.onerror=()=>rej(Error("تعذر تحميل محرك OCR. تحقق من الاتصال ثم أعد المحاولة."));document.head.append(sc)});
+ return Tesseract.createWorker("ara+eng");
+}
+async function extractImage(file){
+ const worker=await ensureOCRWorker(),bitmap=await createImageBitmap(file),canvas=document.createElement("canvas");
+ const scale=Math.min(1,1900/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+ try{const result=await worker.recognize(canvas),value=normalizePdfText(result.data.text);if(value.length<5)throw Error("لم أستطع قراءة نص واضح من الصورة. جرّب صورة أوضح.");return[{number:1,text:value,preview:canvas.toDataURL("image/jpeg",.78)}]}
+ finally{await worker.terminate();canvas.width=canvas.height=1}
+}
+async function extractDOCX(file){
+ if(!window.mammoth)await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js";sc.onload=res;sc.onerror=()=>rej(Error("تعذر تحميل قارئ Word. تحقق من الاتصال."));document.head.append(sc)});
+ const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()}),value=String(result.value||"").trim();if(!value)throw Error("ملف Word لا يحتوي نصاً قابلاً للاستخراج.");
+ const chunks=[];for(let i=0;i<value.length;i+=5000)chunks.push(value.slice(i,i+5000));return chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text);
+}
 async function extractPDF(file,forceOCR=false){
  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pages=[];let worker=null;
- for(let n=1;n<=pdf.numPages;n++){
-  const page=await pdf.getPage(n),items=await page.getTextContent();
-  let value=normalizePdfText(reconstructPdfText(items.items));
+ try{for(let n=1;n<=pdf.numPages;n++){
+  const page=await pdf.getPage(n),items=await page.getTextContent();let value=normalizePdfText(reconstructPdfText(items.items));
   const needOCR=forceOCR||pdfTextNeedsOCR(value)||pdfTextLooksCorrupt(value);
-  if(needOCR){
-   try{
-    if(!window.Tesseract)await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js";sc.onload=res;sc.onerror=rej;document.head.append(sc)});
-    if(!worker)worker=await Tesseract.createWorker("ara+eng");
-    const vp=page.getViewport({scale:1.45}),oc=document.createElement("canvas");oc.width=vp.width;oc.height=vp.height;
-    await page.render({canvasContext:oc.getContext("2d"),viewport:vp}).promise;
-    const ocr=normalizePdfText((await worker.recognize(oc)).data.text);
-    if(ocr.length>8&&(forceOCR||(!pdfTextNeedsOCR(ocr)&&ocr.length>value.length*.55)))value=ocr;
-    oc.width=oc.height=1;
-   }catch(e){console.warn("Automatic OCR skipped on page "+n,e)}
-  }
-  const previewViewport=page.getViewport({scale:Math.min(1.05,1050/page.getViewport({scale:1}).width)});
-  const previewCanvas=document.createElement("canvas");previewCanvas.width=Math.round(previewViewport.width);previewCanvas.height=Math.round(previewViewport.height);
-  await page.render({canvasContext:previewCanvas.getContext("2d"),viewport:previewViewport}).promise;
-  const preview=previewCanvas.toDataURL("image/jpeg",.66);previewCanvas.width=previewCanvas.height=1;
-  pages.push({number:n,text:value,preview});
-  $("#uploadBar").style.width=(n/pdf.numPages*100)+"%";$("#uploadLabel").textContent="قراءة الصفحة "+n+" من "+pdf.numPages+" وعرض صورتها الأصلية";await new Promise(r=>setTimeout(r,0));
- }
- if(worker)await worker.terminate();return pages;
+  if(needOCR){try{
+   if(!worker)worker=await ensureOCRWorker();
+   const vp=page.getViewport({scale:1.65}),oc=document.createElement("canvas");oc.width=Math.round(vp.width);oc.height=Math.round(vp.height);
+   await page.render({canvasContext:oc.getContext("2d"),viewport:vp}).promise;
+   const ocr=normalizePdfText((await worker.recognize(oc)).data.text);if(ocr.length>8&&(forceOCR||(!pdfTextNeedsOCR(ocr)&&ocr.length>value.length*.55)))value=ocr;oc.width=oc.height=1;
+  }catch(e){console.warn("OCR skipped on page "+n,e);if(forceOCR||pdfTextLooksCorrupt(value))throw Error("تعذرت قراءة الصفحة "+n+" بالعربية. أعد المحاولة مع اتصال ثابت أو ارفع نسخة PDF نصية.")}}
+  if(pdfTextLooksCorrupt(value))throw Error("النص العربي في الصفحة "+n+" مشوّه. فعّل OCR وأعد رفع الملف.");
+  const original=page.getViewport({scale:1}),previewViewport=page.getViewport({scale:Math.min(1.05,1050/original.width)}),previewCanvas=document.createElement("canvas");
+  previewCanvas.width=Math.round(previewViewport.width);previewCanvas.height=Math.round(previewViewport.height);await page.render({canvasContext:previewCanvas.getContext("2d"),viewport:previewViewport}).promise;
+  const preview=previewCanvas.toDataURL("image/jpeg",.66);previewCanvas.width=previewCanvas.height=1;pages.push({number:n,text:value,preview});
+  $("#uploadBar").style.width=(n/pdf.numPages*100)+"%";$("#uploadLabel").textContent="قراءة الصفحة "+n+" من "+pdf.numPages+" — استخراج النص العربي";await new Promise(r=>setTimeout(r,0));
+ }}finally{if(worker)await worker.terminate()}return pages;
 }
 function buildQuickAnalysis(book){
  const pages=book.sources.flatMap(src=>(src.pages||[]).filter(p=>p.text?.trim()).map(p=>({source:src.name,page:p.number,text:p.text,preview:p.preview||""})));
@@ -679,8 +687,10 @@ async function addFiles(files){
     let pages=[];const ext=file.name.toLowerCase().split(".").pop();
     label.textContent="جارٍ فتح "+file.name+" ("+fmtBytes(file.size)+")";bar.style.width="3%";
     if(file.type==="application/pdf"||ext==="pdf")pages=await extractPDF(file,$("#ocrToggle")?.checked===true);
+    else if(file.type.startsWith("image/")||["png","jpg","jpeg","webp","bmp"].includes(ext))pages=await extractImage(file);
+    else if(ext==="docx")pages=await extractDOCX(file);
     else if(["txt","md"].includes(ext)){const value=await file.text(),chunks=[];for(let i=0;i<value.length;i+=5000)chunks.push(value.slice(i,i+5000));pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text);bar.style.width="90%"}
-    else throw Error("الصيغة غير مدعومة. استخدم PDF أو TXT أو Markdown.");
+    else throw Error("الصيغة غير مدعومة حالياً. استخدم PDF أو صوراً أو DOCX أو TXT أو Markdown.");
     if(!pages.some(p=>p.text?.trim()))throw Error("لم أستخرج نصاً من الملف. إذا كان PDF مصوراً فعّل OCR ثم أعد رفعه.");
     book.sources.push({id:uid(),name:file.name,size:file.size,type:ext,pages,created:Date.now()});book.updated=Date.now();await saveBook(book);added++;
     label.textContent="تم استخراج "+pages.length+" صفحة من "+file.name+" — جارٍ التحليل";bar.style.width="100%";
@@ -799,7 +809,7 @@ let lessonSlides=[],lessonIndex=0,lessonActive=false,lessonPaused=false,lessonCh
 async function ensureArabicTTS(){if(arabicTTS)return arabicTTS;if(arabicTTSError)throw Error(arabicTTSError);if(!arabicTTSPromise){arabicTTSPromise=(async()=>{const status=$("#lessonStatus");if(status)status.textContent="جارٍ تحميل الصوت العربي العصبي (مرة واحدة)...";const mod=await import("https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm");const tts=await mod.NabraTTS.load({dtype:"fp16",device:"auto",onProgress:p=>{if(status&&p.total)status.textContent="تحميل الصوت العربي: "+Math.round(p.loaded/p.total*100)+"%"}});arabicTTS=tts;if(status)status.textContent="الصوت العربي العصبي جاهز.";return tts})().catch(e=>{arabicTTSError=e?.message||"تعذر تحميل الصوت العربي العصبي";arabicTTSPromise=null;throw e})}return arabicTTSPromise}
 function stopCurrentAudio(){if(currentAudio){const a=currentAudio;currentAudio=null;try{a.pause();a.currentTime=0}catch{}const done=currentAudioResolve;currentAudioResolve=null;if(done)done()}if(currentAudioUrl){URL.revokeObjectURL(currentAudioUrl);currentAudioUrl=null}}
 async function playArabicNeuralChunk(text,active,run,preparedBlob=null){const tts=await ensureArabicTTS();const blob=preparedBlob||tts.toWav((await tts.generate(text,{speed:Number($("#lessonRate").value||1)})).audio);if(!lessonActive||lessonPaused||run!==lessonRunId)return;drawTeacherBoard(active,text);$("#lessonNarration").textContent=text;const url=URL.createObjectURL(blob),audio=new Audio(url);currentAudio=audio;currentAudioUrl=url;lessonSpeakingReady=true;updateLessonUI();await new Promise((resolve,reject)=>{let settled=false;const finish=err=>{if(settled)return;settled=true;if(currentAudio===audio)currentAudio=null;lessonSpeakingReady=false;currentAudioResolve=null;if(currentAudioUrl===url){URL.revokeObjectURL(url);currentAudioUrl=null}err?reject(err):resolve()};currentAudioResolve=()=>finish();audio.addEventListener("ended",()=>finish(),{once:true});audio.addEventListener("error",()=>finish(new Error("تعذر تشغيل ملف الصوت")),{once:true});audio.play().catch(finish)})}
-function playBrowserSpeechChunk(text,active,run){return new Promise((resolve,reject)=>{if(!("speechSynthesis"in window)||!window.SpeechSynthesisUtterance){reject(Error("متصفحك لا يوفر قراءة صوتية."));return}if(!lessonActive||lessonPaused||run!==lessonRunId){resolve();return}const u=new SpeechSynthesisUtterance(text);u.lang="ar-IQ";u.rate=Number($("#lessonRate").value||1);const voices=speechSynthesis.getVoices()||[];u.voice=voices.find(v=>/^ar-IQ/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null;let done=false;const finish=e=>{if(done)return;done=true;lessonSpeakingReady=false;updateLessonUI();e?reject(e):resolve()};u.onstart=()=>{lessonSpeakingReady=true;drawTeacherBoard(active);updateLessonUI()};u.onend=()=>finish();u.onerror=e=>finish(Error(e.error||"فشل تشغيل الصوت"));speechSynthesis.speak(u)})}
+function playBrowserSpeechChunk(text,active,run){return new Promise((resolve,reject)=>{if(!("speechSynthesis"in window)||!window.SpeechSynthesisUtterance){reject(Error("متصفحك لا يوفر قراءة صوتية."));return}if(!lessonActive||lessonPaused||run!==lessonRunId){resolve();return}const u=new SpeechSynthesisUtterance(text);u.lang="ar-IQ";u.rate=Number($("#lessonRate").value||1);const voices=speechSynthesis.getVoices()||[];u.voice=voices.find(v=>/^ar-IQ/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null;let done=false;const finish=e=>{if(done)return;done=true;lessonSpeakingReady=false;updateLessonUI();e?reject(e):resolve()};u.onstart=()=>{lessonSpeakingReady=true;drawTeacherBoard(active,text);$("#lessonNarration").textContent=text;$("#lessonSourceText").textContent=text;updateLessonUI()};u.onend=()=>finish();u.onerror=e=>finish(Error(e.error||"فشل تشغيل الصوت"));speechSynthesis.speak(u)})}
 
 function parseModelJSON(v){const t=String(v||"").trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim(),a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw Error("لم يرجع المدرس خطة شرح منظمة.");return JSON.parse(t.slice(a,b+1))}
 function lessonPoints(s){if(Array.isArray(s.board)&&s.board.length)return s.board;const parts=String(s.narration||"").split(/(?<=[.!؟?؛])\s+/).map(x=>x.trim()).filter(Boolean);return parts.length?parts.slice(0,6):[String(s.narration||s.title||"")]}
@@ -818,7 +828,7 @@ function updateLessonUI(){const n=lessonSlides.length,s=lessonSlides[lessonIndex
 let answerSpeechActive=false;
 function stopAnswerAudio(){if(answerAudio){try{answerAudio.pause();answerAudio.currentTime=0}catch{}answerAudio=null}if(answerAudioUrl){URL.revokeObjectURL(answerAudioUrl);answerAudioUrl=null}if(answerSpeechActive&&"speechSynthesis"in window){window.speechSynthesis.cancel();answerSpeechActive=false}}
 function stopLesson(clear=false){lessonRunId++;lessonSpeakingReady=false;stopCurrentAudio();stopAnswerAudio();if("speechSynthesis"in window)window.speechSynthesis.cancel();lessonActive=false;lessonPaused=false;lessonChunks=[];lessonChunkIndex=0;lessonPreparedAudio=[];$("#lessonPause").disabled=true;$("#lessonStop").disabled=true;$("#lessonPause").textContent="إيقاف مؤقت";if(clear){lessonSlides=[];lessonIndex=0;$("#teacherCanvas").getContext("2d").clearRect(0,0,1400,820)}}
-function splitSpeech(t){const raw=String(t||"").replace(/\s+/g," ").trim();if(!raw)return [];const sentences=raw.split(/(?<=[.!؟?؛:])\s+/).filter(Boolean),out=[];for(const sentence of sentences){let rest=sentence;while(rest.length>220){let cut=rest.lastIndexOf(" ",220);if(cut<110)cut=rest.indexOf(" ",220);if(cut<1)break;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut+1).trim()}if(rest)out.push(rest)}return out}
+function splitSpeech(t){const raw=String(t||"").replace(/\s+/g," ").trim();if(!raw)return [];const sentences=raw.split(/(?<=[.!؟?؛:])\s+/).filter(Boolean),out=[];for(const sentence of sentences){let rest=sentence;while(rest.length>300){let cut=rest.lastIndexOf(" ",300);if(cut<150)cut=rest.indexOf(" ",300);if(cut<1)break;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut+1).trim()}if(rest)out.push(rest)}return out}
 function selectArabicVoice(){const v=window.speechSynthesis?.getVoices?.()||[];return v.find(x=>/^ar-IQ/i.test(x.lang))||v.find(x=>/^ar-(SA|AE|EG)/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null}
 async function speakChunk(run=lessonRunId){
  if(run!==lessonRunId||!lessonActive||lessonPaused)return;
@@ -834,9 +844,11 @@ async function speakChunk(run=lessonRunId){
   if(run===lessonRunId&&lessonActive&&!lessonPaused){lessonChunkIndex++;speakChunk(run)}
   return;
  }catch(neuralError){
+  if(run!==lessonRunId||!lessonActive||lessonPaused)return;
   console.warn("Arabic neural voice unavailable; using device speech",neuralError);
   $("#lessonStatus").textContent="الصوت العصبي غير متاح؛ أستخدم صوت العربية المتوفر على جهازك.";
-  try{await playBrowserSpeechChunk(chunk,active,run)}catch(browserError){console.warn("Browser speech unavailable",browserError);$("#lessonStatus").textContent="تعذر تشغيل الصوت: "+browserError.message+" — تحقق من وجود صوت عربي في الجهاز."}
+  try{await playBrowserSpeechChunk(chunk,active,run)}
+  catch(browserError){console.error("Both lesson voice engines failed",browserError);if(run===lessonRunId){stopLesson();$("#lessonStatus").textContent="توقف الشرح لأن محركي الصوت غير متاحين. لم أتجاوز أي جزء من الدرس؛ أعد المحاولة بعد التأكد من الصوت والاتصال."}return}
   if(run===lessonRunId&&lessonActive&&!lessonPaused){lessonChunkIndex++;speakChunk(run)}
   return;
  }
@@ -853,7 +865,13 @@ async function startLesson(){
   try{
    const result=await callAI("teach"),plan=parseModelJSON(result.content);
    slides=Array.isArray(plan.slides)?plan.slides.filter(x=>x&&String(x.narration||"").trim()):[];
-   slides=slides.map((x,i)=>({...x,title:String(x.title||("الجزء "+(i+1))).trim(),narration:String(x.narration||"").trim(),board:Array.isArray(x.board)?x.board.map(v=>String(v).trim()).filter(Boolean):[],refs:Array.isArray(x.sources)?x.sources:[],source:result.passages?.[0]?.source||state.current.sources[0].name,page:result.passages?.[0]?.page||1,preview:state.current.sources.flatMap(z=>z.pages||[]).find(p=>p.number===(result.passages?.[0]?.page||1))?.preview||""}));
+   slides=slides.map((x,i)=>{
+    const refs=Array.isArray(x.sources)?x.sources:[];
+    const cited=refs.map(ref=>{const m=String(ref).match(/S(\\d+)/i);return m?result.passages?.[Number(m[1])-1]:null}).filter(Boolean);
+    const primary=cited[0]||result.passages?.[0]||{source:state.current.sources[0].name,page:1};
+    const source=state.current.sources.find(z=>z.name===primary.source),page=source?.pages?.find(p=>Number(p.number)===Number(primary.page));
+    return{...x,title:String(x.title||("الجزء "+(i+1))).trim(),narration:String(x.narration||"").trim(),board:Array.isArray(x.board)?x.board.map(v=>String(v).trim()).filter(Boolean):[],refs,source:primary.source,page:primary.page,preview:page?.preview||""};
+   });
   }catch(aiError){throw aiError}
   if(!slides.length)throw Error("لم أستطع تكوين درس من النص المستخرج. افحص جودة قراءة الملف أو أعد رفعه مع تفعيل OCR.");
   lessonSlides=slides;state.current.lessonSlides=slides;state.current.lessonTitle="شرح "+state.current.name;await saveBook(state.current);
