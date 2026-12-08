@@ -377,13 +377,22 @@ function reconstructPdfText(items){
   const tr=item.transform||[],x=Number(tr[4]||0),y=Number(tr[5]||0);
   let row=rows.find(r=>Math.abs(r.y-y)<=2.5);
   if(!row){row={y,items:[]};rows.push(row)}
-  row.items.push({str,x,dir:item.dir||"ltr",width:Number(item.width||0),hasEOL:!!item.hasEOL});
+  row.items.push({str,x,dir:item.dir||"ltr",width:Math.abs(Number(item.width||0)),fontSize:Math.hypot(Number(tr[0]||0),Number(tr[1]||0))||10,hasEOL:!!item.hasEOL});
  }
  rows.sort((a,b)=>b.y-a.y);
  return rows.map(row=>{
   const rtl=row.items.filter(i=>i.dir==="rtl").length>row.items.length/2;
   row.items.sort((a,b)=>rtl?b.x-a.x:a.x-b.x);
-  return row.items.map(i=>i.str).join(" ");
+  let line="",previous=null;
+  for(const item of row.items){
+   if(previous){
+    const gap=Math.abs(item.x-previous.x)-previous.width;
+    const threshold=Math.max(1.35,Math.max(item.fontSize,previous.fontSize)*.17);
+    if(gap>threshold&&!/\\s$/.test(line)&&!/^\\s/.test(item.str))line+=" ";
+   }
+   line+=item.str;previous=item;
+  }
+  return line;
  }).join("\n");
 }
 function pdfTextLooksCorrupt(value){
