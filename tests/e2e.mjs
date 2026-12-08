@@ -31,7 +31,7 @@ try{
  });
  await page.route("https://esm.run/@mlc-ai/web-llm",route=>route.fulfill({
   status:200,contentType:"application/javascript",headers:{"access-control-allow-origin":"*"},
-  body:`export async function CreateMLCEngine(m,o){o?.initProgressCallback?.({text:"Mock local model"});return{chat:{completions:{create:async({messages})=>({choices:[{message:{content:messages.at(-1).content.includes("حوّل الملف إلى درس")?JSON.stringify({title:"اختبار الدرس",slides:[{title:"الفكرة الأولى",narration:"هذا شرح تجريبي من الملف.",board:["المفهوم الأساسي","مثال توضيحي"]}] }):"إجابة تجريبية [S1]"}}]})}}}}`
+  body:`export async function CreateMLCEngine(m,o){o?.initProgressCallback?.({text:"Mock local model"});return{chat:{completions:{create:async({messages})=>({choices:[{message:{content:messages.at(-1).content.includes("حوّل الملف إلى درس")?JSON.stringify({title:"اختبار الدرس",slides:[{title:"الفكرة الأولى",narration:"هذا شرح تجريبي يتضمن اختبار عربي من الملف.",board:["اختبار عربي من الملف","المفهوم الأساسي","مثال توضيحي"]}] }):"إجابة تجريبية [S1]"}}]})}}}}`
  }));
  await page.route("https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm",route=>route.fulfill({
   status:200,contentType:"application/javascript",headers:{"access-control-allow-origin":"*"},
@@ -85,12 +85,15 @@ await mobile.close();
  assert.ok(await page.evaluate(()=>!!window.__audioPlayed),"neural Arabic lesson audio should start automatically after upload");
  assert.ok(await page.locator("#lessonPageImage").evaluate(img=>!img.hidden&&img.src.startsWith("data:image/jpeg")),"original PDF page preview should be displayed");
  await page.locator("#openBoardFull").click();assert.ok(await page.locator("#boardTab").evaluate(e=>e.classList.contains("board-fullscreen")),"classroom should open in fullscreen mode");await page.locator("#closeBoardFull").click();
+ await page.locator('[data-tab="board"]').click();
+ await page.locator("#boardTab").waitFor({state:"visible"});
  assert.ok(await page.locator("#teacherCanvas").evaluate(c=>{
   const d=c.getContext("2d").getImageData(0,0,1400,820).data;
   for(let i=0;i<d.length;i+=4)if(d[i]<235||d[i+1]<235||d[i+2]<235)return true;
   return false;
  }),"lesson text should appear on the whiteboard");
  // Teacher-question action stops lesson playback itself; the stop control may already be disabled after a short lesson.
+ await page.locator("#teacherAskInput").waitFor({state:"visible"});
  await page.locator("#teacherAskInput").fill("ما معنى اختبار عربي لاستخراج النص من ملف PDF؟");
  await page.locator("#teacherAskSend").click({force:true});
  await page.waitForFunction(()=>window.__riwaqSendQuestionCalled>0,undefined,{timeout:8000}).catch(()=>{});
