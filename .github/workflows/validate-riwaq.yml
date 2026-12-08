@@ -1,4 +1,4 @@
-name: Validate Riwaq classroom
+name: Validate Midad AI classroom
 on:
   push:
     branches: [main]
@@ -9,9 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Check Node.js runtime
+        run: node --version
       - name: Check inline JavaScript
         run: node -e 'const fs=require("node:fs");const h=fs.readFileSync("site/index.html","utf8");const s=h.indexOf("<script>")+8,e=h.indexOf("</script>",s);if(s<8||e<0)throw Error("script missing");new Function(h.slice(s,e))'
       - name: Check identical entry points
