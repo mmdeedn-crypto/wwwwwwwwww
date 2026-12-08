@@ -798,7 +798,8 @@ function parseModelJSON(v){const t=String(v||"").trim().replace(/^```(?:json)?/i
 function lessonPoints(s){if(Array.isArray(s.board)&&s.board.length)return s.board;const parts=String(s.narration||"").split(/(?<=[.!؟?؛])\s+/).map(x=>x.trim()).filter(Boolean);return parts.length?parts.slice(0,6):[String(s.narration||s.title||"")]}
 function drawTeacherBoard(active=-1){updateLessonUI();const c=$("#teacherCanvas");if(!c)return;const x=c.getContext("2d"),s=lessonSlides[lessonIndex];x.clearRect(0,0,c.width,c.height);if(!s)return;x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#6d62b8";x.font="600 25px 'IBM Plex Sans Arabic',Tahoma";x.textAlign="right";x.direction="rtl";x.fillText("مِداد AI • شرح تفاعلي",1320,64);x.fillStyle="#17233a";x.font="bold 48px 'IBM Plex Sans Arabic',Tahoma";x.fillText(String(s.title||"شرح الدرس").slice(0,48),1320,145);x.strokeStyle="#e2e8f0";x.lineWidth=2;x.beginPath();x.moveTo(80,178);x.lineTo(1320,178);x.stroke();let y=260;lessonPoints(s).slice(0,6).forEach((p,i)=>{if(i===active){x.fillStyle="#e9e6ff";x.beginPath();x.roundRect(105,y-52,1210,76,18);x.fill()}x.fillStyle=i===active?"#4938a5":"#273750";x.font=(i===active?"bold ":"600 ")+"34px 'IBM Plex Sans Arabic',Tahoma";x.textAlign="right";x.direction="rtl";const lines=[];for(let j=0;j<String(p).length;j+=54)lines.push(String(p).slice(j,j+54));lines.slice(0,2).forEach((line,n)=>x.fillText((i+1)+". "+line,1260,y+n*42));y+=Math.max(94,lines.slice(0,2).length*46+30)});if(s.refs?.length){x.fillStyle="#64748b";x.font="20px 'IBM Plex Sans Arabic',Tahoma";x.textAlign="right";x.direction="rtl";x.fillText("المصادر: "+s.refs.join("  •  "),1320,730)}x.fillStyle="#8390a6";x.font="22px Tahoma";x.textAlign="left";x.direction="ltr";x.fillText((lessonIndex+1)+" / "+lessonSlides.length,80,770)}
 function updateLessonUI(){const n=lessonSlides.length,s=lessonSlides[lessonIndex];$("#lessonCount").textContent=n?(lessonIndex+1)+" / "+n:"0 / 0";$("#lessonProgress").style.width=n?((lessonIndex+1)/n*100)+"%":"0%";$("#lessonPrev").disabled=!n||lessonIndex===0;$("#lessonNext").disabled=!n||lessonIndex>=n-1;$("#lessonPause").disabled=!lessonActive||!lessonSpeakingReady;$("#lessonStop").disabled=!lessonActive;$("#lessonPause").textContent=lessonPaused?"استئناف":"إيقاف مؤقت";if(s){$("#lessonNarration").textContent=s.narration||s.title;$("#lessonSourceTitle").textContent=s.title||"شرح الصفحة";$("#lessonSourceText").textContent=s.narration||s.title||"";$("#lessonSourceRef").textContent=(s.source||"")+((s.page)?" · الصفحة "+s.page:"");const img=$("#lessonPageImage");if(s.preview){img.src=s.preview;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("#lessonStatus").textContent="الشريحة "+(lessonIndex+1)+": "+s.title}}
-function stopAnswerAudio(){if(answerAudio){try{answerAudio.pause();answerAudio.currentTime=0}catch{}answerAudio=null}if(answerAudioUrl){URL.revokeObjectURL(answerAudioUrl);answerAudioUrl=null}}
+let answerSpeechActive=false;
+function stopAnswerAudio(){if(answerAudio){try{answerAudio.pause();answerAudio.currentTime=0}catch{}answerAudio=null}if(answerAudioUrl){URL.revokeObjectURL(answerAudioUrl);answerAudioUrl=null}if(answerSpeechActive&&"speechSynthesis"in window){window.speechSynthesis.cancel();answerSpeechActive=false}}
 function stopLesson(clear=false){lessonRunId++;lessonSpeakingReady=false;stopCurrentAudio();stopAnswerAudio();if("speechSynthesis"in window)window.speechSynthesis.cancel();lessonActive=false;lessonPaused=false;lessonChunks=[];lessonChunkIndex=0;lessonPreparedAudio=[];$("#lessonPause").disabled=true;$("#lessonStop").disabled=true;$("#lessonPause").textContent="إيقاف مؤقت";if(clear){lessonSlides=[];lessonIndex=0;$("#teacherCanvas").getContext("2d").clearRect(0,0,1400,820)}}
 function splitSpeech(t){
  const raw=String(t||"").replace(/\s+/g," ").trim();
@@ -858,18 +859,29 @@ function startVoiceInput(target,autoSend=false,button=null){const SR=window.Spee
 $("#openBoardFull").onclick=()=>{$("#boardTab").classList.add("board-fullscreen");document.body.style.overflow="hidden"};$("#closeBoardFull").onclick=()=>{$("#boardTab").classList.remove("board-fullscreen");document.body.style.overflow="";showTab("chat")};$("#startLesson").onclick=startLesson;$("#lessonPause").onclick=()=>{if(!lessonActive)return;if(lessonPaused){if(currentAudio)currentAudio.play().catch(()=>{});else if("speechSynthesis"in window)speechSynthesis.resume();lessonPaused=false}else{if(currentAudio)currentAudio.pause();else if("speechSynthesis"in window)speechSynthesis.pause();lessonPaused=true}updateLessonUI()};$("#lessonStop").onclick=()=>{stopLesson();$("#lessonStatus").textContent="تم إيقاف الشرح."};$("#lessonNext").onclick=()=>moveLesson(1);$("#lessonPrev").onclick=()=>moveLesson(-1);
 $("#teacherAskSend").onclick=async()=>{const q=$("#teacherAskInput").value.trim();if(!q)return;stopLesson();$("#teacherAskInput").value="";showTab("chat");try{await sendQuestion(q)}catch(e){console.error("Teacher ask failed",e);toast("تعذر إرسال السؤال: "+e.message)}};$("#teacherAskInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#teacherAskSend").click()}};$("#teacherMicBtn").onclick=()=>{stopLesson();startVoiceInput($("#teacherAskInput"),false,$("#teacherMicBtn"))};$("#micBtn").onclick=()=>startVoiceInput($("#question"),true,$("#micBtn"));
 async function speakAnswer(text,btn){
- if(answerAudio){stopAnswerAudio();btn.textContent="🔊 استمع للإجابة";return}
+ if(answerAudio||answerSpeechActive){stopAnswerAudio();btn.textContent="🔊 استمع للإجابة";return}
  stopLesson();btn.disabled=true;btn.textContent="جارٍ تجهيز الصوت...";
  try{
-  const tts=await ensureArabicTTS(),generated=await tts.generate(text,{speed:1}),url=URL.createObjectURL(tts.toWav(generated.audio)),audio=new Audio(url);
-  answerAudio=audio;answerAudioUrl=url;
-  const done=()=>{if(answerAudio===audio)answerAudio=null;if(answerAudioUrl===url){URL.revokeObjectURL(url);answerAudioUrl=null}btn.textContent="🔊 استمع للإجابة"};
-  audio.addEventListener("ended",done,{once:true});audio.addEventListener("error",done,{once:true});await audio.play();btn.textContent="⏹ إيقاف الصوت";
+  try{
+   const tts=await ensureArabicTTS(),generated=await tts.generate(text,{speed:1}),url=URL.createObjectURL(tts.toWav(generated.audio)),audio=new Audio(url);
+   answerAudio=audio;answerAudioUrl=url;
+   const done=()=>{if(answerAudio===audio)answerAudio=null;if(answerAudioUrl===url){URL.revokeObjectURL(url);answerAudioUrl=null}btn.textContent="🔊 استمع للإجابة"};
+   audio.addEventListener("ended",done,{once:true});audio.addEventListener("error",done,{once:true});await audio.play();btn.textContent="⏹ إيقاف الصوت";
+  }catch(neuralError){
+   if(!("speechSynthesis"in window)||!window.SpeechSynthesisUtterance)throw neuralError;
+   await new Promise((resolve,reject)=>{
+    const u=new SpeechSynthesisUtterance(String(text||""));u.lang="ar-IQ";u.rate=1;u.voice=selectArabicVoice();
+    let settled=false;const finish=e=>{if(settled)return;settled=true;answerSpeechActive=false;e?reject(e):resolve()};
+    u.onstart=()=>{answerSpeechActive=true;btn.textContent="⏹ إيقاف الصوت"};
+    u.onend=()=>finish();u.onerror=e=>finish(Error(e.error||"تعذر تشغيل صوت الجهاز"));
+    window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+   });
+  }
  }catch(e){
   stopAnswerAudio();btn.textContent="🔊 استمع للإجابة";
-  toast("تعذّر تجهيز الصوت العربي العصبي لهذه الإجابة. لم نشغّل صوت الجهاز الرديء.");
-  console.warn("Arabic answer TTS failed",e);
- }finally{btn.disabled=false}
+  toast("تعذّر تشغيل الصوت. تأكد من توفر صوت عربي في الجهاز.");
+  console.warn("Answer speech failed",e);
+ }finally{btn.disabled=false;if(!answerAudio&&!answerSpeechActive)btn.textContent="🔊 استمع للإجابة"}
 }
 $("#chatlog").addEventListener("click",e=>{const btn=e.target.closest("[data-speak]");if(btn)speakAnswer(btn.getAttribute("data-speak"),btn)});
 
