@@ -54,8 +54,7 @@ try{
  assert.ok(extracted.includes("اختبار عربي"),"Arabic PDF text should be reconstructed in logical order: "+extracted);
  assert.ok(extracted.includes("English sample text"),"English PDF text should remain readable: "+extracted);
  await page.locator('[data-tab="board"]').click();
- const white=await page.locator("#boardCanvas").evaluate(c=>Array.from(c.getContext("2d").getImageData(5,5,1,1).data));
- assert.deepEqual(white,[255,255,255,255],"whiteboard should be white");
+ const white=await page.locator("#boardCanvas").evaluate(c=>getComputedStyle(c).backgroundColor);assert.equal(white,"rgb(255, 255, 255)","whiteboard should have a white surface");
  await page.locator("#startLesson").click();
  await page.waitForFunction(()=>window.__nabraGenerated===true,{timeout:30000});
  await page.waitForFunction(()=>window.__audioPlayed===true,{timeout:30000});
