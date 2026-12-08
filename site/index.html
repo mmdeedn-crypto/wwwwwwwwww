@@ -622,7 +622,9 @@ async function speakAnswer(text,btn){
   const done=()=>{if(answerAudio===audio)answerAudio=null;if(answerAudioUrl===url){URL.revokeObjectURL(url);answerAudioUrl=null}btn.textContent="🔊 استمع للإجابة"};
   audio.addEventListener("ended",done,{once:true});audio.addEventListener("error",done,{once:true});await audio.play();btn.textContent="⏹ إيقاف الصوت";
  }catch(e){
-  stopAnswerAudio();if("speechSynthesis"in window&&typeof SpeechSynthesisUtterance!=="undefined"){const u=new SpeechSynthesisUtterance(text);u.lang="ar-IQ";const v=selectArabicVoice();if(v)u.voice=v;u.onend=()=>btn.textContent="🔊 استمع للإجابة";speechSynthesis.speak(u);btn.textContent="🔊 صوت الجهاز"}else toast("الصوت غير متاح على هذا الجهاز");
+  stopAnswerAudio();btn.textContent="🔊 استمع للإجابة";
+  toast("تعذّر تجهيز الصوت العربي العصبي لهذه الإجابة. لم نشغّل صوت الجهاز الرديء.");
+  console.warn("Arabic answer TTS failed",e);
  }finally{btn.disabled=false}
 }
 $("#chatlog").addEventListener("click",e=>{const btn=e.target.closest("[data-speak]");if(btn)speakAnswer(btn.getAttribute("data-speak"),btn)});
