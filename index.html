@@ -342,7 +342,7 @@ function buildQuickAnalysis(book){
  const chosen=[];for(const x of ranked){if(chosen.length>=18)break;if(!chosen.some(y=>y.source===x.source&&y.page===x.page&&Math.abs(y.text.length-x.text.length)<25))chosen.push(x)}
  const summary=chosen.slice(0,9);
  const groups=[];const pool=sentences.length?sentences:pages.map(p=>({...p,text:p.text.slice(0,380)}));
- const count=Math.min(7,Math.max(3,Math.ceil(pool.length/5)));
+ const count=Math.min(7,Math.max(1,Math.ceil(pool.length/4)));
  for(let i=0;i<count;i++){const start=Math.floor(i*pool.length/count),end=Math.max(start+1,Math.floor((i+1)*pool.length/count)),items=pool.slice(start,end).slice(0,4);if(!items.length)continue;const first=items[0];groups.push({title:"الجزء "+(i+1)+" — "+first.source,narration:items.map(x=>x.text).join(" ").slice(0,1100),board:items.map(x=>x.text.length>125?x.text.slice(0,122)+"…":x.text),refs:[...new Set(items.map(x=>x.source+" · صفحة "+x.page))]})}
  const text="**تحليل أولي لمحتوى الملف**\\n\\n"+summary.map((x,i)=>(i+1)+". "+x.text+" — ("+x.source+"، صفحة "+x.page+")").join("\\n\\n")+"\\n\\nتم استخراج "+pages.length+" صفحة نصية. هذا تحليل مباشر من النص المستخرج، وليس تلخيصاً مولّداً من نموذج ذكاء اصطناعي.";
  return{pages:pages.length,summary:text,slides:groups,sources:book.sources.map(x=>x.name)};
@@ -377,7 +377,7 @@ async function addFiles(files){
     toast("اكتمل استخراج الملف وتحليله الأولي. بدأ تجهيز الدرس.");
     showTab("board");$("#lessonStatus").textContent="تم تحليل "+analysis.pages+" صفحة وتجهيز "+analysis.slides.length+" أجزاء للشرح.";
     $("#lessonNarration").textContent="اكتمل التحليل. يبدأ الشرح الصوتي الآن على السبورة.";
-    lessonSlides=analysis.slides;lessonIndex=0;startLesson();
+    lessonSlides=analysis.slides;lessonIndex=0;state.busy=false;startLesson();
   }
   if(errors.length)toast(errors.join(" | "));
  }catch(e){toast("تعذر تحليل الملف: "+e.message);label.textContent=e.message}
