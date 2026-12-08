@@ -318,7 +318,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function fmtBytes(n){return n<1024? n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
 function bookCard(b){
  const sources=Array.isArray(b.sources)?b.sources:[],pages=sources.reduce((n,s)=>n+(s.pages?.length||0),0);
- const icon=/رياض|math|حساب/i.test(b.name)?"▦":/عربي|لغة/i.test(b.name)?"📖":/ويب|برمج/i.test(b.name)?"</>":/أمن|شبك/i.test(b.name)?"◈":"▤";
+ const icon=/رياض|math|حساب/i.test(b.name)?"▦":/عربي|لغة/i.test(b.name)?"📖":/ويب|برمج/i.test(b.name)?"&lt;/&gt;":/أمن|شبك/i.test(b.name)?"◈":"▤";
  const updated=b.updated?new Date(b.updated).toLocaleDateString("ar-IQ"):"مادة جديدة";
  return '<article class="notebook-card" data-id="'+esc(b.id)+'"><button class="book-open" type="button" aria-label="فتح مادة '+esc(b.name)+'"><span class="cover">'+icon+'</span><h3>'+esc(b.name)+'</h3><p>'+esc(b.description||"مساحة مخصصة للملفات والدروس والشرح")+'</p><span class="book-open-hint">'+sources.length+' ملف · '+pages+' صفحة · '+updated+'</span></button><button class="book-delete" type="button" aria-label="حذف مادة '+esc(b.name)+'">🗑 حذف المادة</button></article>';
 }
@@ -355,7 +355,17 @@ function showView(name){["home","library","settings"].forEach(v=>$("#"+v+"View")
 function openNotebook(id){const b=state.books.find(x=>x.id===id);if(!b)return;state.current=b;lessonSlides=Array.isArray(b.lessonSlides)?b.lessonSlides:[];lessonIndex=0;stopLesson();$("#homeView").style.display=$("#libraryView").style.display=$("#settingsView").style.display="none";$("#workspace").style.display="grid";$("#workspace").classList.add("visible");$("#bookTitle").textContent=b.name;$("#crumb").textContent="موادي الدراسية / "+b.name;$("#notes").value=b.notes||"";$("#chatlog").innerHTML=b.messages?.length?b.messages.map(messageHTML).join(""):'<div class="welcome"><div class="orb">✦</div><h3>ابدأ باستكشاف مصادرك</h3><p>أضف مصدراً إلى هذا المادة، ثم اسأل مِداد عنه أو اطلب تلخيصه.</p></div>';renderSources();$$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="chat"));showTab("chat");b.updated=Date.now();saveBook(b);renderHome();$("#sidebar").classList.remove("open");if(b.sources?.length&&!b.quickSummary)autoAnalyzeExistingBook(b)}
 function showTab(tab){["chat","studio","notes","board"].forEach(t=>$("#"+t+"Tab").style.display=t===tab?"block":"none");$$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===tab));if(tab==="board"){loadBoard();if(lessonSlides.length)drawTeacherBoard(-1)}}
 function renderSources(){const b=state.current;if(!b)return;$("#sourceCount").textContent=b.sources.length;$("#sourceList").innerHTML=b.sources.map(s=>'<div class="source-item"><div class="fileicon">PDF</div><div class="source-meta"><b>'+esc(s.name)+'</b><small>'+s.pages.length+' صفحة · '+fmtBytes(s.size)+'</small></div><button class="del" data-del="'+s.id+'" title="حذف المصدر">✕</button></div>').join("")||'<div class="empty small">لم تضف مصادر بعد</div>';$("#bookMeta").textContent=b.sources.length?b.sources.length+" مصدر · "+b.sources.reduce((n,s)=>n+s.pages.length,0)+" صفحة محللة":"أضف مصادرك حتى يبدأ مِداد بتحليلها.";$$("[data-del]").forEach(x=>x.onclick=()=>deleteSource(x.dataset.del))}
-function createNotebook(){const name=$("#newName").value.trim()||"مادة بدون اسم",b={id:uid(),name,description:$("#newDesc").value.trim(),sources:[],messages:[],notes:"",created:Date.now(),updated:Date.now()};state.books.unshift(b);saveBook(b).then(()=>{renderHome();$("#createModal").classList.remove("open");$("#newName").value=$("#newDesc").value="";openNotebook(b.id)})}
+async function createNotebook(){
+ const btn=$("#createConfirm");if(btn.disabled)return;btn.disabled=true;
+ try{
+  if(!state.db)state.db=await openDB();
+  state.books=await getBooks();
+  const name=$("#newName").value.trim()||"مادة بدون اسم",b={id:uid(),name,description:$("#newDesc").value.trim(),sources:[],messages:[],notes:"",created:Date.now(),updated:Date.now()};
+  await saveBook(b);state.books.unshift(b);renderHome();$("#createModal").classList.remove("open");$("#newName").value=$("#newDesc").value="";
+  openNotebook(b.id);
+ }catch(e){console.error("Create material failed",e);toast("تعذر إنشاء المادة: "+e.message)}
+ finally{btn.disabled=false}
+}
 function askCreate(){$("#createModal").classList.add("open");$("#newName").focus()}
 async function deleteSource(id){const b=state.current;if(!confirm("تحذف هذا المصدر من المادة؟"))return;b.sources=b.sources.filter(s=>s.id!==id);b.updated=Date.now();await saveBook(b);renderSources();renderHome();toast("تم حذف المصدر")}
 function normalizePdfText(value){return String(value??"").normalize("NFKC").replace(/[\u0000-\u001F\u007F]/g," ").replace(/\s+/g," ").trim()}
