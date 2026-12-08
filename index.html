@@ -388,7 +388,7 @@ async function addFiles(files){
   }
   renderSources();renderHome();
   if(added){
-   const analysis=buildQuickAnalysis(book);book.lessonSlides=analysis.slides;book.lessonTitle="شرح "+book.name;book.quickSummary=analysis.summary;book.updated=Date.now();
+   const analysis=buildQuickAnalysis(book);window.__midadAnalysis={pages:analysis.pages,slides:analysis.slides.length};book.lessonSlides=analysis.slides;book.lessonTitle="شرح "+book.name;book.quickSummary=analysis.summary;book.updated=Date.now();
    book.messages=book.messages||[];book.messages.push({role:"assistant",text:analysis.summary,refs:[]});
    await saveBook(book);$("#chatlog").innerHTML=book.messages.map(messageHTML).join("");$("#chatlog").scrollTop=$("#chatlog").scrollHeight;
    lessonSlides=analysis.slides;lessonIndex=0;showTab("board");
@@ -508,6 +508,7 @@ function stopLesson(clear=false){lessonRunId++;lessonSpeakingReady=false;stopCur
 function splitSpeech(t){const raw=String(t||"").replace(/\s+/g," ").trim(),parts=raw.split(/(?<=[.!؟?])\s+/).filter(Boolean),out=[];parts.forEach(p=>{if(p.length>190){for(let i=0;i<p.length;i+=170)out.push(p.slice(i,i+170))}else out.push(p)});return out}
 function selectArabicVoice(){const v=window.speechSynthesis?.getVoices?.()||[];return v.find(x=>/^ar-IQ/i.test(x.lang))||v.find(x=>/^ar-(SA|AE|EG)/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null}
 async function speakChunk(run=lessonRunId){
+ window.__midadSpeakEntered={run,lessonRunId,active:!!lessonActive,paused:!!lessonPaused,chunks:lessonChunks.length,index:lessonChunkIndex};
  if(run!==lessonRunId||!lessonActive||lessonPaused)return;
  if(lessonChunkIndex>=lessonChunks.length){
   if(lessonIndex<lessonSlides.length-1){lessonIndex++;startSlideSpeech()}
@@ -526,9 +527,10 @@ async function speakChunk(run=lessonRunId){
  try{await playArabicNeuralChunk(chunk,active,run,lessonPreparedAudio[lessonIndex]?.[lessonChunkIndex]||null);if(run===lessonRunId&&lessonActive&&!lessonPaused){lessonChunkIndex++;speakChunk(run)}}
  catch(e){$("#lessonStatus").textContent="الصوت غير متاح على هذا الجهاز حالياً؛ الشرح النصي ظاهر على السبورة.";lessonSpeakingReady=false;updateLessonUI()}
 }
-function startSlideSpeech(){if(!lessonActive)return;lessonRunId++;lessonSpeakingReady=false;const run=lessonRunId;lessonChunks=splitSpeech(lessonSlides[lessonIndex].narration||lessonSlides[lessonIndex].title);lessonChunkIndex=0;updateLessonUI();drawTeacherBoard(-1);speakChunk(run)}
+function startSlideSpeech(){window.__midadSlideStart={active:!!lessonActive,slides:lessonSlides.length,index:lessonIndex};if(!lessonActive)return;lessonRunId++;lessonSpeakingReady=false;const run=lessonRunId;lessonChunks=splitSpeech(lessonSlides[lessonIndex].narration||lessonSlides[lessonIndex].title);lessonChunkIndex=0;updateLessonUI();drawTeacherBoard(-1);speakChunk(run)}
 async function startLesson(){
- if(state.busy)return;if(!state.current?.sources?.length){toast("ارفع ملفاً أولاً حتى أشرحه");return}
+ window.__midadStartAttempt={busy:!!state.busy,hasBook:!!state.current,slides:lessonSlides.length};
+ if(state.busy)return;window.__midadStartPassed=true;if(!state.current?.sources?.length){toast("ارفع ملفاً أولاً حتى أشرحه");return}
  stopLesson();state.busy=true;$("#startLesson").disabled=true;
  try{
   if(!lessonSlides.length)lessonSlides=state.current.lessonSlides?.length?state.current.lessonSlides:buildQuickAnalysis(state.current).slides;

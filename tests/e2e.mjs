@@ -52,7 +52,7 @@ try{
  const [chooser]=await Promise.all([page.waitForEvent("filechooser"),page.locator("#pickFiles").click()]);
  await chooser.setFiles({name:"riwaq-test.pdf",mimeType:"application/pdf",buffer:pdf});
  await page.locator("#sourceList .source-item").waitFor({timeout:30000});
- await page.waitForFunction(()=>window.__spoken!==undefined,undefined,{timeout:30000});
+ await page.waitForFunction(()=>window.__spoken!==undefined,undefined,{timeout:30000}).catch(async e=>{console.log("MIDAD_AUTOSTART_DIAGNOSTIC:",JSON.stringify(await page.evaluate(()=>({attempt:window.__midadStartAttempt,passed:window.__midadStartPassed,slide:window.__midadSlideStart,speak:window.__midadSpeakEntered,analysis:window.__midadAnalysis,lesson:document.querySelector("#lessonStatus")?.textContent,narration:document.querySelector("#lessonNarration")?.textContent,count:document.querySelector("#lessonCount")?.textContent,toast:document.querySelector("#toast")?.textContent}))));throw e});
  await page.locator("#lessonNarration").filter({hasText:"اختبار عربي"}).waitFor({timeout:15000});
  const extracted=await page.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open("riwaq-ai-v2",1);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const q=r.result.transaction("books","readonly").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result.find(x=>x.name==="اختبار رواق").sources[0].pages.map(p=>p.text).join(" "));q.onerror=()=>reject(q.error)}}));
  assert.ok(extracted.includes("اختبار عربي"),"Arabic PDF text should be reconstructed in logical order: "+extracted);
