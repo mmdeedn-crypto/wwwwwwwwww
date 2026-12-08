@@ -43,7 +43,7 @@ try{
  await page.locator("#createConfirm").click();
  await page.locator("#workspace.visible").waitFor();
  const pdfPage=await browser.newPage();
- await pdfPage.setContent('<meta charset="utf-8"><p>English PDF content and Arabic lesson اختبار عربي</p>');
+ await pdfPage.setContent('<meta charset="utf-8"><p dir="rtl">هذا اختبار عربي لاستخراج النص من ملف PDF ويجب أن تظهر الكلمات بصورة صحيحة.</p><p dir="ltr">English sample text for PDF extraction verification.</p>');
  const pdf=await pdfPage.pdf({format:"A4"});
  const pdfPath=join(tmpdir(),"riwaq-test.pdf");
  await writeFile(pdfPath,pdf);
@@ -52,7 +52,7 @@ try{
  await page.locator("#sourceList .source-item").waitFor({timeout:30000});
  const extracted=await page.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open("riwaq-ai-v2",1);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const q=r.result.transaction("books","readonly").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result.find(x=>x.name==="اختبار رواق").sources[0].pages.map(p=>p.text).join(" "));q.onerror=()=>reject(q.error)}}));
  assert.ok(extracted.includes("اختبار عربي"),"Arabic PDF text should be reconstructed in logical order: "+extracted);
- assert.ok(extracted.includes("English PDF content"),"English PDF text should remain readable: "+extracted);
+ assert.ok(extracted.includes("English sample text"),"English PDF text should remain readable: "+extracted);
  await page.locator('[data-tab="board"]').click();
  const white=await page.locator("#boardCanvas").evaluate(c=>Array.from(c.getContext("2d").getImageData(5,5,1,1).data));
  assert.deepEqual(white,[255,255,255,255],"whiteboard should be white");
