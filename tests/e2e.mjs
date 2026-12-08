@@ -34,6 +34,8 @@ try{
  await pdfPage.setContent(`<!doctype html><html lang="ar"><meta charset="utf-8"><style>body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",sans-serif;font-size:20px}p{margin:30px}</style><p dir="rtl">هذا اختبار عربي لاستخراج النص من ملف PDF ويجب أن تظهر الكلمات بصورة صحيحة.</p><p dir="ltr">English sample text for PDF extraction verification.</p>`);
  await pdfPage.evaluate(()=>document.fonts.ready);
  const pdf=await pdfPage.pdf({format:"A4",printBackground:true});
+ const itemDebug=await page.evaluate(async b64=>{const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const doc=await pdfjsLib.getDocument({data:bytes}).promise;const p=await doc.getPage(1);return (await p.getTextContent()).items.map(x=>({str:x.str,x:x.transform[4],y:x.transform[5],w:x.width,h:x.height,eol:x.hasEOL}))},pdf.toString("base64"));
+ console.log("PDF ITEMS:",JSON.stringify(itemDebug));
  const pdfPath=join(tmpdir(),"riwaq-arabic-english-test.pdf");
  await writeFile(pdfPath,pdf);
  const [chooser]=await Promise.all([page.waitForEvent("filechooser"),page.locator('label[for="sourceFiles"]').click()]);
