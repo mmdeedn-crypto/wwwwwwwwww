@@ -73,7 +73,16 @@ try{
  assert.ok(await page.locator("#micBtn").count(),"chat microphone should exist");
  assert.ok(await page.locator("#prepareLocalAI").count(),"local AI setup should exist");
  assert.equal(pageErrors.length,0,"uncaught browser errors: "+pageErrors.join(" | "));
- console.log("PASS: PDF upload, whiteboard, mocked on-device AI, neural Arabic TTS playback, and chat interruption");
+ const cpuPage=await browser.newPage();
+ await cpuPage.addInitScript(()=>Object.defineProperty(navigator,"gpu",{configurable:true,value:{requestAdapter:async()=>null}}));
+ await cpuPage.route("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4/+esm",route=>route.fulfill({status:200,contentType:"application/javascript",headers:{"access-control-allow-origin":"*"},body:`export async function pipeline(){window.__cpuModelLoaded=true;return async(messages)=>[{generated_text:[...messages,{role:"assistant",content:"CPU fallback ready"}]}]}`}));
+ await cpuPage.goto("http://127.0.0.1:4173",{waitUntil:"domcontentloaded"});
+ await cpuPage.locator('[data-view="settings"]').first().click();
+ await cpuPage.locator("#prepareLocalAI").click();
+ await cpuPage.waitForFunction(()=>window.__cpuModelLoaded===true,undefined,{timeout:15000});
+ await cpuPage.locator("#localAiStatus").filter({hasText:"جاهز"}).waitFor({timeout:10000});
+ await cpuPage.close();
+ console.log("PASS: PDF upload, RTL Arabic extraction, whiteboard, WebGPU/CPU fallback, neural TTS, and chat interruption");
 }finally{
  await browser.close();
  await new Promise(resolve=>server.close(resolve));
