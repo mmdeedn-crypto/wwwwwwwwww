@@ -59,6 +59,69 @@ body{background:radial-gradient(850px 520px at 85% -10%,#8a75ff24,transparent 68
 .voice-read{display:inline-flex;margin-top:9px;border:1px solid #3a506d;border-radius:9px;padding:5px 9px;background:#20334e;color:#dbe7f8;font-size:11px}
 @media(max-width:760px){.sidebar{background:#0b1424}.teacher-actions{width:100%}.teacher-actions button{flex:1}.teacher-askbar{position:sticky;bottom:8px;z-index:3}.board-frame{border-radius:12px}}
 
+
+/* RIWAQ — complete visual identity refresh */
+:root{color-scheme:light;--bg:#f5f3ef;--surface:#fff;--surface2:#faf9f6;--surface3:#f0eee8;--line:#e8e4dc;--text:#17243b;--muted:#718096;--accent:#6b5ce7;--accent2:#159b87;--danger:#d94b66;--shadow:0 18px 50px #202c4210}
+html{scroll-behavior:smooth}body{background:#f5f3ef;color:#17243b}
+.app{grid-template-columns:276px minmax(0,1fr);background:transparent}
+.sidebar{background:linear-gradient(180deg,#111d32 0%,#172842 100%);border-left:1px solid #263953;box-shadow:12px 0 45px #16233b12;color:#f4f6fb;padding:26px 18px;gap:22px}
+.brand{border-color:#ffffff18;padding:3px 7px 20px}.brandmark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#9c8cff,#52d4b9);box-shadow:0 10px 28px #6c60db55;color:#132039}
+.brand strong{color:#fff;font-size:21px}.brand small{color:#aab8ce;font-size:12px}
+.newbtn{border-radius:15px;padding:14px 16px;background:linear-gradient(110deg,#7768e9,#4e9fbb);box-shadow:0 12px 26px #6057ca44}
+.navlabel{color:#8294af;font-size:10px;letter-spacing:1px}.nav{gap:7px}.nav button{color:#c2cde0;border-radius:13px;padding:13px 14px;transition:background .2s,border .2s,transform .2s}
+.nav button.active,.nav button:hover{background:#ffffff12;border-color:#9f91ff55;color:#fff;transform:translateX(-2px)}
+.recent button{color:#b7c4d8}.recent button:hover{background:#ffffff12}.status{background:#ffffff0b;border-color:#ffffff1b;color:#d0d9e7}.status i{background:#5de0c0;box-shadow:0 0 0 4px #5de0c01b}
+.main{padding:0 38px 80px}.topbar{height:82px;border-bottom:1px solid #e8e4dc}.crumb{color:#7b8799;font-weight:600}.iconbtn,.softbtn{border:1px solid #e4e1d9;background:#fff;color:#33425b;border-radius:12px;box-shadow:0 3px 10px #26324b08}
+.content{max-width:1320px;padding-top:28px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:43px 42px 40px;border:1px solid #e4e0f4;border-radius:28px;background:linear-gradient(112deg,#fff 0%,#f3f1ff 58%,#eaf8f4 100%);box-shadow:0 20px 55px #25304a0d}
+.hero:after{content:"ر";position:absolute;z-index:-1;left:7%;top:50%;transform:translateY(-56%) rotate(-9deg);font-size:clamp(180px,25vw,330px);font-weight:700;line-height:1;color:#7567e90b;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #dcd7ff;border-radius:30px;background:#fff9;color:#6152d3;font-size:10px;letter-spacing:1.1px}
+.hero h1{font-size:clamp(32px,4vw,49px);line-height:1.42;letter-spacing:-1.4px;color:#192642;margin:16px 0 10px;max-width:720px}
+.hero p{max-width:660px;color:#69768c;font-size:15px;line-height:2}
+.section-head{margin:32px 0 16px}.section-head h2{font-size:19px;color:#1c2943}
+.gridstats{gap:14px}.stat{position:relative;overflow:hidden;border-radius:19px;padding:19px 20px;background:#fff;border:1px solid #e9e6df;box-shadow:0 9px 25px #1d2b4308}
+.stat:after{content:"";position:absolute;left:-18px;bottom:-32px;width:92px;height:92px;border-radius:50%;background:#6d5de90c}
+.stat .label{font-size:12px;color:#7b8799}.stat .num{font-size:30px;color:#263452;font-weight:700}
+.toolgrid{gap:13px}.toolcard{position:relative;min-height:118px;padding:19px;border:1px solid #e7e4de;border-radius:18px;background:#fff;text-align:right;box-shadow:0 8px 22px #25304a08;transition:transform .2s,box-shadow .2s,border-color .2s}
+.toolcard:hover{transform:translateY(-4px);border-color:#c9c1ff;box-shadow:0 17px 32px #5145b51a;background:#fff}
+.toolcard>b{font-size:14px;color:#23314d}.toolcard>small{font-size:12px;color:#7b8799;line-height:1.8}
+.notebooks{gap:15px}.notebook-card{position:relative;overflow:hidden;border-radius:20px;padding:20px;background:#fff;border:1px solid #e8e5df;box-shadow:0 10px 26px #25304a08;transition:transform .2s,box-shadow .2s}
+.notebook-card:hover{transform:translateY(-4px);border-color:#c6befb;box-shadow:0 18px 34px #5145b518}
+.notebook-card .cover{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#eeebff,#e5f7f2);color:#6152d3}
+.notebook-card h3{color:#1e2b45}.notebook-card p{color:#7b8799}
+.primary,.send{border:0;border-radius:12px;background:linear-gradient(115deg,#6b5ce7,#4f9bb8);color:white;box-shadow:0 9px 20px #6257ce28}
+.primary:hover,.send:hover,.newbtn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.panel{background:#fff;border:1px solid #e7e4de;border-radius:20px;box-shadow:0 12px 32px #1d2b4309}
+.workspace{grid-template-columns:minmax(0,1fr) 320px;gap:20px}
+.notebook-title h1{color:#1b2944}.notebook-title input{color:#1b2944}
+.tabs{gap:8px;border-color:#ece9e2}.tab{padding:9px 15px;border-radius:11px;color:#778397}.tab.active{background:#efedff;border-color:#dcd6ff;color:#5748cb}
+.chatlog{background:#f8f8fb;border:1px solid #eceaf1;border-radius:17px;min-height:230px}
+.welcome .orb{background:linear-gradient(145deg,#7768e9,#54c9b2);color:#fff;box-shadow:0 12px 26px #6d5ee933}
+.welcome h3{color:#25334d}.welcome p{color:#7b8799}
+.msg{border-radius:16px}.msg.ai{background:#fff;border-color:#e8e6ed;color:#27344d}.msg.user{background:#eeedff;border-color:#dcd7ff;color:#4034a7}
+.composer{background:#fff;border-color:#e2e5ed;border-radius:17px;box-shadow:0 5px 16px #25304a08}.composer textarea{color:#23314b}.composer textarea::placeholder{color:#9aa4b4}
+.suggestions button{background:#fff;border-color:#e5e3ed;color:#647087;border-radius:20px}
+.source-add{background:linear-gradient(130deg,#fbfaff,#f3fbf9);border:1px dashed #bcb4f0;border-radius:18px;color:#273550;padding:26px}
+.source-add:hover{background:#f5f2ff;border-color:#7669df}.source-add .big{color:#6657dc}.source-add small{color:#7d899d}
+.source-item{background:#fafbfc;border-color:#e9ebef;border-radius:13px}.fileicon{background:#eeedff;color:#5d50d1;border-radius:10px}
+.teacher-actions button,.teacher-actions select,.teacher-askbar button{border:1px solid #dfe4ee;background:#fff;color:#34425b;border-radius:12px}
+.teacher-actions .start-lesson{background:linear-gradient(115deg,#6b5ce7,#269f94);color:#fff;border:0;box-shadow:0 9px 20px #6257ce2b}
+.teacher-status{color:#69768b}.teacher-progress{background:#e6e9f0}.teacher-progress span{background:linear-gradient(90deg,#7061e6,#27b59b)}
+.teacher-narration{background:#f8f8fc;border:1px solid #e4e6ee;color:#293752;border-radius:15px}
+.teacher-askbar{background:#fff;border-color:#e1e5ed;border-radius:15px;box-shadow:0 7px 20px #1e2c450a}
+.teacher-askbar input{color:#263550}.teacher-askbar input::placeholder{color:#97a1b1}
+.teacher-askbar button{background:linear-gradient(115deg,#6b5ce7,#269f94);border:0;color:#fff}
+.mic-btn{background:#f0efff!important;border-color:#ddd8ff!important;color:#5c4dd0!important}
+.board-frame{border:1px solid #dce2eb;box-shadow:0 15px 35px #27334b14;border-radius:17px}
+#boardCanvas{background-color:#fff;background-image:linear-gradient(#edf0f5 1px,transparent 1px),linear-gradient(90deg,#edf0f5 1px,transparent 1px);background-size:28px 28px}
+#teacherCanvas{pointer-events:none}
+.modalbox{background:#fff;color:#1e2b45;border-color:#e5e7ed}
+.field input,.field textarea{background:#f8f9fc;border-color:#e1e5ee;color:#202c45}
+.toast{background:#17243b;color:#fff;border-color:#40516e}
+@media(max-width:1000px){.app{grid-template-columns:230px minmax(0,1fr)}.main{padding:0 22px 65px}.workspace{grid-template-columns:minmax(0,1fr) 275px}}
+@media(max-width:760px){.app{display:block}.sidebar{background:linear-gradient(180deg,#111d32,#172842);width:min(84vw,300px)}.main{padding:0 13px 90px}.topbar{height:66px}.content{padding-top:15px}.hero{padding:25px 20px;border-radius:21px}.hero h1{font-size:29px;line-height:1.5}.hero p{font-size:13px}.toolgrid{grid-template-columns:1fr 1fr!important;gap:9px}.toolcard{padding:14px;min-height:110px}.gridstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat .num{font-size:23px}.workspace{display:none!important;grid-template-columns:1fr;gap:12px}.workspace.visible{display:grid!important}.workside{position:static;grid-row:1}.workmain{grid-row:2}.panel{padding:14px}.teacher-actions button{min-height:42px}.teacher-askbar{position:sticky;bottom:8px;z-index:3}.notebooks{grid-template-columns:1fr 1fr}.notebook-card{padding:14px}.notebook-card h3{font-size:14px}.notebook-card p{font-size:11px}}
+@media(max-width:390px){.gridstats{grid-template-columns:1fr 1fr}.gridstats .stat:last-child{display:none}.notebooks{grid-template-columns:1fr}.top-actions .softbtn{font-size:11px}}
+
 </style></head>
 <body>
 <div class="app">
