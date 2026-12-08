@@ -1,11 +1,9 @@
-name: Validate Netlify Functions
-
+name: Validate Netlify Functions and Riwaq browser flows
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 jobs:
   syntax:
     runs-on: ubuntu-latest
@@ -23,3 +21,9 @@ jobs:
       - name: Check website JavaScript syntax
         run: |
           node -e 'const fs=require("node:fs"); const html=fs.readFileSync("site/index.html","utf8"); const start=html.indexOf("<script>")+8; const end=html.indexOf("</script>",start); if(start<8||end<0) throw new Error("Inline app script not found"); new Function(html.slice(start,end));'
+      - name: Install browser test dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run real-browser PDF, notebook, board and chat tests
+        run: npm run test:e2e
