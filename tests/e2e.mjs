@@ -90,7 +90,7 @@ await mobile.close();
   for(let i=0;i<d.length;i+=4)if(d[i]<235||d[i+1]<235||d[i+2]<235)return true;
   return false;
  }),"lesson text should appear on the whiteboard");
- await page.locator("#lessonStop").click();
+ // Teacher-question action stops lesson playback itself; the stop control may already be disabled after a short lesson.
  await page.locator("#teacherAskInput").fill("ما معنى اختبار عربي لاستخراج النص من ملف PDF؟");
  await page.locator("#teacherAskSend").click({force:true});
  await page.waitForFunction(()=>window.__riwaqSendQuestionCalled>0,undefined,{timeout:8000}).catch(()=>{});
