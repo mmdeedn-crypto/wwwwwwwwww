@@ -867,7 +867,7 @@ async function startLesson(){
    slides=Array.isArray(plan.slides)?plan.slides.filter(x=>x&&String(x.narration||"").trim()):[];
    slides=slides.map((x,i)=>{
     const refs=Array.isArray(x.sources)?x.sources:[];
-    const cited=refs.map(ref=>{const m=String(ref).match(/S(\\d+)/i);return m?result.passages?.[Number(m[1])-1]:null}).filter(Boolean);
+    const cited=refs.map(ref=>{const m=String(ref).match(/S(\d+)/i);return m?result.passages?.[Number(m[1])-1]:null}).filter(Boolean);
     const primary=cited[0]||result.passages?.[0]||{source:state.current.sources[0].name,page:1};
     const source=state.current.sources.find(z=>z.name===primary.source),page=source?.pages?.find(p=>Number(p.number)===Number(primary.page));
     return{...x,title:String(x.title||("الجزء "+(i+1))).trim(),narration:String(x.narration||"").trim(),board:Array.isArray(x.board)?x.board.map(v=>String(v).trim()).filter(Boolean):[],refs,source:primary.source,page:primary.page,preview:page?.preview||""};
