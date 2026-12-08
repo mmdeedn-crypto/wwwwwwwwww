@@ -67,6 +67,7 @@ try{
  await page.locator("#teacherAskInput").fill("اشرح النقطة الأولى");
  await page.locator("#teacherAskSend").click();
  await page.locator("#chatlog .msg.ai").filter({hasText:"إجابة تجريبية"}).waitFor({timeout:10000});
+ await page.locator("#chatlog .voice-read").last().click();await page.waitForFunction(()=>window.__audioPlayed===true,{timeout:10000});
  assert.ok(await page.locator("#micBtn").count(),"chat microphone should exist");
  assert.ok(await page.locator("#prepareLocalAI").count(),"local AI setup should exist");
  assert.equal(pageErrors.length,0,"uncaught browser errors: "+pageErrors.join(" | "));
