@@ -305,7 +305,7 @@ body{background:linear-gradient(135deg,#f7f8fc 0%,#eef2f8 55%,#f7f8fb 100%)!impo
 <div class="modal" id="helpModal"><div class="modalbox"><h3>كيف يعمل مِداد؟</h3><p class="muted" style="line-height:2">١. أنشئ مادةاً لكل مادة أو مشروع.<br>٢. أضف ملفات PDF أو النصوص كمصادر.<br>٣. يحلل مِداد النص ويقسّمه إلى مقاطع مرتبطة بالصفحات.<br>٤. عند السؤال، يبحث عن المقاطع الأقرب ثم يرسلها فقط إلى الذكاء الاصطناعي.<br>٥. تظهر الإجابة مع مراجع للمصادر والصفحات.</p><button class="primary" id="closeHelp">فهمت</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const state={books:[],current:null,db:null,busy:false};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -316,6 +316,22 @@ const saveBook=b=>tx("readwrite",s=>s.put(b));
 const getBooks=()=>tx("readonly",s=>s.getAll());
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmtBytes(n){return n<1024? n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
+function bookCard(b){
+ const sources=Array.isArray(b.sources)?b.sources:[],pages=sources.reduce((n,s)=>n+(s.pages?.length||0),0);
+ const icon=/رياض|math|حساب/i.test(b.name)?"▦":/عربي|لغة/i.test(b.name)?"📖":/ويب|برمج/i.test(b.name)?"</>":/أمن|شبك/i.test(b.name)?"◈":"▤";
+ const updated=b.updated?new Date(b.updated).toLocaleDateString("ar-IQ"):"مادة جديدة";
+ return '<article class="notebook-card" data-id="'+esc(b.id)+'"><button class="book-open" type="button" aria-label="فتح مادة '+esc(b.name)+'"><span class="cover">'+icon+'</span><h3>'+esc(b.name)+'</h3><p>'+esc(b.description||"مساحة مخصصة للملفات والدروس والشرح")+'</p><span class="book-open-hint">'+sources.length+' ملف · '+pages+' صفحة · '+updated+'</span></button><button class="book-delete" type="button" aria-label="حذف مادة '+esc(b.name)+'">🗑 حذف المادة</button></article>';
+}
+async function deleteBook(id){
+ const book=state.books.find(x=>String(x.id)===String(id));if(!book)return;
+ if(!confirm('هل أنت متأكد من حذف مادة "'+book.name+'" وجميع ملفاتها ومحادثاتها؟ لا يمكن التراجع عن هذا الإجراء.'))return;
+ try{
+  if(state.current&&String(state.current.id)===String(id)){stopLesson();state.current=null;$("#workspace").classList.remove("visible");$("#workspace").style.display="none";showView("home")}
+  await tx("readwrite",s=>s.delete(id));
+  state.books=state.books.filter(x=>String(x.id)!==String(id));
+  renderHome();toast("تم حذف المادة ومحتوياتها");
+ }catch(e){console.error("Delete material failed",e);toast("تعذر حذف المادة: "+e.message)}
+}
 function renderHome(){
  const total=state.books.reduce((n,b)=>n+(b.sources?.length||0),0),pages=state.books.reduce((n,b)=>n+(b.sources||[]).reduce((m,s)=>m+(s.pages?.length||0),0),0);
  $("#statBooks").textContent=state.books.length;$("#statSources").textContent=total;$("#statPages").textContent=pages;
@@ -337,7 +353,7 @@ function renderHome(){
 }
 function showView(name){["home","library","settings"].forEach(v=>$("#"+v+"View").style.display=v===name?"block":"none");$("#workspace").classList.remove("visible");$("#workspace").style.display="none";$$("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#crumb").textContent="مساحة المعرفة / "+({home:"الرئيسية",library:"موادي الدراسية",settings:"الإعدادات"}[name]);$("#sidebar").classList.remove("open")}
 function openNotebook(id){const b=state.books.find(x=>x.id===id);if(!b)return;state.current=b;lessonSlides=Array.isArray(b.lessonSlides)?b.lessonSlides:[];lessonIndex=0;stopLesson();$("#homeView").style.display=$("#libraryView").style.display=$("#settingsView").style.display="none";$("#workspace").style.display="grid";$("#workspace").classList.add("visible");$("#bookTitle").textContent=b.name;$("#crumb").textContent="موادي الدراسية / "+b.name;$("#notes").value=b.notes||"";$("#chatlog").innerHTML=b.messages?.length?b.messages.map(messageHTML).join(""):'<div class="welcome"><div class="orb">✦</div><h3>ابدأ باستكشاف مصادرك</h3><p>أضف مصدراً إلى هذا المادة، ثم اسأل مِداد عنه أو اطلب تلخيصه.</p></div>';renderSources();$$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="chat"));showTab("chat");b.updated=Date.now();saveBook(b);renderHome();$("#sidebar").classList.remove("open");if(b.sources?.length&&!b.quickSummary)autoAnalyzeExistingBook(b)}
-function showTab(tab){["chat","studio","notes","board"].forEach(t=>$("#"+t+"Tab").style.display=t===tab?"block":"none");$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===tab));if(tab==="board"){loadBoard();if(lessonSlides.length)drawTeacherBoard(-1)}}
+function showTab(tab){["chat","studio","notes","board"].forEach(t=>$("#"+t+"Tab").style.display=t===tab?"block":"none");$$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===tab));if(tab==="board"){loadBoard();if(lessonSlides.length)drawTeacherBoard(-1)}}
 function renderSources(){const b=state.current;if(!b)return;$("#sourceCount").textContent=b.sources.length;$("#sourceList").innerHTML=b.sources.map(s=>'<div class="source-item"><div class="fileicon">PDF</div><div class="source-meta"><b>'+esc(s.name)+'</b><small>'+s.pages.length+' صفحة · '+fmtBytes(s.size)+'</small></div><button class="del" data-del="'+s.id+'" title="حذف المصدر">✕</button></div>').join("")||'<div class="empty small">لم تضف مصادر بعد</div>';$("#bookMeta").textContent=b.sources.length?b.sources.length+" مصدر · "+b.sources.reduce((n,s)=>n+s.pages.length,0)+" صفحة محللة":"أضف مصادرك حتى يبدأ مِداد بتحليلها.";$$("[data-del]").forEach(x=>x.onclick=()=>deleteSource(x.dataset.del))}
 function createNotebook(){const name=$("#newName").value.trim()||"مادة بدون اسم",b={id:uid(),name,description:$("#newDesc").value.trim(),sources:[],messages:[],notes:"",created:Date.now(),updated:Date.now()};state.books.unshift(b);saveBook(b).then(()=>{renderHome();$("#createModal").classList.remove("open");$("#newName").value=$("#newDesc").value="";openNotebook(b.id)})}
 function askCreate(){$("#createModal").classList.add("open");$("#newName").focus()}
@@ -646,8 +662,8 @@ const MIDAD_THEMES=[
  {id:"desert",name:"الصحراء",a:"#d97706",b:"#fbbf24",c:"#c084fc",bg:"#21180f"},
  {id:"mono",name:"ليلي",a:"#94a3b8",b:"#64748b",c:"#cbd5e1",bg:"#111827"}
 ];
-function applyMidadTheme(id,save=true){const t=MIDAD_THEMES.find(x=>x.id===id)||MIDAD_THEMES[0],r=document.documentElement;r.style.setProperty("--accent",t.a);r.style.setProperty("--accent2",t.b);r.style.setProperty("--bg",t.bg);r.style.setProperty("--surface",t.c);r.style.setProperty("--surface2",t.c);r.style.setProperty("--surface3",t.c);r.style.setProperty("--line",t.a+"55");r.style.setProperty("--shadow","0 18px 50px #02061166");document.body.dataset.theme=t.id;$("#themeCurrent").textContent=t.name;$(".theme-swatch").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===t.id)));if(save)try{localStorage.setItem("midad-theme",t.id)}catch(e){}}
-function renderThemePicker(){const g=$("#themeGrid");if(!g)return;g.innerHTML=MIDAD_THEMES.map(t=>'<button class="theme-swatch" type="button" data-theme="'+t.id+'" style="--sw1:'+t.a+';--sw2:'+t.b+';--sw3:'+t.c+'" aria-pressed="false" title="'+t.name+'"><span>'+t.name+'</span></button>').join("");$(".theme-swatch").forEach(b=>b.onclick=()=>applyMidadTheme(b.dataset.theme));let saved="aurora";try{saved=localStorage.getItem("midad-theme")||"aurora"}catch(e){}applyMidadTheme(saved,false)}
+function applyMidadTheme(id,save=true){const t=MIDAD_THEMES.find(x=>x.id===id)||MIDAD_THEMES[0],r=document.documentElement;r.style.setProperty("--accent",t.a);r.style.setProperty("--accent2",t.b);r.style.setProperty("--bg",t.bg);r.style.setProperty("--surface",t.c);r.style.setProperty("--surface2",t.c);r.style.setProperty("--surface3",t.c);r.style.setProperty("--line",t.a+"55");r.style.setProperty("--shadow","0 18px 50px #02061166");document.body.dataset.theme=t.id;$("#themeCurrent").textContent=t.name;$$(".theme-swatch").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===t.id)));if(save)try{localStorage.setItem("midad-theme",t.id)}catch(e){}}
+function renderThemePicker(){const g=$("#themeGrid");if(!g)return;g.innerHTML=MIDAD_THEMES.map(t=>'<button class="theme-swatch" type="button" data-theme="'+t.id+'" style="--sw1:'+t.a+';--sw2:'+t.b+';--sw3:'+t.c+'" aria-pressed="false" title="'+t.name+'"><span>'+t.name+'</span></button>').join("");$$(".theme-swatch").forEach(b=>b.onclick=()=>applyMidadTheme(b.dataset.theme));let saved="aurora";try{saved=localStorage.getItem("midad-theme")||"aurora"}catch(e){}applyMidadTheme(saved,false)}
 $("#newBook").onclick=$("#newBook2").onclick=askCreate;$("#quickCreate").onclick=askCreate;$("#quickLibrary").onclick=()=>showView("library");$("#quickSettings").onclick=()=>showView("settings");$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
 $$("[data-view]").forEach(x=>x.onclick=()=>showView(x.dataset.view));$("#renameBook").onclick=async()=>{const n=prompt("اسم المادة الجديد",state.current.name);if(n?.trim()){state.current.name=n.trim();$("#bookTitle").textContent=state.current.name;$("#crumb").textContent="موادي الدراسية / "+state.current.name;await saveBook(state.current);renderHome()}};
 $("#notes").oninput=()=>{if(!state.current)return;state.current.notes=$("#notes").value;clearTimeout($("#notes").timer);$("#notesStatus").textContent="جارٍ الحفظ...";$("#notes").timer=setTimeout(()=>saveBook(state.current).then(()=>$("#notesStatus").textContent="تم الحفظ تلقائياً"),400)};
