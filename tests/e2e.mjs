@@ -67,7 +67,7 @@ try{
  }),"lesson text should appear on the whiteboard");
  await page.locator("#lessonStop").click();
  await page.locator("#teacherAskInput").fill("ما معنى اختبار عربي لاستخراج النص من ملف PDF؟");
- await page.locator("#teacherAskSend").click();
+ await page.locator("#teacherAskSend").click();await page.waitForTimeout(1500);console.log("CHAT AFTER ASK:",await page.locator("#chatlog").innerText());console.log("SEND DISABLED:",await page.locator("#sendBtn").isDisabled());
  await page.locator("#chatlog .msg.ai").filter({hasText:"إجابة تجريبية"}).waitFor({timeout:10000});
  await page.evaluate(()=>{window.__audioPlayed=false});await page.locator("#chatlog .voice-read").last().click();await page.waitForFunction(()=>window.__audioPlayed===true,undefined,{timeout:10000});
  assert.ok(await page.locator("#micBtn").count(),"chat microphone should exist");
