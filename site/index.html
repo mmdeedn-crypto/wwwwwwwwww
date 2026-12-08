@@ -191,6 +191,21 @@ body{background:linear-gradient(135deg,#f7f8fc 0%,#eef2f8 55%,#f7f8fb 100%)!impo
 @media(max-width:760px){.app{display:block!important}.sidebar{background:#fff!important}.main{padding:0 13px 75px!important}.topbar{height:65px!important}.content{padding-top:16px!important}.hero{padding:23px 19px!important;border-radius:19px!important}.hero h1{font-size:29px!important}.workspace{display:none!important;grid-template-columns:1fr!important;gap:12px!important}.workspace.visible{display:grid!important}.workside{position:static!important;grid-row:1!important}.workmain{grid-row:2!important}.panel{padding:14px!important}.teacher-actions button{min-height:42px!important}.board-tools{gap:7px!important}.board-frame{border-radius:12px!important}.teacher-askbar{position:sticky!important;bottom:8px!important;z-index:4!important}.notebooks{grid-template-columns:1fr 1fr!important}.toolgrid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:390px){.notebooks{grid-template-columns:1fr!important}.gridstats{grid-template-columns:1fr 1fr!important}.gridstats .stat:last-child{display:none!important}}
 
+
+/* Clear upload control and readable progress */
+.source-add{width:100%;min-height:126px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1.5px dashed #aeb9cc!important;background:#f7f8ff!important;color:#26344d!important;border-radius:16px!important;padding:18px!important;text-align:center!important;cursor:pointer!important;transition:background .18s,border-color .18s!important}
+.source-add:hover{border-color:#5146c8!important;background:#f0efff!important}
+.source-add:disabled{opacity:.55;cursor:wait!important}
+.source-add .upload-icon{width:38px;height:38px;border-radius:12px;background:#5146c8;color:#fff;display:grid;place-items:center;font-size:24px;line-height:1}
+.source-add strong{font-size:14px;color:#26344d!important}
+.source-add small{font-size:11px;color:#78859a!important;line-height:1.7}
+#uploadProgress{margin-top:12px;padding:12px;background:#f8f9fc;border:1px solid #e6eaf1;border-radius:12px}
+#uploadProgress .progress{height:7px;background:#e4e9f1;border-radius:20px;overflow:hidden}
+#uploadBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#5146c8,#149b83);transition:width .2s}
+#uploadLabel{display:block;margin-top:8px;color:#53627a!important;line-height:1.7}
+#lessonNarration{white-space:pre-wrap}
+@media(max-width:760px){.source-add{min-height:104px!important}}
+
 </style></head>
 <body>
 <div class="app">
@@ -238,7 +253,7 @@ body{background:linear-gradient(135deg,#f7f8fc 0%,#eef2f8 55%,#f7f8fb 100%)!impo
    </div>
    <aside class="workside">
     <div class="panel"><div class="section-head" style="margin:0 0 13px"><h2>مصادر الدفتر</h2><span class="small muted" id="sourceCount">0</span></div>
-     <label class="source-add" for="sourceFiles"><div class="big">＋</div><strong>أضف مصادرك</strong><small>PDF أو TXT أو Markdown<br>يمكن إضافة أكثر من ملف</small></label><input id="sourceFiles" type="file" accept=".pdf,.txt,.md,text/plain,application/pdf" multiple hidden><label class="small muted" style="display:flex;gap:7px;align-items:center;margin-top:12px"><input type="checkbox" id="ocrToggle"> محاولة قراءة صفحات PDF المصوّرة (OCR أبطأ)</label><div id="uploadProgress" style="display:none"><div class="progress"><span id="uploadBar"></span></div><div class="small muted" id="uploadLabel"></div></div><div class="source-list" id="sourceList"></div>
+     <button type="button" class="source-add" id="pickFiles"><span class="upload-icon">＋</span><strong>رفع ملف للدراسة</strong><small>PDF أو TXT أو Markdown · يمكنك اختيار عدة ملفات</small></button><input id="sourceFiles" type="file" accept=".pdf,.txt,.md,text/plain,application/pdf" multiple hidden><label class="small muted" style="display:flex;gap:7px;align-items:center;margin-top:12px"><input type="checkbox" id="ocrToggle"> محاولة قراءة صفحات PDF المصوّرة (OCR أبطأ)</label><div id="uploadProgress" style="display:none"><div class="progress"><span id="uploadBar"></span></div><div class="small muted" id="uploadLabel"></div></div><div class="source-list" id="sourceList"></div>
     </div>
     <div class="panel"><h3 style="font-size:14px;margin:0 0 8px">عن هذا الدفتر</h3><div class="small muted" id="bookMeta">أضف مصادرك حتى يبدأ مِداد بتحليلها.</div></div>
    </aside>
@@ -318,7 +333,56 @@ async function extractPDF(file){
  }
  if(worker)await worker.terminate();return pages;
 }
-async function addFiles(files){const b=state.current;if(!b||state.busy)return;state.busy=true;$("#uploadProgress").style.display="block";for(const file of files){try{if(file.size>45*1024*1024)throw Error("حجم الملف أكبر من 45MB");let pages=[];const ext=file.name.toLowerCase().split(".").pop();if(file.type==="application/pdf"||ext==="pdf")pages=await extractPDF(file);else if(["txt","md"].includes(ext)){const text=await file.text();const chunks=text.match(/[\s\S]{1,5000}/g)||[];pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text)}else throw Error("نوع الملف غير مدعوم حالياً");if(!pages.some(p=>p.text.length>0))throw Error("لم يتم استخراج نص. إذا كان PDF مصوراً فعّل OCR وحاول مجدداً.");b.sources.push({id:uid(),name:file.name,size:file.size,type:ext,pages,created:Date.now()});b.updated=Date.now();await saveBook(b);renderSources();renderHome();toast("تمت إضافة "+file.name)}catch(e){toast(file.name+": "+e.message)}}$("#uploadProgress").style.display="none";state.busy=false}
+function buildQuickAnalysis(book){
+ const pages=book.sources.flatMap(src=>(src.pages||[]).filter(p=>p.text?.trim()).map(p=>({source:src.name,page:p.number,text:p.text})));
+ if(!pages.length)throw Error("الملف لا يحتوي نصاً قابلاً للقراءة. إذا كان مصوراً فعّل OCR وأعد رفعه.");
+ const sentences=pages.flatMap(p=>p.text.replace(/\\s+/g," ").split(/(?<=[.!؟?؛])\\s+|(?<=\\n)/).map(t=>t.trim()).filter(t=>t.length>35&&t.length<420).map(text=>({...p,text})));
+ const tokens=pages.flatMap(p=>tokenize(p.text)).filter(t=>t.length>3),freq={};tokens.forEach(t=>freq[t]=(freq[t]||0)+1);
+ const ranked=sentences.map(x=>({...x,score:tokenize(x.text).reduce((n,t)=>n+Math.log1p(freq[t]||0),0)/Math.max(1,tokenize(x.text).length)})).sort((a,b)=>b.score-a.score);
+ const chosen=[];for(const x of ranked){if(chosen.length>=18)break;if(!chosen.some(y=>y.source===x.source&&y.page===x.page&&Math.abs(y.text.length-x.text.length)<25))chosen.push(x)}
+ const summary=chosen.slice(0,9);
+ const groups=[];const pool=sentences.length?sentences:pages.map(p=>({...p,text:p.text.slice(0,380)}));
+ const count=Math.min(7,Math.max(3,Math.ceil(pool.length/5)));
+ for(let i=0;i<count;i++){const start=Math.floor(i*pool.length/count),end=Math.max(start+1,Math.floor((i+1)*pool.length/count)),items=pool.slice(start,end).slice(0,4);if(!items.length)continue;const first=items[0];groups.push({title:"الجزء "+(i+1)+" — "+first.source,narration:items.map(x=>x.text).join(" ").slice(0,1100),board:items.map(x=>x.text.length>125?x.text.slice(0,122)+"…":x.text),refs:[...new Set(items.map(x=>x.source+" · صفحة "+x.page))]})}
+ const text="**تحليل أولي لمحتوى الملف**\\n\\n"+summary.map((x,i)=>(i+1)+". "+x.text+" — ("+x.source+"، صفحة "+x.page+")").join("\\n\\n")+"\\n\\nتم استخراج "+pages.length+" صفحة نصية. هذا تحليل مباشر من النص المستخرج، وليس تلخيصاً مولّداً من نموذج ذكاء اصطناعي.";
+ return{pages:pages.length,summary:text,slides:groups,sources:book.sources.map(x=>x.name)};
+}
+async function addFiles(files){
+ const b=state.current;if(!b||state.busy||!files?.length)return;
+ state.busy=true;const input=$("#sourceFiles"),pick=$("#pickFiles"),progress=$("#uploadProgress"),bar=$("#uploadBar"),label=$("#uploadLabel");
+ if(pick)pick.disabled=true;progress.style.display="block";let added=0,errors=[];
+ try{
+  for(const file of files){
+   try{
+    if(file.size>45*1024*1024)throw Error("حجم الملف أكبر من 45MB");
+    let pages=[];const ext=file.name.toLowerCase().split(".").pop();
+    label.textContent="جارٍ فتح "+file.name+" ("+fmtBytes(file.size)+")";bar.style.width="3%";
+    if(file.type==="application/pdf"||ext==="pdf"){
+      pages=await extractPDF(file);
+    }else if(["txt","md"].includes(ext)){
+      const value=await file.text(),chunks=value.match(/[\\s\\S]{1,5000}/g)||[];
+      pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text);
+      bar.style.width="90%";
+    }else throw Error("الصيغة غير مدعومة. استخدم PDF أو TXT أو Markdown.");
+    if(!pages.some(p=>p.text?.length>0))throw Error("لم أستخرج نصاً من الملف. إذا كان PDF مصوراً فعّل OCR ثم أعد رفعه.");
+    b.sources.push({id:uid(),name:file.name,size:file.size,type:ext,pages,created:Date.now()});b.updated=Date.now();await saveBook(b);added++;
+    label.textContent="تم استخراج "+pages.length+" صفحة من "+file.name+" — جارٍ التحليل";bar.style.width="100%";
+   }catch(e){errors.push(file.name+": "+e.message);console.error("File import failed",file.name,e)}
+  }
+  renderSources();renderHome();
+  if(added){
+    const analysis=buildQuickAnalysis(b);b.lessonSlides=analysis.slides;b.lessonTitle="شرح "+b.name;b.quickSummary=analysis.summary;b.updated=Date.now();await saveBook(b);
+    const msg={role:"assistant",text:analysis.summary,refs:[]};b.messages=b.messages||[];b.messages.push(msg);await saveBook(b);
+    $("#chatlog").innerHTML=b.messages.map(messageHTML).join("");$("#chatlog").scrollTop=$("#chatlog").scrollHeight;
+    toast("اكتمل استخراج الملف وتحليله الأولي. بدأ تجهيز الدرس.");
+    showTab("board");$("#lessonStatus").textContent="تم تحليل "+analysis.pages+" صفحة وتجهيز "+analysis.slides.length+" أجزاء للشرح.";
+    $("#lessonNarration").textContent="اكتمل التحليل. يبدأ الشرح الصوتي الآن على السبورة.";
+    lessonSlides=analysis.slides;lessonIndex=0;startLesson();
+  }
+  if(errors.length)toast(errors.join(" | "));
+ }catch(e){toast("تعذر تحليل الملف: "+e.message);label.textContent=e.message}
+ finally{progress.style.display="none";bar.style.width="0%";if(pick)pick.disabled=false;state.busy=false}
+}
 function tokenize(s){return String(s).toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا").split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1)}
 function retrieve(query){const terms=tokenize(query),out=[];state.current.sources.forEach(src=>src.pages.forEach(p=>{if(!p.text)return;const words=tokenize(p.text),freq={};words.forEach(w=>freq[w]=(freq[w]||0)+1);let score=0;terms.forEach(t=>{if(freq[t])score+=1+Math.log(freq[t])});if(score>0)out.push({source:src.name,page:p.number,text:p.text,score})}));out.sort((a,b)=>b.score-a.score);if(!out.length){state.current.sources.forEach(src=>src.pages.forEach(p=>{if(p.text)out.push({source:src.name,page:p.number,text:p.text,score:0})}))}return out.slice(0,8)}
 function splitPassages(hits){const result=[];hits.forEach(hit=>{const t=hit.text;for(let i=0;i<t.length;i+=700)result.push({source:hit.source,page:hit.page,text:t.slice(i,i+700),score:hit.score})});return result.sort((a,b)=>b.score-a.score).slice(0,5)}
@@ -421,9 +485,39 @@ function stopAnswerAudio(){if(answerAudio){try{answerAudio.pause();answerAudio.c
 function stopLesson(clear=false){lessonRunId++;lessonSpeakingReady=false;stopCurrentAudio();stopAnswerAudio();if("speechSynthesis"in window)window.speechSynthesis.cancel();lessonActive=false;lessonPaused=false;lessonChunks=[];lessonChunkIndex=0;lessonPreparedAudio=[];$("#lessonPause").disabled=true;$("#lessonStop").disabled=true;$("#lessonPause").textContent="إيقاف مؤقت";if(clear){lessonSlides=[];lessonIndex=0;$("#teacherCanvas").getContext("2d").clearRect(0,0,1400,820)}}
 function splitSpeech(t){const raw=String(t||"").replace(/\s+/g," ").trim(),parts=raw.split(/(?<=[.!؟?])\s+/).filter(Boolean),out=[];parts.forEach(p=>{if(p.length>190){for(let i=0;i<p.length;i+=170)out.push(p.slice(i,i+170))}else out.push(p)});return out}
 function selectArabicVoice(){const v=window.speechSynthesis?.getVoices?.()||[];return v.find(x=>/^ar-IQ/i.test(x.lang))||v.find(x=>/^ar-(SA|AE|EG)/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null}
-async function speakChunk(run=lessonRunId){if(run!==lessonRunId||!lessonActive||lessonPaused)return;if(lessonChunkIndex>=lessonChunks.length){if(lessonIndex<lessonSlides.length-1){lessonIndex++;startSlideSpeech()}else{stopLesson();$("#lessonStatus").textContent="اكتمل شرح الملف. أحسنت!";$("#lessonProgress").style.width="100%"}return}const chunk=lessonChunks[lessonChunkIndex],points=lessonPoints(lessonSlides[lessonIndex]),active=Math.min(points.length-1,Math.floor(lessonChunkIndex/Math.max(1,lessonChunks.length)*points.length));try{if(!arabicTTSError){await playArabicNeuralChunk(chunk,active,run,lessonPreparedAudio[lessonIndex]?.[lessonChunkIndex]||null)}else throw Error(arabicTTSError);if(run===lessonRunId&&lessonActive&&!lessonPaused){lessonChunkIndex++;speakChunk(run)}}catch(e){if(run!==lessonRunId||!lessonActive)return;$("#lessonStatus").textContent="الصوت العصبي غير متاح؛ أستخدم صوت الجهاز الاحتياطي.";lessonSpeakingReady=true;updateLessonUI();drawTeacherBoard(active);$("#lessonNarration").textContent=chunk;if("speechSynthesis"in window&&typeof SpeechSynthesisUtterance!=="undefined"){const u=new SpeechSynthesisUtterance(chunk);u.lang="ar-IQ";u.rate=Number($("#lessonRate").value||1);const v=selectArabicVoice();if(v)u.voice=v;u.onend=()=>{if(run===lessonRunId&&lessonActive&&!lessonPaused){lessonSpeakingReady=false;lessonChunkIndex++;speakChunk(run)}};u.onerror=()=>{if(run===lessonRunId&&lessonActive){lessonSpeakingReady=false;lessonChunkIndex++;speakChunk(run)}};speechSynthesis.speak(u)}else $("#lessonStatus").textContent="الصوت غير مدعوم؛ تابع الشرح النصي على السبورة."}}
+async function speakChunk(run=lessonRunId){
+ if(run!==lessonRunId||!lessonActive||lessonPaused)return;
+ if(lessonChunkIndex>=lessonChunks.length){
+  if(lessonIndex<lessonSlides.length-1){lessonIndex++;startSlideSpeech()}
+  else{stopLesson();$("#lessonStatus").textContent="اكتمل شرح الملف. أحسنت!";$("#lessonProgress").style.width="100%"}
+  return;
+ }
+ const chunk=lessonChunks[lessonChunkIndex],points=lessonPoints(lessonSlides[lessonIndex]),active=Math.min(points.length-1,Math.floor(lessonChunkIndex/Math.max(1,lessonChunks.length)*points.length));
+ drawTeacherBoard(active);$("#lessonNarration").textContent=chunk;
+ if("speechSynthesis"in window&&typeof SpeechSynthesisUtterance!=="undefined"){
+  try{const u=new SpeechSynthesisUtterance(chunk);u.lang="ar-IQ";u.rate=Number($("#lessonRate").value||1);const v=selectArabicVoice();if(v)u.voice=v;
+   lessonSpeakingReady=true;updateLessonUI();u.onend=()=>{if(run===lessonRunId&&lessonActive&&!lessonPaused){lessonSpeakingReady=false;lessonChunkIndex++;speakChunk(run)}};
+   u.onerror=()=>{if(run===lessonRunId&&lessonActive&&!lessonPaused){lessonSpeakingReady=false;$("#lessonStatus").textContent="صوت العربية غير متاح في الجهاز؛ اعرض النص على السبورة أو استخدم تشغيل الإجابة.";lessonChunkIndex++;speakChunk(run)}};
+   speechSynthesis.speak(u);return;
+  }catch(e){console.warn("Browser speech unavailable",e)}
+ }
+ try{await playArabicNeuralChunk(chunk,active,run,lessonPreparedAudio[lessonIndex]?.[lessonChunkIndex]||null);if(run===lessonRunId&&lessonActive&&!lessonPaused){lessonChunkIndex++;speakChunk(run)}}
+ catch(e){$("#lessonStatus").textContent="الصوت غير متاح على هذا الجهاز حالياً؛ الشرح النصي ظاهر على السبورة.";lessonSpeakingReady=false;updateLessonUI()}
+}
 function startSlideSpeech(){if(!lessonActive)return;lessonRunId++;lessonSpeakingReady=false;const run=lessonRunId;lessonChunks=splitSpeech(lessonSlides[lessonIndex].narration||lessonSlides[lessonIndex].title);lessonChunkIndex=0;updateLessonUI();drawTeacherBoard(-1);speakChunk(run)}
-async function startLesson(){if(state.busy)return;if(!state.current?.sources?.length){toast("ارفع ملفاً أولاً حتى أشرحه");return}stopLesson();state.busy=true;$("#startLesson").disabled=true;$("#lessonStatus").textContent="أقرأ الملف وأرتب الدرس...";$("#lessonNarration").textContent="مِداد يحضّر الشرح من صفحات الملف...";try{const voiceReady=ensureArabicTTS().catch(e=>{arabicTTSError=e?.message||"الصوت العصبي غير متاح";return null});const d=await callAI("teach","اشرح محتوى هذا الدفتر للطالب خطوة بخطوة");await voiceReady;const obj=parseModelJSON(d.content),slides=Array.isArray(obj.slides)?obj.slides:[];if(!slides.length)throw Error("النموذج لم ينشئ شرائح شرح.");lessonSlides=slides.slice(0,8).map(s=>({title:String(s.title||"الفكرة الرئيسية"),narration:String(s.narration||s.title||""),board:Array.isArray(s.board)?s.board.map(String):[],refs:(Array.isArray(s.sources)?s.sources:[]).map(id=>{const n=Number(String(id).replace(/[^0-9]/g,""))-1,p=d.passages[n];return p?(p.source+" · "+(p.page==="ويب"?"مصدر ويب":"صفحة "+p.page)):""}).filter(Boolean)}));lessonIndex=0;lessonPreparedAudio=[];if(arabicTTS&&!arabicTTSError){try{const chunks=lessonSlides.map(s=>splitSpeech(s.narration||s.title));const total=chunks.reduce((n,a)=>n+a.length,0);let done=0;lessonPreparedAudio=lessonSlides.map(()=>[]);for(let i=0;i<chunks.length;i++){for(const chunk of chunks[i]){const audio=await arabicTTS.generate(chunk,{speed:Number($("#lessonRate").value||1)});lessonPreparedAudio[i].push(arabicTTS.toWav(audio.audio));done++;$("#lessonStatus").textContent="أجهّز الصوت العربي للدرس: "+Math.round(done/total*100)+"%";}}}catch(audioError){lessonPreparedAudio=[];arabicTTSError=audioError?.message||"تعذر تجهيز الصوت العربي";$("#lessonStatus").textContent="تعذر تجهيز الصوت العصبي؛ سأستخدم صوت الجهاز.";}}state.current.lessonSlides=lessonSlides;state.current.lessonTitle=obj.title||state.current.name;await saveBook(state.current);lessonActive=true;lessonVoice=selectArabicVoice();updateLessonUI();startSlideSpeech()}catch(e){$("#lessonStatus").textContent=e.message;toast(e.message)}finally{state.busy=false;$("#startLesson").disabled=false}}
+async function startLesson(){
+ if(state.busy)return;if(!state.current?.sources?.length){toast("ارفع ملفاً أولاً حتى أشرحه");return}
+ stopLesson();state.busy=true;$("#startLesson").disabled=true;
+ try{
+  if(!lessonSlides.length)lessonSlides=state.current.lessonSlides?.length?state.current.lessonSlides:buildQuickAnalysis(state.current).slides;
+  if(!lessonSlides.length)throw Error("لم أستطع تكوين أجزاء للشرح من نص الملف.");
+  state.current.lessonSlides=lessonSlides;state.current.lessonTitle=state.current.lessonTitle||"شرح "+state.current.name;await saveBook(state.current);
+  lessonIndex=0;lessonPreparedAudio=[];lessonActive=true;lessonPaused=false;lessonVoice=selectArabicVoice();
+  $("#lessonStatus").textContent="الشرح جاهز — يبدأ الصوت ويتحرك التحديد على السبورة.";
+  updateLessonUI();startSlideSpeech();
+ }catch(e){$("#lessonStatus").textContent=e.message;toast(e.message)}
+ finally{state.busy=false;$("#startLesson").disabled=false}
+}
 function moveLesson(step){if(!lessonSlides.length)return;stopCurrentAudio();if("speechSynthesis"in window)window.speechSynthesis.cancel();lessonIndex=Math.max(0,Math.min(lessonSlides.length-1,lessonIndex+step));lessonActive=true;lessonPaused=false;startSlideSpeech()}
 function startVoiceInput(target,autoSend=false,button=null){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("الإملاء الصوتي غير مدعوم في هذا المتصفح. استخدم الكتابة.");return}if(recognition){try{recognition.stop()}catch{}recognition=null}recognition=new SR();recognition.lang="ar-IQ";recognition.interimResults=false;recognition.maxAlternatives=1;if(button)button.classList.add("listening");recognition.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||"";target.value=t;if(autoSend&&t.trim())sendQuestion(t)};recognition.onerror=e=>toast(e.error==="not-allowed"?"اسمح للمتصفح باستخدام الميكروفون.":"تعذر التقاط الصوت: "+e.error);recognition.onend=()=>{if(button)button.classList.remove("listening");recognition=null};try{recognition.start()}catch{if(button)button.classList.remove("listening");toast("تعذر تشغيل الميكروفون")}}
 $("#startLesson").onclick=startLesson;$("#lessonPause").onclick=()=>{if(!lessonActive)return;if(lessonPaused){if(currentAudio)currentAudio.play().catch(()=>{});else if("speechSynthesis"in window)speechSynthesis.resume();lessonPaused=false}else{if(currentAudio)currentAudio.pause();else if("speechSynthesis"in window)speechSynthesis.pause();lessonPaused=true}updateLessonUI()};$("#lessonStop").onclick=()=>{stopLesson();$("#lessonStatus").textContent="تم إيقاف الشرح."};$("#lessonNext").onclick=()=>moveLesson(1);$("#lessonPrev").onclick=()=>moveLesson(-1);
@@ -444,7 +538,7 @@ $("#chatlog").addEventListener("click",e=>{const btn=e.target.closest("[data-spe
 
 $$("[data-tab]").forEach(x=>x.onclick=()=>showTab(x.dataset.tab));$$("[data-mode]").forEach(x=>x.onclick=()=>studio(x.dataset.mode));$$("[data-prompt]").forEach(x=>x.onclick=()=>sendQuestion(x.dataset.prompt));
 $("#sendBtn").onclick=()=>sendQuestion($("#question").value);$("#question").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendQuestion($("#question").value)}};
-$("#sourceFiles").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
+$("#pickFiles").onclick=()=>$("#sourceFiles").click();$("#sourceFiles").onchange=e=>{const files=[...e.target.files];e.target.value="";addFiles(files)};
 $("#newBook").onclick=$("#newBook2").onclick=askCreate;$("#quickCreate").onclick=askCreate;$("#quickLibrary").onclick=()=>showView("library");$("#quickSettings").onclick=()=>showView("settings");$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
 $$("[data-view]").forEach(x=>x.onclick=()=>showView(x.dataset.view));$("#renameBook").onclick=async()=>{const n=prompt("اسم الدفتر الجديد",state.current.name);if(n?.trim()){state.current.name=n.trim();$("#bookTitle").textContent=state.current.name;$("#crumb").textContent="دفاتري / "+state.current.name;await saveBook(state.current);renderHome()}};
 $("#notes").oninput=()=>{if(!state.current)return;state.current.notes=$("#notes").value;clearTimeout($("#notes").timer);$("#notesStatus").textContent="جارٍ الحفظ...";$("#notes").timer=setTimeout(()=>saveBook(state.current).then(()=>$("#notesStatus").textContent="تم الحفظ تلقائياً"),400)};
