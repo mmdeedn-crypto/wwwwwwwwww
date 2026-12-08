@@ -7,6 +7,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1020"><title>مِداد AI — مساحة المعرفة الذكية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--surface:#111a2d;--surface2:#17233a;--surface3:#1d2b45;--line:#283854;--text:#eef3ff;--muted:#9aa9c2;--accent:#9c8cff;--accent2:#54d7c1;--danger:#ff7f91;--shadow:0 18px 50px #02061166}
@@ -439,8 +440,60 @@ body[data-theme] .eyebrow{color:var(--accent2)!important}
 .lesson-source-card img{max-height:250px;width:100%;object-fit:contain;background:#fff}
 .teacher-narration{font-size:16px;line-height:2.05;white-space:pre-wrap}
 @media(max-width:760px){.lesson-source-card{grid-template-columns:1fr}.lesson-source-card img{max-height:220px}}
+
+/* StudyPolar-inspired responsive sign-in experience */
+.auth-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 18% 18%,#7657ff35,transparent 38%),radial-gradient(ellipse at 88% 82%,#21c8c533,transparent 36%),linear-gradient(135deg,#070b18,#10172c 58%,#090e1d);overflow:auto}
+.auth-gate[hidden]{display:none}
+.auth-shell{width:min(100%,1040px);min-height:590px;display:grid;grid-template-columns:1.08fr .92fr;border:1px solid #ffffff20;border-radius:30px;overflow:hidden;background:#101a2bd9;box-shadow:0 30px 100px #0009;backdrop-filter:blur(24px);animation:authIn .55s cubic-bezier(.2,.8,.2,1) both}
+.auth-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:38px;background:radial-gradient(circle at 50% 44%,#705cff55,transparent 34%),linear-gradient(145deg,#172b50,#11152c 58%,#21184a);overflow:hidden}
+.auth-art:before,.auth-art:after{content:"";position:absolute;border:1px solid #8e8aff45;border-radius:50%;width:390px;height:390px;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 65px #7b6dff22,inset 0 0 55px #5d6dff18}
+.auth-art:after{width:290px;height:290px;animation:authOrbit 18s linear infinite}
+.auth-brand{position:relative;z-index:1;display:flex;align-items:center;gap:12px}.auth-brandmark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#a998ff,#42d6ce);color:#10172a;font-size:25px;font-weight:900;box-shadow:0 8px 30px #7e72ff55}
+.auth-brand b{display:block;font-size:21px}.auth-brand small{color:#b4c4e2}
+.auth-art-copy{position:relative;z-index:1;margin:auto 0;text-align:center}.auth-orb{width:190px;height:190px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#a5f5ff,#6875ff 36%,#332b80 72%,#111b36);border:1px solid #b9caff88;box-shadow:0 0 45px #655cff77, inset 0 0 35px #d3e9ff55;font-size:76px;animation:authFloat 5s ease-in-out infinite}
+.auth-art-copy h2{font-size:clamp(26px,3vw,38px);margin:0 0 12px}.auth-art-copy p{color:#b6c4df;line-height:1.9;max-width:390px;margin:auto}
+.auth-art-foot{position:relative;z-index:1;color:#91a4c8;font-size:12px}
+.auth-form-side{padding:clamp(28px,5vw,58px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#101a2b,#11162a)}
+.auth-kicker{color:#77dfd3;font-size:12px;font-weight:700;letter-spacing:1.4px}.auth-form-side h1{font-size:32px;margin:10px 0}.auth-sub{color:#9eacc7;line-height:1.9;margin:0 0 28px}
+.google-signin{width:100%;min-height:54px;border-radius:14px;border:1px solid #53617d;background:#f8fafc;color:#172033;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;transition:transform .2s,box-shadow .2s,border-color .2s}
+.google-signin:hover{transform:translateY(-2px);box-shadow:0 12px 30px #0005;border-color:#fff}.google-signin:disabled{opacity:.6;cursor:wait}
+.google-mark{width:21px;height:21px;display:block}.auth-divider{display:flex;align-items:center;gap:12px;color:#71819f;font-size:11px;margin:22px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#2a3854;flex:1}
+.auth-benefits{display:grid;gap:12px;margin:22px 0 0}.auth-benefit{display:flex;gap:11px;align-items:center;color:#c1cce0;font-size:13px}.auth-check{width:27px;height:27px;border-radius:9px;background:#55d9c51a;color:#70e2d2;display:grid;place-items:center;flex:0 0 auto}
+.auth-note{font-size:11px;color:#8190aa;line-height:1.8;margin-top:24px}.auth-error{display:none;margin-top:14px;padding:11px 13px;border:1px solid #ff718455;background:#ff718414;border-radius:11px;color:#ffb3c0;font-size:12px;line-height:1.7}
+.auth-user{display:none;align-items:center;gap:8px;color:#c9d5ea;font-size:12px}.auth-user button{border:1px solid #34445f;background:#142039;border-radius:9px;padding:7px 10px}
+@keyframes authIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes authFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes authOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:760px){.auth-shell{grid-template-columns:1fr;min-height:unset;max-width:470px}.auth-art{min-height:230px;padding:22px}.auth-art-copy{margin:18px 0 0}.auth-orb{width:86px;height:86px;font-size:37px;margin-bottom:12px}.auth-art-copy h2{font-size:21px}.auth-art-copy p,.auth-art-foot{display:none}.auth-art:before{width:240px;height:240px}.auth-art:after{width:180px;height:180px}.auth-form-side{padding:26px}.auth-form-side h1{font-size:26px}}
+
 </style></head>
 <body>
+
+<div class="auth-gate" id="midadAuthGate">
+ <div class="auth-shell">
+  <section class="auth-art">
+   <div class="auth-brand"><span class="auth-brandmark">م</span><div><b>مِداد AI</b><small>مساحة المعرفة الذكية</small></div></div>
+   <div class="auth-art-copy"><div class="auth-orb" aria-hidden="true">✦</div><h2>تعلّم بفهم أعمق</h2><p>مساحتك للدراسة، شرح الدروس، وتنظيم مصادر المعرفة مع مساعدك الذكي.</p></div>
+   <div class="auth-art-foot">MIDAD AI · SMART LEARNING</div>
+  </section>
+  <section class="auth-form-side">
+   <span class="auth-kicker">مرحباً بك من جديد</span><h1>ابدأ رحلتك التعليمية</h1>
+   <p class="auth-sub">سجّل دخولك بحساب Google للوصول إلى مساحة مِداد التعليمية.</p>
+   <button class="google-signin" id="midadGoogleSignIn" type="button">
+    <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#4A90E2" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12Z"/></svg>
+    المتابعة باستخدام Google
+   </button>
+   <div class="auth-error" id="midadAuthError" role="alert"></div>
+   <div class="auth-divider">تجربة تعليمية متكاملة</div>
+   <div class="auth-benefits">
+    <div class="auth-benefit"><span class="auth-check">✓</span>ملفاتك ودروسك في مساحة واحدة</div>
+    <div class="auth-benefit"><span class="auth-check">✓</span>شرح تفاعلي وسبورة تعليمية</div>
+    <div class="auth-benefit"><span class="auth-check">✓</span>مساعد نصي وصوتي حسب دعم جهازك</div>
+   </div>
+   <p class="auth-note">بتسجيل الدخول، تتم المصادقة عبر Google وSupabase. ملاحظة: مزامنة المواد والملفات بين الأجهزة تحتاج إعداد قاعدة بيانات وسياسات تخزين منفصلة.</p>
+  </section>
+ </div>
+</div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandmark">ر</div><div><strong>مِداد AI</strong><small>مساحة المعرفة الذكية</small></div></div>
@@ -938,4 +991,37 @@ async function health(){$("#backendStatus").textContent="المدرّس المح
 $("#exportAll").onclick=async()=>{const data=JSON.stringify({format:"riwaq-backup-v1",books:state.books},null,2),blob=new Blob([data],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="riwaq-backup.json";a.click();URL.revokeObjectURL(a.href)};
 $("#importAll").onclick=()=>$("#backupFile").click();$("#backupFile").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.format!=="riwaq-backup-v1"||!Array.isArray(d.books))throw Error("ملف النسخة الاحتياطية غير صحيح");for(const b of d.books)await saveBook(b);state.books=await getBooks();renderHome();toast("تم استيراد النسخة الاحتياطية")}catch(err){toast(err.message)}e.target.value=""};
 (async()=>{try{state.db=await openDB();state.books=await getBooks();renderHome();renderThemePicker();health()}catch(e){toast("تعذر فتح التخزين المحلي: "+e.message)}})();
-</script></body></html>
+</script>
+
+<script>
+(function(){
+ const SUPABASE_URL="https://kykmaqocfvulcaukueim.supabase.co";
+ const SUPABASE_KEY="sb_publishable_oxg5CCZHTJaI8p9jc9iBdA_04m6vwVp";
+ const gate=document.getElementById("midadAuthGate"),btn=document.getElementById("midadGoogleSignIn"),err=document.getElementById("midadAuthError");
+ const showError=m=>{if(err){err.textContent=m;err.style.display="block"}};
+ const reveal=async user=>{
+  if(gate)gate.hidden=true;
+  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email||"حسابك";
+  const host=document.querySelector(".top-actions");
+  if(host&&!document.getElementById("midadAuthUser")){
+   const wrap=document.createElement("span");wrap.className="auth-user";wrap.id="midadAuthUser";wrap.style.display="flex";
+   const label=document.createElement("span");label.textContent=name;label.style.maxWidth="150px";label.style.overflow="hidden";label.style.textOverflow="ellipsis";
+   const out=document.createElement("button");out.type="button";out.textContent="خروج";out.onclick=async()=>{if(window.__midadSupabase){await window.__midadSupabase.auth.signOut();location.reload()}};
+   wrap.append(label,out);host.append(wrap);
+  }
+ };
+ if(!window.supabase?.createClient){showError("تعذر تحميل خدمة تسجيل الدخول. حدّث الصفحة وتأكد من اتصال الإنترنت.");return}
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ window.__midadSupabase=client;
+ client.auth.getSession().then(({data,error})=>{if(error)showError(error.message);if(data?.session)reveal(data.session.user)}).catch(e=>showError("تعذر التحقق من الجلسة: "+e.message));
+ client.auth.onAuthStateChange((event,session)=>{if(session?.user)reveal(session.user)});
+ btn?.addEventListener("click",async()=>{
+  btn.disabled=true;btn.textContent="جارٍ تحويلك إلى Google…";if(err)err.style.display="none";
+  try{
+   const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
+   if(error)throw error;
+  }catch(e){showError("تعذر تسجيل الدخول: "+(e.message||"تحقق من تفعيل Google Provider وإعداد OAuth في Supabase."));btn.disabled=false;btn.innerHTML='<svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#4A90E2" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12Z"/></svg>المتابعة باستخدام Google'}
+ });
+})();
+</script>
+</body></html>
