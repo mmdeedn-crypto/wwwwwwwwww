@@ -49,6 +49,7 @@ try{
 });
 assert.equal(await page.locator("#notebooks .notebook-card").count(),1,"new material card should render as a real interactive card");
 assert.equal(await page.locator("#themeGrid .theme-swatch").count(),12,"all 12 selectable themes should render");
+await page.locator('[data-view="settings"]').first().click();
 const themeBefore=await page.locator("html").evaluate(e=>getComputedStyle(e).getPropertyValue("--accent").trim());
 await page.locator('.theme-swatch[data-theme="sunset"]').click();
 const themeAfter=await page.locator("html").evaluate(e=>getComputedStyle(e).getPropertyValue("--accent").trim());
