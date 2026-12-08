@@ -396,9 +396,9 @@ function reconstructPdfText(items){
  }).join("\n");
 }
 function pdfTextLooksCorrupt(value){
- const words=String(value||"").split(/\\s+/).filter(Boolean);
+ const words=String(value||"").trim().split(" ").filter(Boolean);
  if(words.length<12)return false;
- const single=words.filter(w=>/^[\\u0621-\\u064A]$/.test(w)).length;
+ const single=words.filter(w=>w.length===1&&w.charCodeAt(0)>=0x0621&&w.charCodeAt(0)<=0x064A).length;
  return single/words.length>.14;
 }
 async function extractPDF(file){
@@ -465,7 +465,7 @@ async function addFiles(files){
     let pages=[];const ext=file.name.toLowerCase().split(".").pop();
     label.textContent="جارٍ فتح "+file.name+" ("+fmtBytes(file.size)+")";bar.style.width="3%";
     if(file.type==="application/pdf"||ext==="pdf")pages=await extractPDF(file);
-    else if(["txt","md"].includes(ext)){const value=await file.text(),chunks=value.match(/[\\s\\S]{1,5000}/g)||[];pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text);bar.style.width="90%"}
+    else if(["txt","md"].includes(ext)){const value=await file.text(),chunks=[];for(let i=0;i<value.length;i+=5000)chunks.push(value.slice(i,i+5000));pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text);bar.style.width="90%"}
     else throw Error("الصيغة غير مدعومة. استخدم PDF أو TXT أو Markdown.");
     if(!pages.some(p=>p.text?.trim()))throw Error("لم أستخرج نصاً من الملف. إذا كان PDF مصوراً فعّل OCR ثم أعد رفعه.");
     book.sources.push({id:uid(),name:file.name,size:file.size,type:ext,pages,created:Date.now()});book.updated=Date.now();await saveBook(book);added++;
