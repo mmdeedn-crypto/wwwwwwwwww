@@ -50,6 +50,9 @@ try{
  const [chooser]=await Promise.all([page.waitForEvent("filechooser"),page.locator('label[for="sourceFiles"]').click()]);
  await chooser.setFiles({name:"riwaq-test.pdf",mimeType:"application/pdf",buffer:pdf});
  await page.locator("#sourceList .source-item").waitFor({timeout:30000});
+ const extracted=await page.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open("riwaq-ai-v2",1);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const q=r.result.transaction("books","readonly").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result.find(x=>x.name==="اختبار رواق").sources[0].pages.map(p=>p.text).join(" "));q.onerror=()=>reject(q.error)}}));
+ assert.ok(extracted.includes("اختبار عربي"),"Arabic PDF text should be reconstructed in logical order: "+extracted);
+ assert.ok(extracted.includes("English PDF content"),"English PDF text should remain readable: "+extracted);
  await page.locator('[data-tab="board"]').click();
  const white=await page.locator("#boardCanvas").evaluate(c=>Array.from(c.getContext("2d").getImageData(5,5,1,1).data));
  assert.deepEqual(white,[255,255,255,255],"whiteboard should be white");

@@ -139,11 +139,57 @@ function askCreate(){$("#createModal").classList.add("open");$("#newName").focus
 async function deleteSource(id){const b=state.current;if(!confirm("تحذف هذا المصدر من الدفتر؟"))return;b.sources=b.sources.filter(s=>s.id!==id);b.updated=Date.now();await saveBook(b);renderSources();renderHome();toast("تم حذف المصدر")}
 function normalizePdfText(value){return String(value??"").normalize("NFKC").replace(/[\u0000-\u001F\u007F]/g," ").replace(/\s+/g," ").trim()}
 function pdfTextNeedsOCR(value){const text=String(value||"");const privateUse=(text.match(/[\uE000-\uF8FF]/g)||[]).length;const replacement=(text.match(/�/g)||[]).length;return text.trim().length<24||privateUse>0||replacement>Math.max(1,text.length*.015)}
-async function extractPDF(file){const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pages=[];let worker=null;for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),items=await page.getTextContent(),raw=items.items.map(x=>x.str).join(" "),text=normalizePdfText(raw);let value=text;if(pdfTextNeedsOCR(text)&&$("#ocrToggle").checked){try{if(!window.Tesseract)await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js";sc.onload=res;sc.onerror=rej;document.head.append(sc)});if(!worker)worker=await Tesseract.createWorker("ara+eng");const vp=page.getViewport({scale:1.65}),canvas=document.createElement("canvas");canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;const ocr=normalizePdfText((await worker.recognize(canvas)).data.text);if(ocr.length>value.length)value=ocr}catch(e){console.warn("OCR skipped on page "+n,e)}}pages.push({number:n,text:value});$("#uploadBar").style.width=(n/pdf.numPages*100)+"%";$("#uploadLabel").textContent="قراءة الصفحة "+n+" من "+pdf.numPages;await new Promise(r=>setTimeout(r,0))}if(worker)await worker.terminate();return pages}
+function reconstructPdfText(items){
+ const rows=[];
+ for(const item of items||[]){
+  if(!item.str)continue;
+  const x=Number(item.transform?.[4]??0),y=Number(item.transform?.[5]??0);
+  let row=rows.find(r=>Math.abs(r.y-y)<2.5);
+  if(!row){row={y,items:[]};rows.push(row)}
+  row.items.push({str:item.str,x});
+ }
+ rows.sort((a,b)=>b.y-a.y);
+ return rows.map(row=>{
+  const visual=row.items.sort((a,b)=>a.x-b.x),runs=[];
+  const isArabic=s=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(s);
+  const isLatin=s=>/[A-Za-z0-9]/.test(s);
+  for(let i=0;i<visual.length;i++){
+   const item=visual[i],trim=item.str.trim();
+   if(!trim){
+    const next=visual.slice(i+1).find(x=>x.str.trim());
+    const prev=runs[runs.length-1];
+    if(prev&&next&&((isArabic(next.str)?"rtl":isLatin(next.str)?"ltr":prev.dir)===prev.dir))prev.items.push(item);
+    continue;
+   }
+   const dir=isArabic(item.str)?"rtl":isLatin(item.str)?"ltr":(runs[runs.length-1]?.dir||"rtl");
+   let run=runs[runs.length-1];if(!run||run.dir!==dir){run={dir,items:[]};runs.push(run)}run.items.push(item);
+  }
+  const rtlCount=runs.filter(r=>r.dir==="rtl").reduce((n,r)=>n+r.items.length,0),ltrCount=runs.filter(r=>r.dir==="ltr").reduce((n,r)=>n+r.items.length,0);
+  if(rtlCount>=ltrCount)runs.reverse();
+  return runs.map(run=>run.items.sort((a,b)=>run.dir==="rtl"?b.x-a.x:a.x-b.x).map(x=>x.str).join("")).join(" ");
+ }).join("\n");
+}
+async function extractPDF(file){
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pages=[];let worker=null;
+ for(let n=1;n<=pdf.numPages;n++){
+  const page=await pdf.getPage(n),items=await page.getTextContent(),text=normalizePdfText(reconstructPdfText(items.items));let value=text;
+  if(pdfTextNeedsOCR(text)&&$("#ocrToggle").checked){
+   try{
+    if(!window.Tesseract)await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js";sc.onload=res;sc.onerror=rej;document.head.append(sc)});
+    if(!worker)worker=await Tesseract.createWorker("ara+eng");
+    const vp=page.getViewport({scale:1.65}),canvas=document.createElement("canvas");canvas.width=vp.width;canvas.height=vp.height;
+    await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
+    const ocr=normalizePdfText((await worker.recognize(canvas)).data.text);if(ocr.length>value.length)value=ocr;
+   }catch(e){console.warn("OCR skipped on page "+n,e)}
+  }
+  pages.push({number:n,text:value});$("#uploadBar").style.width=(n/pdf.numPages*100)+"%";$("#uploadLabel").textContent="قراءة الصفحة "+n+" من "+pdf.numPages;await new Promise(r=>setTimeout(r,0));
+ }
+ if(worker)await worker.terminate();return pages;
+}
 async function addFiles(files){const b=state.current;if(!b||state.busy)return;state.busy=true;$("#uploadProgress").style.display="block";for(const file of files){try{if(file.size>45*1024*1024)throw Error("حجم الملف أكبر من 45MB");let pages=[];const ext=file.name.toLowerCase().split(".").pop();if(file.type==="application/pdf"||ext==="pdf")pages=await extractPDF(file);else if(["txt","md"].includes(ext)){const text=await file.text();const chunks=text.match(/[\s\S]{1,5000}/g)||[];pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text)}else throw Error("نوع الملف غير مدعوم حالياً");if(!pages.some(p=>p.text.length>0))throw Error("لم يتم استخراج نص. إذا كان PDF مصوراً فعّل OCR وحاول مجدداً.");b.sources.push({id:uid(),name:file.name,size:file.size,type:ext,pages,created:Date.now()});b.updated=Date.now();await saveBook(b);renderSources();renderHome();toast("تمت إضافة "+file.name)}catch(e){toast(file.name+": "+e.message)}}$("#uploadProgress").style.display="none";state.busy=false}
 function tokenize(s){return String(s).toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا").split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1)}
 function retrieve(query){const terms=tokenize(query),out=[];state.current.sources.forEach(src=>src.pages.forEach(p=>{if(!p.text)return;const words=tokenize(p.text),freq={};words.forEach(w=>freq[w]=(freq[w]||0)+1);let score=0;terms.forEach(t=>{if(freq[t])score+=1+Math.log(freq[t])});if(score>0)out.push({source:src.name,page:p.number,text:p.text,score})}));out.sort((a,b)=>b.score-a.score);if(!out.length){state.current.sources.forEach(src=>src.pages.forEach(p=>{if(p.text)out.push({source:src.name,page:p.number,text:p.text,score:0})}))}return out.slice(0,8)}
-function splitPassages(hits){const result=[];hits.forEach(hit=>{const t=hit.text;for(let i=0;i<t.length;i+=1800)result.push({source:hit.source,page:hit.page,text:t.slice(i,i+1800),score:hit.score})});return result.sort((a,b)=>b.score-a.score).slice(0,8)}
+function splitPassages(hits){const result=[];hits.forEach(hit=>{const t=hit.text;for(let i=0;i<t.length;i+=850)result.push({source:hit.source,page:hit.page,text:t.slice(i,i+850),score:hit.score})});return result.sort((a,b)=>b.score-a.score).slice(0,6)}
 function localStudyResult(mode,question,passages){
  const all=passages.map(p=>({source:p.source,page:p.page,text:p.text}));
  const sentences=all.flatMap(p=>p.text.split(/[.!؟?؛\n]+/).map(s=>s.trim()).filter(s=>s.length>35).map(text=>({...p,text}))).concat(all.filter(p=>p.text.trim()).map(p=>({...p,text:p.text.trim().slice(0,500)}))).slice(0,30);
