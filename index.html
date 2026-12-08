@@ -432,6 +432,13 @@ body[data-theme] .eyebrow{color:var(--accent2)!important}
 @media(max-width:760px){.app{display:block;min-height:100dvh}.main{width:100%;min-width:0;padding:0 12px calc(30px + env(safe-area-inset-bottom))}.content{width:100%;max-width:100%;padding-top:14px}.topbar{position:sticky;top:0;z-index:4;padding:0 2px;background:color-mix(in srgb,var(--bg) 90%,transparent)!important;backdrop-filter:blur(16px)}.midad-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.65fr);gap:5px;min-height:205px;padding:18px 14px!important;border-radius:20px}.hero-copy{min-width:0}.hero-copy h1{font-size:clamp(24px,7vw,32px);line-height:1.25}.hero-copy h2{font-size:14px;line-height:1.7}.hero-copy p{font-size:12px;line-height:1.8}.hero-visual{min-width:0;min-height:155px}.hero-bot{transform:scale(.78)}.float-chip{transform:scale(.8)}.dashboard-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-card{min-height:215px}.dash-card header{padding:10px;font-size:12px}.dash-card-body{padding:9px;min-height:120px}.dash-action{font-size:12px;padding:9px 6px}.dashboard-bottom{grid-template-columns:1fr;gap:10px}.dash-stats .gridstats{grid-template-columns:repeat(3,minmax(0,1fr))}.home-theme-panel .theme-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.home-theme-panel .theme-swatch{min-height:54px}.notebooks{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.notebook-card{min-width:0}.workspace{grid-template-columns:minmax(0,1fr)!important}.workspace.visible{display:grid!important}.workside{grid-row:1}.workmain{grid-row:2}.board-frame{max-width:100%;overflow:hidden}.board-frame canvas{max-width:100%;height:auto}.teacher-actions{flex-wrap:wrap}.teacher-askbar{display:flex;flex-wrap:wrap}.teacher-askbar input{min-width:0;flex:1}.chatlog{max-height:52dvh}.theme-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:430px){.main{padding-left:9px;padding-right:9px}.midad-hero{grid-template-columns:minmax(0,1fr) 94px;min-height:188px;padding:14px 11px!important}.hero-visual{min-height:135px}.hero-bot{transform:scale(.64)}.subject-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-panels{gap:7px}.dash-card{min-height:200px}.notebooks{grid-template-columns:1fr 1fr}.dash-stats .gridstats{grid-template-columns:1fr 1fr}.dash-stats .stat:last-child{display:block}.home-theme-panel .theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-theme-panel .theme-swatch{min-height:48px}.teacher-head{align-items:flex-start;gap:8px}.teacher-actions button,.teacher-actions select{font-size:12px;padding:8px}.board-tools{flex-wrap:wrap}.board-tools label{font-size:11px}}
 @media(max-width:350px){.midad-hero{grid-template-columns:1fr}.hero-visual{display:none}.dashboard-panels{grid-template-columns:1fr}.notebooks{grid-template-columns:1fr}.home-theme-panel .theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Classroom layout repair */
+.lesson-source-card{grid-template-columns:minmax(0,1fr) 220px;align-items:center;background:#101e32;border-color:#2c405c}
+.lesson-source-copy h3{color:#f2f6ff}.lesson-source-copy p{color:#e4ecf8}
+.lesson-source-card img{max-height:250px;width:100%;object-fit:contain;background:#fff}
+.teacher-narration{font-size:16px;line-height:2.05;white-space:pre-wrap}
+@media(max-width:760px){.lesson-source-card{grid-template-columns:1fr}.lesson-source-card img{max-height:220px}}
 </style></head>
 <body>
 <div class="app">
@@ -608,12 +615,12 @@ function pdfTextLooksCorrupt(value){
  const bad=(text.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length;
  return (arabic.length>=10&&single/Math.max(1,arabic.length)>.18)||isolated>Math.max(12,text.length*.08)||bad>0;
 }
-async function extractPDF(file){
+async function extractPDF(file,forceOCR=false){
  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pages=[];let worker=null;
  for(let n=1;n<=pdf.numPages;n++){
   const page=await pdf.getPage(n),items=await page.getTextContent();
   let value=normalizePdfText(reconstructPdfText(items.items));
-  const needOCR=pdfTextNeedsOCR(value)||pdfTextLooksCorrupt(value);
+  const needOCR=forceOCR||pdfTextNeedsOCR(value)||pdfTextLooksCorrupt(value);
   if(needOCR){
    try{
     if(!window.Tesseract)await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js";sc.onload=res;sc.onerror=rej;document.head.append(sc)});
@@ -621,7 +628,7 @@ async function extractPDF(file){
     const vp=page.getViewport({scale:1.45}),oc=document.createElement("canvas");oc.width=vp.width;oc.height=vp.height;
     await page.render({canvasContext:oc.getContext("2d"),viewport:vp}).promise;
     const ocr=normalizePdfText((await worker.recognize(oc)).data.text);
-    if(ocr.length>value.length*.55)value=ocr;
+    if(ocr.length>8&&(forceOCR||(!pdfTextNeedsOCR(ocr)&&ocr.length>value.length*.55)))value=ocr;
     oc.width=oc.height=1;
    }catch(e){console.warn("Automatic OCR skipped on page "+n,e)}
   }
@@ -671,7 +678,7 @@ async function addFiles(files){
     if(file.size>45*1024*1024)throw Error("حجم الملف أكبر من 45MB");
     let pages=[];const ext=file.name.toLowerCase().split(".").pop();
     label.textContent="جارٍ فتح "+file.name+" ("+fmtBytes(file.size)+")";bar.style.width="3%";
-    if(file.type==="application/pdf"||ext==="pdf")pages=await extractPDF(file);
+    if(file.type==="application/pdf"||ext==="pdf")pages=await extractPDF(file,$("#ocrToggle")?.checked===true);
     else if(["txt","md"].includes(ext)){const value=await file.text(),chunks=[];for(let i=0;i<value.length;i+=5000)chunks.push(value.slice(i,i+5000));pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text);bar.style.width="90%"}
     else throw Error("الصيغة غير مدعومة. استخدم PDF أو TXT أو Markdown.");
     if(!pages.some(p=>p.text?.trim()))throw Error("لم أستخرج نصاً من الملف. إذا كان PDF مصوراً فعّل OCR ثم أعد رفعه.");
@@ -796,27 +803,18 @@ function playBrowserSpeechChunk(text,active,run){return new Promise((resolve,rej
 
 function parseModelJSON(v){const t=String(v||"").trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim(),a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw Error("لم يرجع المدرس خطة شرح منظمة.");return JSON.parse(t.slice(a,b+1))}
 function lessonPoints(s){if(Array.isArray(s.board)&&s.board.length)return s.board;const parts=String(s.narration||"").split(/(?<=[.!؟?؛])\s+/).map(x=>x.trim()).filter(Boolean);return parts.length?parts.slice(0,6):[String(s.narration||s.title||"")]}
-function drawTeacherBoard(active=-1){updateLessonUI();const c=$("#teacherCanvas");if(!c)return;const x=c.getContext("2d"),s=lessonSlides[lessonIndex];x.clearRect(0,0,c.width,c.height);if(!s)return;x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#6d62b8";x.font="600 25px 'IBM Plex Sans Arabic',Tahoma";x.textAlign="right";x.direction="rtl";x.fillText("مِداد AI • شرح تفاعلي",1320,64);x.fillStyle="#17233a";x.font="bold 48px 'IBM Plex Sans Arabic',Tahoma";x.fillText(String(s.title||"شرح الدرس").slice(0,48),1320,145);x.strokeStyle="#e2e8f0";x.lineWidth=2;x.beginPath();x.moveTo(80,178);x.lineTo(1320,178);x.stroke();let y=260;lessonPoints(s).slice(0,6).forEach((p,i)=>{if(i===active){x.fillStyle="#e9e6ff";x.beginPath();x.roundRect(105,y-52,1210,76,18);x.fill()}x.fillStyle=i===active?"#4938a5":"#273750";x.font=(i===active?"bold ":"600 ")+"34px 'IBM Plex Sans Arabic',Tahoma";x.textAlign="right";x.direction="rtl";const lines=[];for(let j=0;j<String(p).length;j+=54)lines.push(String(p).slice(j,j+54));lines.slice(0,2).forEach((line,n)=>x.fillText((i+1)+". "+line,1260,y+n*42));y+=Math.max(94,lines.slice(0,2).length*46+30)});if(s.refs?.length){x.fillStyle="#64748b";x.font="20px 'IBM Plex Sans Arabic',Tahoma";x.textAlign="right";x.direction="rtl";x.fillText("المصادر: "+s.refs.join("  •  "),1320,730)}x.fillStyle="#8390a6";x.font="22px Tahoma";x.textAlign="left";x.direction="ltr";x.fillText((lessonIndex+1)+" / "+lessonSlides.length,80,770)}
+function drawTeacherBoard(active=-1){
+ updateLessonUI();const c=$("#teacherCanvas");if(!c)return;const x=c.getContext("2d"),s=lessonSlides[lessonIndex];x.clearRect(0,0,c.width,c.height);if(!s)return;
+ x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#6d62b8";x.font="600 25px 'IBM Plex Sans Arabic',Tahoma";x.textAlign="right";x.direction="rtl";x.fillText("مِداد AI • شرح من الملف",1320,58);
+ x.fillStyle="#17233a";x.font="bold 43px 'IBM Plex Sans Arabic',Tahoma";x.fillText(String(s.title||"شرح الدرس").slice(0,48),1320,128);x.strokeStyle="#e2e8f0";x.lineWidth=2;x.beginPath();x.moveTo(80,158);x.lineTo(1320,158);x.stroke();
+ const points=lessonPoints(s).slice(0,5);let y=218;points.forEach((p,i)=>{const raw=String(p||"").replace(/\s+/g," ").trim();if(!raw)return;x.font=(i===active?"bold ":"600 ")+"31px 'IBM Plex Sans Arabic',Tahoma";x.direction="rtl";x.textAlign="right";const words=raw.split(/\s+/),lines=[];let line="";for(const word of words){const test=line?line+" "+word:word;if(x.measureText(test).width>1120&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);const shown=lines.slice(0,3),height=shown.length*43+28;if(i===active){x.fillStyle="#eeeaff";x.beginPath();x.roundRect(92,y-34,1220,height,16);x.fill()}x.fillStyle=i===active?"#4938a5":"#273750";shown.forEach((ln,n)=>x.fillText(ln,1260,y+n*43));y+=height+18});
+ x.fillStyle="#64748b";x.font="20px 'IBM Plex Sans Arabic',Tahoma";x.textAlign="right";x.direction="rtl";x.fillText((s.source||"المصدر")+(s.page?" · الصفحة "+s.page:""),1320,770);x.fillStyle="#8390a6";x.font="22px Tahoma";x.textAlign="left";x.direction="ltr";x.fillText((lessonIndex+1)+" / "+lessonSlides.length,80,770);
+}
 function updateLessonUI(){const n=lessonSlides.length,s=lessonSlides[lessonIndex];$("#lessonCount").textContent=n?(lessonIndex+1)+" / "+n:"0 / 0";$("#lessonProgress").style.width=n?((lessonIndex+1)/n*100)+"%":"0%";$("#lessonPrev").disabled=!n||lessonIndex===0;$("#lessonNext").disabled=!n||lessonIndex>=n-1;$("#lessonPause").disabled=!lessonActive||!lessonSpeakingReady;$("#lessonStop").disabled=!lessonActive;$("#lessonPause").textContent=lessonPaused?"استئناف":"إيقاف مؤقت";if(s){$("#lessonNarration").textContent=s.narration||s.title;$("#lessonSourceTitle").textContent=s.title||"شرح الصفحة";$("#lessonSourceText").textContent=s.narration||s.title||"";$("#lessonSourceRef").textContent=(s.source||"")+((s.page)?" · الصفحة "+s.page:"");const img=$("#lessonPageImage");if(s.preview){img.src=s.preview;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("#lessonStatus").textContent="الشريحة "+(lessonIndex+1)+": "+s.title}}
 let answerSpeechActive=false;
 function stopAnswerAudio(){if(answerAudio){try{answerAudio.pause();answerAudio.currentTime=0}catch{}answerAudio=null}if(answerAudioUrl){URL.revokeObjectURL(answerAudioUrl);answerAudioUrl=null}if(answerSpeechActive&&"speechSynthesis"in window){window.speechSynthesis.cancel();answerSpeechActive=false}}
 function stopLesson(clear=false){lessonRunId++;lessonSpeakingReady=false;stopCurrentAudio();stopAnswerAudio();if("speechSynthesis"in window)window.speechSynthesis.cancel();lessonActive=false;lessonPaused=false;lessonChunks=[];lessonChunkIndex=0;lessonPreparedAudio=[];$("#lessonPause").disabled=true;$("#lessonStop").disabled=true;$("#lessonPause").textContent="إيقاف مؤقت";if(clear){lessonSlides=[];lessonIndex=0;$("#teacherCanvas").getContext("2d").clearRect(0,0,1400,820)}}
-function splitSpeech(t){
- const raw=String(t||"").replace(/\s+/g," ").trim();
- if(!raw)return [];
- const sentences=raw.split(/(?<=[.!؟?؛:])\s+/).filter(Boolean),out=[];
- for(const sentence of sentences){
-  let rest=sentence;
-  while(rest.length>145){
-   let cut=rest.lastIndexOf(" ",145);
-   if(cut<75)cut=rest.indexOf(" ",145);
-   if(cut<1)break;
-   out.push(rest.slice(0,cut).trim());rest=rest.slice(cut+1).trim();
-  }
-  if(rest)out.push(rest);
- }
- return out;
-}
+function splitSpeech(t){const raw=String(t||"").replace(/\s+/g," ").trim();if(!raw)return [];const sentences=raw.split(/(?<=[.!؟?؛:])\s+/).filter(Boolean),out=[];for(const sentence of sentences){let rest=sentence;while(rest.length>220){let cut=rest.lastIndexOf(" ",220);if(cut<110)cut=rest.indexOf(" ",220);if(cut<1)break;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut+1).trim()}if(rest)out.push(rest)}return out}
 function selectArabicVoice(){const v=window.speechSynthesis?.getVoices?.()||[];return v.find(x=>/^ar-IQ/i.test(x.lang))||v.find(x=>/^ar-(SA|AE|EG)/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null}
 async function speakChunk(run=lessonRunId){
  if(run!==lessonRunId||!lessonActive||lessonPaused)return;
@@ -842,14 +840,21 @@ async function speakChunk(run=lessonRunId){
 function startSlideSpeech(){if(!lessonActive)return;lessonRunId++;lessonSpeakingReady=false;const run=lessonRunId;lessonChunks=splitSpeech(lessonSlides[lessonIndex].narration||lessonSlides[lessonIndex].title);lessonChunkIndex=0;updateLessonUI();drawTeacherBoard(-1);speakChunk(run)}
 async function startLesson(){
  window.__midadStartAttempt={busy:!!state.busy,hasBook:!!state.current,slides:lessonSlides.length};
- if(state.busy)return;window.__midadStartPassed=true;if(!state.current?.sources?.length){toast("ارفع ملفاً أولاً حتى أشرحه");return}
+ if(state.busy)return;window.__midadStartPassed=true;
+ if(!state.current?.sources?.length){toast("ارفع ملفاً أولاً حتى أشرحه");return}
  stopLesson();state.busy=true;$("#startLesson").disabled=true;
  try{
-  if(!lessonSlides.length)lessonSlides=state.current.lessonSlides?.length?state.current.lessonSlides:buildQuickAnalysis(state.current).slides;
-  if(!lessonSlides.length)throw Error("لم أستطع تكوين أجزاء للشرح من نص الملف.");
-  state.current.lessonSlides=lessonSlides;state.current.lessonTitle=state.current.lessonTitle||"شرح "+state.current.name;await saveBook(state.current);
+  $("#lessonStatus").textContent="أقرأ محتوى الملف وأبني درساً مترابطاً من صفحاته...";
+  let slides=[];
+  try{
+   const result=await callAI("teach"),plan=parseModelJSON(result.content);
+   slides=Array.isArray(plan.slides)?plan.slides.filter(x=>x&&String(x.narration||"").trim()):[];
+   slides=slides.map((x,i)=>({...x,title:String(x.title||("الجزء "+(i+1))).trim(),narration:String(x.narration||"").trim(),board:Array.isArray(x.board)?x.board.map(v=>String(v).trim()).filter(Boolean):[],refs:Array.isArray(x.sources)?x.sources:[],source:result.passages?.[0]?.source||state.current.sources[0].name,page:result.passages?.[0]?.page||1,preview:state.current.sources.flatMap(z=>z.pages||[]).find(p=>p.number===(result.passages?.[0]?.page||1))?.preview||""}));
+  }catch(aiError){console.warn("Lesson generation fallback",aiError);slides=buildQuickAnalysis(state.current).slides;$("#lessonStatus").textContent="تعذر توليد شرح ذكي؛ أستخدم نص الملف مباشرةً دون ادعاء أنه شرح مولّد."}
+  if(!slides.length)throw Error("لم أستطع تكوين درس من النص المستخرج. افحص جودة قراءة الملف أو أعد رفعه مع تفعيل OCR.");
+  lessonSlides=slides;state.current.lessonSlides=slides;state.current.lessonTitle="شرح "+state.current.name;await saveBook(state.current);
   lessonIndex=0;lessonPreparedAudio=[];lessonActive=true;lessonPaused=false;lessonVoice=selectArabicVoice();
-  $("#lessonStatus").textContent="الشرح جاهز — يبدأ الصوت ويتحرك التحديد على السبورة.";
+  $("#lessonStatus").textContent="تم تجهيز "+slides.length+" أجزاء من محتوى الملف. يبدأ الشرح المتزامن الآن.";
   updateLessonUI();startSlideSpeech();
  }catch(e){$("#lessonStatus").textContent=e.message;toast(e.message)}
  finally{state.busy=false;$("#startLesson").disabled=false}
