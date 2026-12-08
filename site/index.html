@@ -215,15 +215,22 @@ async function ensureLocalEngine(){
   localEnginePromise=(async()=>{
    const status=$("#localAiStatus")||$("#lessonStatus");
    if(navigator.gpu){
-    if(status)status.textContent="جارٍ تهيئة نموذج المدرّس على معالج الرسوميات...";
-    const adapter=await navigator.gpu.requestAdapter();
-    if(!adapter)throw Error("لم يتم العثور على معالج رسومي مناسب.");
-    const model=adapter.features?.has("shader-f16")?"Qwen2.5-0.5B-Instruct-q4f16_1-MLC":"Qwen2.5-0.5B-Instruct-q4f32_1-MLC";
-    const mod=await import("https://esm.run/@mlc-ai/web-llm");
-    localEngine=await mod.CreateMLCEngine(model,{initProgressCallback:p=>{if(status)status.textContent=p.text||"جارٍ تنزيل نموذج الذكاء الاصطناعي..." }});
-    localEngineModel=model;
-   }else{
-    if(status)status.textContent="WebGPU غير متاح؛ جارٍ تجهيز نسخة CPU/WASM الأبطأ...";
+    try{
+     if(status)status.textContent="جارٍ تهيئة نموذج المدرّس على معالج الرسوميات...";
+     const adapter=await navigator.gpu.requestAdapter();
+     if(!adapter)throw Error("لم يتم العثور على معالج رسومي مناسب.");
+     const model=adapter.features?.has("shader-f16")?"Qwen2.5-0.5B-Instruct-q4f16_1-MLC":"Qwen2.5-0.5B-Instruct-q4f32_1-MLC";
+     const mod=await import("https://esm.run/@mlc-ai/web-llm");
+     localEngine=await mod.CreateMLCEngine(model,{initProgressCallback:p=>{if(status)status.textContent=p.text||"جارٍ تنزيل نموذج الذكاء الاصطناعي..."}});
+     localEngineModel=model;
+    }catch(gpuError){
+     console.warn("WebGPU failed; switching to CPU/WASM",gpuError);
+     localEngine=null;
+     if(status)status.textContent="تعذر تشغيل WebGPU؛ أنتقل تلقائياً إلى نسخة CPU/WASM...";
+    }
+   }
+   if(!localEngine){
+    if(status)status.textContent="جارٍ تجهيز نسخة CPU/WASM؛ قد تكون أبطأ...";
     const mod=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4/+esm");
     const generator=await mod.pipeline("text-generation","onnx-community/Qwen2.5-0.5B-Instruct",{dtype:"q4",progress_callback:p=>{if(status&&p?.progress!=null)status.textContent="تحميل نموذج CPU: "+Math.round(p.progress)+"%"}});
     localEngine={chat:{completions:{create:async({messages,max_tokens,temperature})=>{
