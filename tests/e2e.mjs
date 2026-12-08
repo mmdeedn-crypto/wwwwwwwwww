@@ -64,7 +64,7 @@ try{
   return false;
  }),"lesson text should appear on the whiteboard");
  await page.locator("#lessonStop").click();
- await page.locator("#teacherAskInput").fill("اشرح النقطة الأولى");
+ await page.locator("#teacherAskInput").fill("ما معنى اختبار عربي لاستخراج النص من ملف PDF؟");
  await page.locator("#teacherAskSend").click();
  await page.locator("#chatlog .msg.ai").filter({hasText:"إجابة تجريبية"}).waitFor({timeout:10000});
  await page.locator("#chatlog .voice-read").last().click();await page.waitForFunction(()=>window.__audioPlayed===true,{timeout:10000});
