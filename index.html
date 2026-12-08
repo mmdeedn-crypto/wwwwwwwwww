@@ -233,6 +233,21 @@ body{background:linear-gradient(135deg,#f7f8fc 0%,#eef2f8 55%,#f7f8fb 100%)!impo
 .dashboard-bottom{display:grid;direction:ltr;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.dashboard-bottom>section{direction:rtl}.dash-stats .gridstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dash-stats .stat{border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--surface2));padding:14px;min-height:78px}.dash-stats .stat:nth-child(2){background:linear-gradient(135deg,#00a879,#064b53)}.dash-stats .stat:nth-child(3){background:linear-gradient(135deg,#f27b32,#9b3d27)}.home-theme-panel{margin:0}.home-theme-panel .theme-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.home-theme-panel .theme-swatch{min-height:49px;border-radius:12px}.materials-head{margin-top:22px}
 .notebooks{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.notebook-card{position:relative;overflow:hidden;padding:0;min-height:190px;display:flex;flex-direction:column}.book-open{width:100%;height:100%;text-align:right;background:transparent;border:0;padding:16px 16px 48px;color:inherit}.book-open h3{margin:12px 0 5px}.book-open p{color:var(--muted);font-size:12px;line-height:1.8}.book-open-hint{font-size:11px;color:var(--accent2);font-weight:800}.book-delete{position:absolute;bottom:10px;left:10px;border:1px solid #ff647b66;border-radius:9px;background:#a51d3a25;color:#ff8fa0;padding:6px 10px;font-size:11px;font-weight:800}.book-delete:hover{background:#bd2747;color:#fff}.notebook-card:hover{transform:translateY(-3px)}
 @media(max-width:1120px){.dashboard-panels{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.midad-hero{padding:20px;min-height:205px}.hero-copy{max-width:100%}.hero-visual{width:35%;position:absolute;left:0;opacity:.55;transform:scale(.72)}.midad-hero p{max-width:75%}.dashboard-bottom{grid-template-columns:1fr}.dashboard-panels{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-card{min-height:220px}.home-theme-panel .theme-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:480px){.subject-shortcuts{gap:8px}.subject-shortcut{padding:10px;grid-template-columns:32px 1fr 20px;min-height:80px}.subject-shortcut>span{font-size:24px}.subject-shortcut b{font-size:13px}.subject-shortcut small{font-size:9px}.dashboard-panels{grid-template-columns:1fr}.dash-card{min-height:205px}.dash-page-image{height:125px}.dash-stats .gridstats{grid-template-columns:1fr 1fr}.home-theme-panel .theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.midad-hero p{max-width:90%}}
+
+/* Runtime stability: themes, Arabic text shaping and small-screen containment */
+html,body{max-width:100%;overflow-x:hidden}
+.app,.main,.content,.workspace,.workmain,.workside,#boardTab,.board-teacher,.panel{min-width:0;max-width:100%}
+.workspace{grid-template-columns:minmax(0,1fr) minmax(250px,310px)}
+#boardTab{width:100%;overflow-x:hidden}
+.board-frame{width:100%;max-width:100%;overflow:hidden;position:relative;aspect-ratio:1400/820}
+.board-frame canvas{display:block;width:100%;height:auto;max-width:100%}
+#teacherCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.teacher-narration,.lesson-source-copy,.lesson-source-copy p,.msg,.result{direction:rtl;unicode-bidi:plaintext;text-align:right;overflow-wrap:anywhere;word-break:normal;line-height:1.95}
+.lesson-source-card img{max-width:100%;height:auto;object-fit:contain}
+#boardTab button,#boardTab select{max-width:100%;white-space:normal}
+.teacher-actions,.board-tools,.teacher-askbar{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.teacher-askbar input{flex:1 1 180px;min-width:0}
+@media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr)!important}.board-frame{aspect-ratio:1400/820}.teacher-actions button,.board-tools button{flex:1 1 105px}.teacher-askbar button{flex:0 0 auto}}
 </style></head>
 <body>
 <div class="app">
@@ -387,7 +402,7 @@ function reconstructPdfText(items){
   for(const item of row.items){
    if(previous){
     const gap=Math.abs(item.x-previous.x)-previous.width;
-    const threshold=Math.max(1.35,Math.max(item.fontSize,previous.fontSize)*.17);
+    const threshold=Math.max(2.8,Math.max(item.fontSize,previous.fontSize)*.38);
     if(gap>threshold&&!line.endsWith(" ")&&!item.str.startsWith(" "))line+=" ";
    }
    line+=item.str;previous=item;
@@ -681,7 +696,7 @@ const MIDAD_THEMES=[
  {id:"desert",name:"الصحراء",a:"#d97706",b:"#fbbf24",c:"#c084fc",bg:"#21180f"},
  {id:"mono",name:"ليلي",a:"#94a3b8",b:"#64748b",c:"#cbd5e1",bg:"#111827"}
 ];
-function applyMidadTheme(id,save=true){const t=MIDAD_THEMES.find(x=>x.id===id)||MIDAD_THEMES[0],r=document.documentElement;r.style.setProperty("--accent",t.a);r.style.setProperty("--accent2",t.b);r.style.setProperty("--bg",t.bg);r.style.setProperty("--surface",t.c);r.style.setProperty("--surface2",t.c);r.style.setProperty("--surface3",t.c);r.style.setProperty("--line",t.a+"55");r.style.setProperty("--shadow","0 18px 50px #02061166");document.body.dataset.theme=t.id;$("#themeCurrent").textContent=t.name;$$(".theme-swatch").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===t.id)));if(save)try{localStorage.setItem("midad-theme",t.id)}catch(e){}}
+function applyMidadTheme(id,save=true){const t=MIDAD_THEMES.find(x=>x.id===id)||MIDAD_THEMES[0],r=document.documentElement;r.style.setProperty("--accent",t.a,"important");r.style.setProperty("--accent2",t.b,"important");r.style.setProperty("--bg",t.bg,"important");r.style.setProperty("--surface",t.c,"important");r.style.setProperty("--surface2",t.c,"important");r.style.setProperty("--surface3",t.c,"important");r.style.setProperty("--line",t.a+"55","important");r.style.setProperty("--shadow","0 18px 50px #02061166","important");document.body.dataset.theme=t.id;$("#themeCurrent").textContent=t.name;$$(".theme-swatch").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===t.id)));if(save)try{localStorage.setItem("midad-theme",t.id)}catch(e){}}
 function renderThemePicker(){const g=$("#themeGrid");if(!g)return;g.innerHTML=MIDAD_THEMES.map(t=>'<button class="theme-swatch" type="button" data-theme="'+t.id+'" style="--sw1:'+t.a+';--sw2:'+t.b+';--sw3:'+t.c+'" aria-pressed="false" title="'+t.name+'"><span>'+t.name+'</span></button>').join("");$$(".theme-swatch").forEach(b=>b.onclick=()=>applyMidadTheme(b.dataset.theme));let saved="aurora";try{saved=localStorage.getItem("midad-theme")||"aurora"}catch(e){}applyMidadTheme(saved,false)}
 $("#newBook").onclick=$("#newBook2").onclick=askCreate;const quickCreate=$("#quickCreate"),quickLibrary=$("#quickLibrary"),quickSettings=$("#quickSettings");if(quickCreate)quickCreate.onclick=askCreate;if(quickLibrary)quickLibrary.onclick=()=>showView("library");if(quickSettings)quickSettings.onclick=()=>showView("settings");$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
 $$("[data-view]").forEach(x=>x.onclick=()=>showView(x.dataset.view));$("#renameBook").onclick=async()=>{const n=prompt("اسم المادة الجديد",state.current.name);if(n?.trim()){state.current.name=n.trim();$("#bookTitle").textContent=state.current.name;$("#crumb").textContent="موادي الدراسية / "+state.current.name;await saveBook(state.current);renderHome()}};
