@@ -206,6 +206,11 @@ body{background:linear-gradient(135deg,#f7f8fc 0%,#eef2f8 55%,#f7f8fb 100%)!impo
 #lessonNarration{white-space:pre-wrap}
 @media(max-width:760px){.source-add{min-height:104px!important}}
 
+
+.rights-mini{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:10px;line-height:1.9;color:#aebbd0}
+.rights-panel{border:1px solid #dfe5ef!important;background:#fff!important;color:#24324a!important}
+.rights-panel h3,.rights-panel p{color:inherit}
+
 </style></head>
 <body>
 <div class="app">
@@ -218,7 +223,7 @@ body{background:linear-gradient(135deg,#f7f8fc 0%,#eef2f8 55%,#f7f8fb 100%)!impo
   <button data-view="settings"><span class="ico">⚙</span>الإعدادات</button>
  </nav></div>
  <div><div class="navlabel">الأخيرة</div><div class="recent" id="recent"></div></div>
- <div class="sidebar-foot"><div class="status"><i></i><span id="backendStatus">جاري فحص خدمة الذكاء الاصطناعي...</span><br><span class="small">مصادرك تبقى محفوظة على جهازك.</span></div></div>
+ <div class="sidebar-foot"><div class="status"><i></i><span id="backendStatus">جاري فحص خدمة الذكاء الاصطناعي...</span><br><span class="small">مصادرك تبقى محفوظة على جهازك.</span><div class="rights-mini">© 2026 مِداد AI<br>تطوير وحقوق: علي المعموري<br>Ali Al-Mamoori · جميع الحقوق محفوظة</div></div></div>
 </aside>
 <main class="main">
  <div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuBtn">☰</button><span class="crumb" id="crumb">مساحة المعرفة / الرئيسية</span></div><div class="top-actions"><button class="softbtn" id="helpBtn">كيف يعمل مِداد؟</button></div></div>
@@ -229,7 +234,7 @@ body{background:linear-gradient(135deg,#f7f8fc 0%,#eef2f8 55%,#f7f8fb 100%)!impo
    <div class="section-head"><h2>دفاترك</h2><button class="primary" id="newBook2">＋ دفتر جديد</button></div><div class="notebooks" id="notebooks"></div>
   </section>
   <section id="libraryView" style="display:none"><div class="hero"><div class="eyebrow">YOUR NOTEBOOKS</div><h1>دفاتري</h1><p>كل دفتر مساحة مستقلة لمصادرك ومحادثاتك وموادك الدراسية.</p></div><div class="notebooks" id="libraryCards"></div></section>
-  <section id="settingsView" style="display:none"><div class="hero"><div class="eyebrow">PREFERENCES</div><h1>الإعدادات</h1><p>إعدادات تشغيل مِداد والخصوصية.</p></div><div class="panel"><h3>المدرّس الذكي المحلي</h3><p class="muted small">الشرح الذكي يعمل داخل المتصفح دون مفتاح API. النموذج النصي يحتاج قرابة 1 غيغابايت من الذاكرة أثناء التشغيل (وحجم التنزيل يختلف حسب النسخة)، والصوت العصبي العربي نحو 30 ميغابايت عند أول تحميل. تُحفظ النماذج محلياً لإعادة استخدامها.</p><p class="muted small" id="localAiStatus">سيبدأ التحميل عند أول شرح أو سؤال.</p><button class="primary" id="prepareLocalAI">تهيئة المدرّس المحلي</button></div><div class="panel" style="margin-top:14px"><h3>البيانات والخصوصية</h3><p class="muted small">تُحفظ دفاترك ومصادرك محلياً في قاعدة بيانات المتصفح (IndexedDB). حذف بيانات المتصفح قد يؤدي إلى فقدانها؛ صدّر نسخة احتياطية للاحتفاظ بها.</p><button class="softbtn" id="exportAll">تصدير نسخة احتياطية</button><button class="softbtn" id="importAll" style="margin-right:7px">استيراد نسخة</button><input id="backupFile" type="file" accept="application/json" hidden></div></section>
+  <section id="settingsView" style="display:none"><div class="hero"><div class="eyebrow">PREFERENCES</div><h1>الإعدادات</h1><p>إعدادات تشغيل مِداد والخصوصية.</p></div><div class="panel"><h3>المدرّس الذكي المحلي</h3><p class="muted small">الشرح الذكي يعمل داخل المتصفح دون مفتاح API. النموذج النصي يحتاج قرابة 1 غيغابايت من الذاكرة أثناء التشغيل (وحجم التنزيل يختلف حسب النسخة)، والصوت العصبي العربي نحو 30 ميغابايت عند أول تحميل. تُحفظ النماذج محلياً لإعادة استخدامها.</p><p class="muted small" id="localAiStatus">سيبدأ التحميل عند أول شرح أو سؤال.</p><button class="primary" id="prepareLocalAI">تهيئة المدرّس المحلي</button></div><div class="panel" style="margin-top:14px"><h3>البيانات والخصوصية</h3><p class="muted small">تُحفظ دفاترك ومصادرك محلياً في قاعدة بيانات المتصفح (IndexedDB). حذف بيانات المتصفح قد يؤدي إلى فقدانها؛ صدّر نسخة احتياطية للاحتفاظ بها.</p><button class="softbtn" id="exportAll">تصدير نسخة احتياطية</button><button class="softbtn" id="importAll" style="margin-right:7px">استيراد نسخة</button><input id="backupFile" type="file" accept="application/json" hidden></div><div class="panel rights-panel" style="margin-top:14px"><h3>عن مِداد AI وحقوق الملكية</h3><p><strong>مِداد AI — مساحة المعرفة الذكية</strong></p><p class="muted small">تصميم وتطوير: علي المعموري (Ali Al-Mamoori)</p><p class="muted small">© 2026 مِداد AI. جميع الحقوق محفوظة. يمنع نسخ أو إعادة نشر أجزاء المشروع أو هويته دون إذن صاحب الحقوق، مع بقاء حقوق المكتبات والخدمات الخارجية لأصحابها وفق تراخيصها.</p></div></section>
   <section id="workspace" class="workspace">
    <div class="workmain">
     <div class="notebook-title"><h1 id="bookTitle">دفتر جديد</h1><button class="iconbtn" id="renameBook" title="إعادة تسمية">✎</button></div>
@@ -361,40 +366,41 @@ async function autoAnalyzeExistingBook(book){
  if(lessonSlides.length)startLesson();
 }
 async function addFiles(files){
- const b=state.current;if(!b||state.busy||!files?.length)return;
- state.busy=true;const input=$("#sourceFiles"),pick=$("#pickFiles"),progress=$("#uploadProgress"),bar=$("#uploadBar"),label=$("#uploadLabel");
- if(pick)pick.disabled=true;progress.style.display="block";let added=0,errors=[];
+ const book=state.current;if(!book||state.busy||!files?.length)return;
+ state.busy=true;const pick=$("#pickFiles"),progress=$("#uploadProgress"),bar=$("#uploadBar"),label=$("#uploadLabel");
+ if(pick)pick.disabled=true;progress.style.display="block";let added=0,errors=[],shouldStart=false;
  try{
   for(const file of files){
    try{
     if(file.size>45*1024*1024)throw Error("حجم الملف أكبر من 45MB");
     let pages=[];const ext=file.name.toLowerCase().split(".").pop();
     label.textContent="جارٍ فتح "+file.name+" ("+fmtBytes(file.size)+")";bar.style.width="3%";
-    if(file.type==="application/pdf"||ext==="pdf"){
-      pages=await extractPDF(file);
-    }else if(["txt","md"].includes(ext)){
-      const value=await file.text(),chunks=value.match(/[\s\S]{1,5000}/g)||[];
-      pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text);
-      bar.style.width="90%";
-    }else throw Error("الصيغة غير مدعومة. استخدم PDF أو TXT أو Markdown.");
-    if(!pages.some(p=>p.text?.length>0))throw Error("لم أستخرج نصاً من الملف. إذا كان PDF مصوراً فعّل OCR ثم أعد رفعه.");
-    b.sources.push({id:uid(),name:file.name,size:file.size,type:ext,pages,created:Date.now()});b.updated=Date.now();await saveBook(b);added++;
+    if(file.type==="application/pdf"||ext==="pdf")pages=await extractPDF(file);
+    else if(["txt","md"].includes(ext)){const value=await file.text(),chunks=value.match(/[\\s\\S]{1,5000}/g)||[];pages=chunks.map((text,i)=>({number:i+1,text:text.trim()})).filter(p=>p.text);bar.style.width="90%"}
+    else throw Error("الصيغة غير مدعومة. استخدم PDF أو TXT أو Markdown.");
+    if(!pages.some(p=>p.text?.trim()))throw Error("لم أستخرج نصاً من الملف. إذا كان PDF مصوراً فعّل OCR ثم أعد رفعه.");
+    book.sources.push({id:uid(),name:file.name,size:file.size,type:ext,pages,created:Date.now()});book.updated=Date.now();await saveBook(book);added++;
     label.textContent="تم استخراج "+pages.length+" صفحة من "+file.name+" — جارٍ التحليل";bar.style.width="100%";
    }catch(e){errors.push(file.name+": "+e.message);console.error("File import failed",file.name,e)}
   }
   renderSources();renderHome();
   if(added){
-    const analysis=buildQuickAnalysis(b);b.lessonSlides=analysis.slides;b.lessonTitle="شرح "+b.name;b.quickSummary=analysis.summary;b.updated=Date.now();await saveBook(b);
-    const msg={role:"assistant",text:analysis.summary,refs:[]};b.messages=b.messages||[];b.messages.push(msg);await saveBook(b);
-    $("#chatlog").innerHTML=b.messages.map(messageHTML).join("");$("#chatlog").scrollTop=$("#chatlog").scrollHeight;
-    toast("اكتمل استخراج الملف وتحليله الأولي. بدأ تجهيز الدرس.");
-    showTab("board");$("#lessonStatus").textContent="تم تحليل "+analysis.pages+" صفحة وتجهيز "+analysis.slides.length+" أجزاء للشرح.";
-    $("#lessonNarration").textContent="اكتمل التحليل. يبدأ الشرح الصوتي الآن على السبورة.";
-    lessonSlides=analysis.slides;lessonIndex=0;state.busy=false;startLesson();
+   const analysis=buildQuickAnalysis(book);book.lessonSlides=analysis.slides;book.lessonTitle="شرح "+book.name;book.quickSummary=analysis.summary;book.updated=Date.now();
+   book.messages=book.messages||[];book.messages.push({role:"assistant",text:analysis.summary,refs:[]});
+   await saveBook(book);$("#chatlog").innerHTML=book.messages.map(messageHTML).join("");$("#chatlog").scrollTop=$("#chatlog").scrollHeight;
+   lessonSlides=analysis.slides;lessonIndex=0;showTab("board");
+   $("#lessonStatus").textContent="اكتمل استخراج "+analysis.pages+" صفحة وتجهيز "+analysis.slides.length+" أجزاء للشرح.";
+   $("#lessonNarration").textContent=analysis.summary;
+   toast("تم تحليل الملف وتجهيز الملخص والشرح. جارٍ بدء الدرس.");
+   shouldStart=true;
   }
   if(errors.length)toast(errors.join(" | "));
  }catch(e){toast("تعذر تحليل الملف: "+e.message);label.textContent=e.message}
  finally{progress.style.display="none";bar.style.width="0%";if(pick)pick.disabled=false;state.busy=false}
+ if(shouldStart){
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  if(state.current===book)startLesson();
+ }
 }
 function tokenize(s){return String(s).toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا").split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1)}
 function retrieve(query){const terms=tokenize(query),out=[];state.current.sources.forEach(src=>src.pages.forEach(p=>{if(!p.text)return;const words=tokenize(p.text),freq={};words.forEach(w=>freq[w]=(freq[w]||0)+1);let score=0;terms.forEach(t=>{if(freq[t])score+=1+Math.log(freq[t])});if(score>0)out.push({source:src.name,page:p.number,text:p.text,score})}));out.sort((a,b)=>b.score-a.score);if(!out.length){state.current.sources.forEach(src=>src.pages.forEach(p=>{if(p.text)out.push({source:src.name,page:p.number,text:p.text,score:0})}))}return out.slice(0,8)}
