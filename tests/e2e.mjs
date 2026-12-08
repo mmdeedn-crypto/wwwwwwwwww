@@ -55,6 +55,7 @@ await page.locator('.theme-swatch[data-theme="sunset"]').click();
 const themeAfter=await page.locator("html").evaluate(e=>getComputedStyle(e).getPropertyValue("--accent").trim());
 assert.notEqual(themeAfter,themeBefore,"selecting a theme must change the active accent");
 assert.equal(await page.locator("#themeCurrent").textContent(),"الغروب","selected theme name should update");
+await page.locator("#notebooks .book-open").first().click();
 const mobile=await browser.newPage({viewport:{width:360,height:800}});
 await mobile.goto("http://127.0.0.1:4173",{waitUntil:"domcontentloaded"});
 await mobile.waitForTimeout(300);
