@@ -1,0 +1,24 @@
+name: Validate Riwaq classroom
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check inline JavaScript
+        run: node -e 'const fs=require("node:fs");const h=fs.readFileSync("site/index.html","utf8");const s=h.indexOf("<script>")+8,e=h.indexOf("</script>",s);if(s<8||e<0)throw Error("script missing");new Function(h.slice(s,e))'
+      - name: Check identical entry points
+        run: cmp index.html site/index.html
+      - name: Install browser dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser test
+        run: npm run test:e2e
