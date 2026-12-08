@@ -52,7 +52,7 @@ try{
  const [chooser]=await Promise.all([page.waitForEvent("filechooser"),page.locator("#pickFiles").click()]);
  await chooser.setFiles({name:"riwaq-test.pdf",mimeType:"application/pdf",buffer:pdf});
  await page.locator("#sourceList .source-item").waitFor({timeout:30000});
- await page.waitForFunction(()=>window.__spoken!==undefined,undefined,{timeout:30000}).catch(async e=>{console.log("MIDAD_AUTOSTART_DIAGNOSTIC:",JSON.stringify(await page.evaluate(()=>({attempt:window.__midadStartAttempt,passed:window.__midadStartPassed,slide:window.__midadSlideStart,speak:window.__midadSpeakEntered,analysis:window.__midadAnalysis,lesson:document.querySelector("#lessonStatus")?.textContent,narration:document.querySelector("#lessonNarration")?.textContent,count:document.querySelector("#lessonCount")?.textContent,toast:document.querySelector("#toast")?.textContent}))));throw e});
+ await page.waitForFunction(()=>window.__audioPlayed===true,undefined,{timeout:30000}).catch(async e=>{console.log("MIDAD_AUTOSTART_DIAGNOSTIC:",JSON.stringify(await page.evaluate(()=>({attempt:window.__midadStartAttempt,passed:window.__midadStartPassed,slide:window.__midadSlideStart,speak:window.__midadSpeakEntered,analysis:window.__midadAnalysis,lesson:document.querySelector("#lessonStatus")?.textContent,narration:document.querySelector("#lessonNarration")?.textContent,count:document.querySelector("#lessonCount")?.textContent,toast:document.querySelector("#toast")?.textContent,audio:window.__audioPlayed}))));throw e});
  await page.locator("#lessonNarration").filter({hasText:"اختبار عربي"}).waitFor({timeout:15000});
  const extracted=await page.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open("riwaq-ai-v2",1);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const q=r.result.transaction("books","readonly").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result.find(x=>x.name==="اختبار رواق").sources[0].pages.map(p=>p.text).join(" "));q.onerror=()=>reject(q.error)}}));
  assert.ok(extracted.includes("اختبار عربي"),"Arabic PDF text should be reconstructed in logical order: "+extracted);
@@ -60,7 +60,9 @@ try{
  await page.locator('[data-tab="board"]').click();
  const white=await page.locator("#boardCanvas").evaluate(c=>getComputedStyle(c).backgroundColor);assert.equal(white,"rgb(255, 255, 255)","whiteboard should have a white surface");
  await page.waitForFunction(()=>document.querySelector("#lessonCount")?.textContent?.includes("1 /"),undefined,{timeout:15000});
- assert.ok(await page.evaluate(()=>!!window.__spoken),"lesson speech should start automatically after upload");
+ assert.ok(await page.evaluate(()=>!!window.__audioPlayed),"neural Arabic lesson audio should start automatically after upload");
+ assert.ok(await page.locator("#lessonPageImage").evaluate(img=>!img.hidden&&img.src.startsWith("data:image/jpeg")),"original PDF page preview should be displayed");
+ await page.locator("#openBoardFull").click();assert.ok(await page.locator("#boardTab").evaluate(e=>e.classList.contains("board-fullscreen")),"classroom should open in fullscreen mode");await page.locator("#closeBoardFull").click();
  assert.ok(await page.locator("#teacherCanvas").evaluate(c=>{
   const d=c.getContext("2d").getImageData(0,0,1400,820).data;
   for(let i=0;i<d.length;i+=4)if(d[i]<235||d[i+1]<235||d[i+2]<235)return true;
@@ -88,7 +90,7 @@ try{
  await cpuPage.waitForFunction(()=>window.__cpuModelLoaded===true,undefined,{timeout:15000});
  await cpuPage.locator("#localAiStatus").filter({hasText:"جاهز"}).waitFor({timeout:10000});
  await cpuPage.close();
- console.log("PASS: PDF upload, RTL extraction, automatic analysis, instant lesson speech, whiteboard, WebGPU/CPU fallback, and chat interruption");
+ console.log("PASS: PDF upload, RTL extraction, original page preview, neural-first narration, fullscreen classroom, whiteboard, WebGPU/CPU fallback, and chat interruption");
 }finally{
  await browser.close();
  await new Promise(resolve=>server.close(resolve));
