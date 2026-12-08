@@ -43,7 +43,12 @@ try{
  await page.locator("#newBook").click();
  await page.locator("#newName").fill("اختبار رواق");
  await page.locator("#createConfirm").click();
- await page.locator("#workspace.visible").waitFor();
+ await page.locator("#workspace.visible").waitFor({timeout:15000}).catch(async e=>{
+  const boot=await page.evaluate(()=>({errors:window.__midadErrors||[],modal:document.querySelector("#createModal")?.className,workspace:document.querySelector("#workspace")?.className,toast:document.querySelector("#toast")?.textContent,db:!!window.indexedDB,confirmDisabled:document.querySelector("#createConfirm")?.disabled,books:document.querySelector("#notebooks")?.innerText}));
+  console.log("BOOT_DIAGNOSTIC:",JSON.stringify({boot,pageErrors}));throw e;
+});
+assert.equal(await page.locator("#notebooks .notebook-card").count(),1,"new material card should render as a real interactive card");
+assert.equal(await page.locator("#themeGrid .theme-swatch").count(),12,"all 12 selectable themes should render");
  const pdfPage=await browser.newPage();
  await pdfPage.setContent('<meta charset="utf-8"><p dir="rtl">هذا اختبار عربي لاستخراج النص من ملف PDF ويجب أن تظهر الكلمات بصورة صحيحة.</p><p dir="ltr">English sample text for PDF extraction verification.</p>');
  const pdf=await pdfPage.pdf({format:"A4"});
