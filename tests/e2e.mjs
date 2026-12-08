@@ -49,6 +49,7 @@ try{
  assert.ok(book,"created notebook must be stored");
  const extracted=book.sources[0].pages.map(x=>x.text).join(" ").normalize("NFKC");
  assert.ok(extracted.includes("English sample text"),"English PDF text must be extracted");
+ console.log("PDF extracted text:",JSON.stringify(extracted));
  assert.ok(extracted.includes("اختبار عربي"),"Arabic PDF text must be extracted");
  await page.locator('[data-tab="board"]').click();
  const canvas=page.locator("#boardCanvas");
