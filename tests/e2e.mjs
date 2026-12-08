@@ -37,6 +37,8 @@ try{
   status:200,contentType:"application/javascript",headers:{"access-control-allow-origin":"*"},
   body:`export const NabraTTS={load:async()=>({generate:async()=>{window.__nabraGenerated=true;return{audio:new Float32Array(128),sampleRate:24000}},toWav:()=>new Blob([new Uint8Array(44)],{type:"audio/wav"})})}`
  }));
+ await page.route("https://ar.wikipedia.org/**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({query:{search:[]}})}));
+ await page.route("https://en.wikipedia.org/**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({query:{search:[]}})}));
  await page.goto("http://127.0.0.1:4173",{waitUntil:"domcontentloaded"});
  await page.locator("#newBook").click();
  await page.locator("#newName").fill("اختبار رواق");
