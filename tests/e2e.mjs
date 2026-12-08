@@ -1,13 +1,75 @@
-import {chromium} from "playwright";import assert from "node:assert/strict";import{createServer}from"node:http";import{readFile}from"node:fs/promises";import{extname,join,normalize}from"node:path";import{tmpdir}from"node:os";import{writeFile}from"node:fs/promises";
-const root=process.cwd(),mime={".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"text/css"};const server=createServer(async(req,res)=>{try{const p=normalize(decodeURIComponent(new URL(req.url,"http://localhost").pathname)).replace(/^[/\\]+/,"");res.writeHead(200,{"content-type":mime[extname(p)]||"application/octet-stream"});res.end(await readFile(join(root,"site",p||"index.html")))}catch{res.writeHead(404);res.end()}});await new Promise(r=>server.listen(4173,"127.0.0.1",r));
-const browser=await chromium.launch({headless:true,args:["--no-sandbox"]}),page=await browser.newPage({viewport:{width:1365,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
-try{await page.addInitScript(()=>{Object.defineProperty(navigator,"gpu",{configurable:true,value:{requestAdapter:async()=>({features:{has:()=>false}})}});class U{constructor(text){this.text=text;this.lang="";this.rate=1}}Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:U});Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[],speak:u=>{window.__spoken=u},cancel:()=>{},pause:()=>{},resume:()=>{}}})});
-await page.route("https://esm.run/@mlc-ai/web-llm",r=>r.fulfill({status:200,contentType:"application/javascript",headers:{"access-control-allow-origin":"*"},body:`export async function CreateMLCEngine(m,o){o?.initProgressCallback?.({text:"Mock"});return{chat:{completions:{create:async({messages})=>({choices:[{message:{content:messages.at(-1).content.includes("حوّل الملف إلى درس")?JSON.stringify({title:"اختبار",slides:[{title:"الفكرة الأولى",narration:"هذا شرح تجريبي من الملف.",board:["المفهوم الأساسي","مثال توضيحي"]}] }):"إجابة تجريبية [S1]"}}]})}}}}`}));
-await page.goto("http://127.0.0.1:4173",{waitUntil:"domcontentloaded"});await page.locator("#newBook").click();await page.locator("#newName").fill("اختبار رواق");await page.locator("#createConfirm").click();await page.locator("#workspace.visible").waitFor();
-const p=await browser.newPage();await p.setContent('<meta charset="utf-8"><p>English PDF content and Arabic lesson اختبار عربي</p>');const pdf=await p.pdf({format:"A4"});const path=join(tmpdir(),"riwaq.pdf");await writeFile(path,pdf);const[ch]=await Promise.all([page.waitForEvent("filechooser"),page.locator('label[for="sourceFiles"]').click()]);await ch.setFiles({name:"riwaq.pdf",mimeType:"application/pdf",buffer:pdf});await page.locator("#sourceList .source-item").waitFor({timeout:30000});
-await page.locator('[data-tab="board"]').click();const white=await page.locator("#boardCanvas").evaluate(c=>Array.from(c.getContext("2d").getImageData(5,5,1,1).data));assert.deepEqual(white,[255,255,255,255]);
-await page.locator("#startLesson").click();await page.locator("#lessonStatus").filter({hasText:"الشريحة 1"}).waitFor({timeout:30000});assert.ok(await page.locator("#teacherCanvas").evaluate(c=>{const d=c.getContext("2d").getImageData(0,0,1400,820).data;for(let i=0;i<d.length;i+=4)if(d[i]<235||d[i+1]<235||d[i+2]<235)return true;return false}));await page.waitForFunction(()=>window.__audioPlayed===true);await page.locator("#lessonStop").click();
-await page.locator("#teacherAskInput").fill("اشرح النقطة الأولى");await page.locator("#teacherAskSend").click();await page.locator("#chatlog .msg.ai").filter({hasText:"إجابة تجريبية"}).waitFor({timeout:10000});assert.ok(await page.locator("#micBtn").count());assert.ok(await page.locator("#prepareLocalAI").count());assert.equal(errors.length,0,errors.join(" | "));console.log("PASS: PDF upload, whiteboard, local-model lesson flow, speech controls and chat interruption");
-}finally{await browser.close();await new Promise(r=>server.close(r))
-await page.route("https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm",r=>r.fulfill({status:200,contentType:"application/javascript",headers:{"access-control-allow-origin":"*"},body:`export const NabraTTS={load:async()=>({generate:async()=>({audio:new Float32Array(128),sampleRate:24000}),toWav:()=>new Blob([new Uint8Array(44)],{type:"audio/wav"})})}`}));
-await page.addInitScript(()=>{class A extends EventTarget{constructor(){super();this.currentTime=0}play(){window.__audioPlayed=true;return Promise.resolve()}pause(){}}window.Audio=A});}
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+import { tmpdir } from "node:os";
+import { writeFile } from "node:fs/promises";
+
+const root=process.cwd();
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"text/css"};
+const server=createServer(async(req,res)=>{
+ try{
+  const p=normalize(decodeURIComponent(new URL(req.url,"http://localhost").pathname)).replace(/^[/\\]+/,"");
+  res.writeHead(200,{"content-type":mime[extname(p)]||"application/octet-stream"});
+  res.end(await readFile(join(root,"site",p||"index.html")));
+ }catch{res.writeHead(404);res.end("Not found")}
+});
+await new Promise(resolve=>server.listen(4173,"127.0.0.1",resolve));
+const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+const page=await browser.newPage({viewport:{width:1365,height:900}});
+const pageErrors=[];
+page.on("pageerror",e=>pageErrors.push(e.message));
+try{
+ await page.addInitScript(()=>{
+  Object.defineProperty(navigator,"gpu",{configurable:true,value:{requestAdapter:async()=>({features:{has:()=>false}})}});
+  class FakeUtterance{constructor(text){this.text=text;this.lang="";this.rate=1}}
+  Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:FakeUtterance});
+  Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[],speak:u=>{window.__spoken=u},cancel:()=>{},pause:()=>{},resume:()=>{}}});
+  class FakeAudio extends EventTarget{constructor(){super();this.currentTime=0}play(){window.__audioPlayed=true;return Promise.resolve()}pause(){}}
+  window.Audio=FakeAudio;
+ });
+ await page.route("https://esm.run/@mlc-ai/web-llm",route=>route.fulfill({
+  status:200,contentType:"application/javascript",headers:{"access-control-allow-origin":"*"},
+  body:`export async function CreateMLCEngine(m,o){o?.initProgressCallback?.({text:"Mock local model"});return{chat:{completions:{create:async({messages})=>({choices:[{message:{content:messages.at(-1).content.includes("حوّل الملف إلى درس")?JSON.stringify({title:"اختبار الدرس",slides:[{title:"الفكرة الأولى",narration:"هذا شرح تجريبي من الملف.",board:["المفهوم الأساسي","مثال توضيحي"]}] }):"إجابة تجريبية [S1]"}}]})}}}}`
+ }));
+ await page.route("https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm",route=>route.fulfill({
+  status:200,contentType:"application/javascript",headers:{"access-control-allow-origin":"*"},
+  body:`export const NabraTTS={load:async()=>({generate:async()=>{window.__nabraGenerated=true;return{audio:new Float32Array(128),sampleRate:24000}},toWav:()=>new Blob([new Uint8Array(44)],{type:"audio/wav"})})}`
+ }));
+ await page.goto("http://127.0.0.1:4173",{waitUntil:"domcontentloaded"});
+ await page.locator("#newBook").click();
+ await page.locator("#newName").fill("اختبار رواق");
+ await page.locator("#createConfirm").click();
+ await page.locator("#workspace.visible").waitFor();
+ const pdfPage=await browser.newPage();
+ await pdfPage.setContent('<meta charset="utf-8"><p>English PDF content and Arabic lesson اختبار عربي</p>');
+ const pdf=await pdfPage.pdf({format:"A4"});
+ const pdfPath=join(tmpdir(),"riwaq-test.pdf");
+ await writeFile(pdfPath,pdf);
+ const [chooser]=await Promise.all([page.waitForEvent("filechooser"),page.locator('label[for="sourceFiles"]').click()]);
+ await chooser.setFiles({name:"riwaq-test.pdf",mimeType:"application/pdf",buffer:pdf});
+ await page.locator("#sourceList .source-item").waitFor({timeout:30000});
+ await page.locator('[data-tab="board"]').click();
+ const white=await page.locator("#boardCanvas").evaluate(c=>Array.from(c.getContext("2d").getImageData(5,5,1,1).data));
+ assert.deepEqual(white,[255,255,255,255],"whiteboard should be white");
+ await page.locator("#startLesson").click();
+ await page.waitForFunction(()=>window.__nabraGenerated===true,{timeout:30000});
+ await page.waitForFunction(()=>window.__audioPlayed===true,{timeout:30000});
+ assert.ok(await page.locator("#teacherCanvas").evaluate(c=>{
+  const d=c.getContext("2d").getImageData(0,0,1400,820).data;
+  for(let i=0;i<d.length;i+=4)if(d[i]<235||d[i+1]<235||d[i+2]<235)return true;
+  return false;
+ }),"lesson text should appear on the whiteboard");
+ await page.locator("#lessonStop").click();
+ await page.locator("#teacherAskInput").fill("اشرح النقطة الأولى");
+ await page.locator("#teacherAskSend").click();
+ await page.locator("#chatlog .msg.ai").filter({hasText:"إجابة تجريبية"}).waitFor({timeout:10000});
+ assert.ok(await page.locator("#micBtn").count(),"chat microphone should exist");
+ assert.ok(await page.locator("#prepareLocalAI").count(),"local AI setup should exist");
+ assert.equal(pageErrors.length,0,"uncaught browser errors: "+pageErrors.join(" | "));
+ console.log("PASS: PDF upload, whiteboard, mocked on-device AI, neural Arabic TTS playback, and chat interruption");
+}finally{
+ await browser.close();
+ await new Promise(resolve=>server.close(resolve));
+}
