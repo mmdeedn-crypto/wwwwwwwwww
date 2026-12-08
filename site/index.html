@@ -388,7 +388,7 @@ function reconstructPdfText(items){
    if(previous){
     const gap=Math.abs(item.x-previous.x)-previous.width;
     const threshold=Math.max(1.35,Math.max(item.fontSize,previous.fontSize)*.17);
-    if(gap>threshold&&!/\\s$/.test(line)&&!/^\\s/.test(item.str))line+=" ";
+    if(gap>threshold&&!line.endsWith(" ")&&!item.str.startsWith(" "))line+=" ";
    }
    line+=item.str;previous=item;
   }
