@@ -11,7 +11,7 @@ const mime={".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"t
 const server=createServer(async(req,res)=>{
  try{
   const p=normalize(decodeURIComponent(new URL(req.url,"http://localhost").pathname)).replace(/^[/\\]+/,"");
-  res.writeHead(200,{"content-type":mime[extname(p)]||"application/octet-stream"});
+  res.writeHead(200,{"content-type":mime[extname(p||"index.html")]||"application/octet-stream"});
   res.end(await readFile(join(root,"site",p||"index.html")));
  }catch{res.writeHead(404);res.end("Not found")}
 });
