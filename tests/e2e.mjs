@@ -66,10 +66,20 @@ try{
  await page.waitForTimeout(650);
  const afterNotes=await page.evaluate(()=>new Promise(resolve=>{const r=indexedDB.open("riwaq-ai-v2",1);r.onsuccess=()=>{const q=r.result.transaction("books").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result)}}));
  assert.equal(afterNotes.find(x=>x.name==="اختبار Playwright").notes,"ملاحظة محفوظة للاختبار");
- await page.locator("#settingsView").waitFor({state:"detached"}).catch(()=>{});
- await page.locator("#quickSettings").click();
+ await page.route("https://dulcet-mandazi-0eba88.netlify.app/.netlify/functions/notebook",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,provider:"Playwright mock",content:"هذه معلومة من المصدر [S1]"})}));
+ await page.locator("#question").fill("ما المعلومة الأساسية؟");
+ await page.locator("#sendBtn").click();
+ await page.locator("#chatlog .msg.ai").filter({hasText:"هذه معلومة من المصدر"}).waitFor({timeout:10000});
+ await page.locator('[data-view="settings"]').first().click();
+ await page.locator("#settingsView").waitFor({state:"visible"});
  await page.locator("#userApiKey").waitFor({state:"visible"});
+ await page.locator("#userApiKey").fill("sk-playwright-test");
+ await page.locator("#saveUserApiKey").click();
+ assert.equal(await page.evaluate(()=>localStorage.getItem("riwaq_user_api_key")),"sk-playwright-test");
+ await page.locator("#clearUserApiKey").click();
+ assert.equal(await page.evaluate(()=>localStorage.getItem("riwaq_user_api_key")),"");
  assert.equal(pageErrors.length,0,"browser must not throw uncaught page errors: "+pageErrors.join(" | "));
+ assert.equal(consoleErrors.length,0,"browser console must not contain errors: "+consoleErrors.join(" | "));
  console.log("PASS: Arabic+English PDF extraction, notebook persistence, board drawing and notes, settings UI.");
 } finally {
  await browser.close();
