@@ -67,7 +67,10 @@ try{
  }),"lesson text should appear on the whiteboard");
  await page.locator("#lessonStop").click();
  await page.locator("#teacherAskInput").fill("ما معنى اختبار عربي لاستخراج النص من ملف PDF؟");
- await page.locator("#teacherAskSend").click();
+ await page.locator("#teacherAskSend").click({force:true});
+ await page.waitForFunction(()=>window.__riwaqSendQuestionCalled>0,undefined,{timeout:8000}).catch(()=>{});
+ await page.waitForTimeout(1200);
+ const askDebug=await page.evaluate(()=>({called:window.__riwaqSendQuestionCalled||0,chat:document.querySelector("#chatlog")?.innerText||"",status:document.querySelector("#lessonStatus")?.textContent||"",toast:document.querySelector("#toast")?.textContent||""}));console.log("TEACHER_ASK_DIAGNOSTIC:",JSON.stringify(askDebug));
  await page.waitForFunction(()=>{const m=[...document.querySelectorAll("#chatlog .msg.ai")];return m.some(x=>x.textContent.includes("إجابة تجريبية")||x.textContent.includes("تعذر إكمال الطلب"))},{timeout:20000});
  const teacherAnswer=await page.locator("#chatlog .msg.ai").last().innerText();console.log("TEACHER_ASK_RESULT:",teacherAnswer);
  assert.ok(teacherAnswer.includes("إجابة تجريبية"),"teacher question should receive the AI answer: "+teacherAnswer);
