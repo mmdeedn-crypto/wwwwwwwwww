@@ -248,6 +248,58 @@ html,body{max-width:100%;overflow-x:hidden}
 .teacher-actions,.board-tools,.teacher-askbar{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
 .teacher-askbar input{flex:1 1 180px;min-width:0}
 @media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr)!important}.board-frame{aspect-ratio:1400/820}.teacher-actions button,.board-tools button{flex:1 1 105px}.teacher-askbar button{flex:0 0 auto}}
+
+
+/* MIDAD DESIGN PASS 01 — reference-matched shell + hero */
+:root{--midad-glow:#28c8ff;--midad-violet:#895cff;--midad-teal:#48e0c4}
+body{background:radial-gradient(ellipse at 72% -15%,#2346a944 0,transparent 42%),radial-gradient(ellipse at 0% 92%,#0b9e9a22 0,transparent 38%),#070d1b}
+.app{grid-template-columns:278px minmax(0,1fr);background:transparent}
+.sidebar{padding:25px 17px 18px;background:linear-gradient(180deg,#0c1730f5,#091323f7);border-left:1px solid #29446a;box-shadow:-14px 0 50px #02081755;gap:20px}
+.brand{padding:5px 8px 19px;border-bottom:1px solid #28405f}
+.brandmark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#24d5ff,#785bff 65%,#43e2c1);box-shadow:0 0 28px #377dff77,inset 0 1px 0 #ffffffa8;font-size:0;position:relative}
+.brandmark:before{content:"▤";font-size:25px;color:#07172d;text-shadow:0 1px #fff8}
+.brand strong{font-size:21px;color:#f5f8ff;letter-spacing:-.4px}
+.brand small{color:#9eb4d4;font-size:11px}
+.newbtn{min-height:49px;border-radius:15px;text-align:center;background:linear-gradient(105deg,#6658ef,#397de9 58%,#22bfae);box-shadow:0 10px 28px #3869e955,inset 0 1px #ffffff55;font-size:14px}
+.navlabel{color:#7791b8;font-size:11px;letter-spacing:.04em;padding:0 11px 4px}
+.nav{gap:7px}
+.nav button{min-height:45px;border-radius:13px;padding:11px 13px;color:#b5c6e1;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.nav button.active{background:linear-gradient(100deg,#2878df35,#805bff25);border-color:#5d8ffb66;color:#fff;box-shadow:inset -3px 0 #48d5ff,0 6px 18px #030a1d55}
+.nav button:hover{background:#253c624d;border-color:#45689b;transform:translateX(-2px)}
+.nav .ico{width:25px;font-size:18px;color:#8cdfff}
+.recent button{color:#a9bbd7;border-radius:10px}
+.recent button:hover{background:#1b3150}
+.status{border-color:#2c4568;background:linear-gradient(145deg,#132541,#0d1a2e);color:#b6c8e1;border-radius:15px;padding:14px;box-shadow:0 10px 30px #02081744}
+.status i{background:#42e1bd;box-shadow:0 0 10px #42e1bd}
+.rights-mini{color:#a9b9d2;border-color:#29415f;font-size:10px}
+.main{padding:0 38px 76px;min-width:0}
+.topbar{height:82px;border-bottom:1px solid #29405f;gap:16px}
+.crumb{color:#a9bad5;font-size:13px}
+.top-actions .softbtn,.iconbtn{border:1px solid #2c4569;background:#12223a;color:#dce9ff;border-radius:12px;box-shadow:0 5px 18px #02081744}
+.top-actions .softbtn:hover,.iconbtn:hover{border-color:#5d8ffb;background:#1a3152}
+.content{max-width:1500px;padding-top:30px}
+.midad-hero{min-height:280px;padding:34px 42px;border-radius:27px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 76% 55%,#5435b955 0,transparent 37%),radial-gradient(ellipse at 15% 15%,#0e9dd455 0,transparent 40%),linear-gradient(112deg,#081a38 0%,#101c50 52%,#24104c 100%);border:1px solid #428ce988;box-shadow:0 22px 65px #06143d99,inset 0 1px #ffffff20}
+.midad-hero:before{content:"";position:absolute;width:480px;height:480px;inset-inline-start:0;top:-310px;border-radius:50%;background:radial-gradient(circle,#28d8ff5c,transparent 68%);filter:blur(3px);z-index:-1}
+.midad-hero:after{content:"";position:absolute;width:420px;height:420px;inset-inline-end:17%;bottom:-330px;border-radius:50%;background:radial-gradient(circle,#a14cff66,transparent 68%);z-index:-1}
+.midad-hero .eyebrow{color:#55e3e1;font-size:11px;letter-spacing:.16em}
+.midad-hero h1{font-size:clamp(38px,4.4vw,60px);line-height:1.2;color:#fff;text-shadow:0 0 28px #4c9eff8c;margin:11px 0 8px}
+.midad-hero h2{font-size:clamp(19px,2.1vw,27px);color:#f0f5ff;margin:0 0 10px}
+.midad-hero p{max-width:620px;color:#c1d4f4;font-size:14px;line-height:2}
+.hero-cta{min-width:142px;min-height:48px;border-radius:15px;background:linear-gradient(110deg,#19b9ff,#6956f3 60%,#a04bff);box-shadow:0 9px 30px #367bff77,inset 0 1px #ffffff70;color:white;font-size:14px;transition:transform .2s,box-shadow .2s}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 36px #367bff99}
+.hero-visual{width:38%;height:225px;filter:drop-shadow(0 20px 25px #0008)}
+.hero-orbit{width:270px;height:110px;border-color:#35d8ff9c;box-shadow:0 0 25px #00cfff66, inset 0 0 20px #1b9cff22}
+.orbit-two{width:305px;height:132px;border-color:#b26bffad;box-shadow:0 0 28px #963dff66}
+.hero-bot{width:132px;height:140px;border-radius:46px 46px 38px 38px;background:linear-gradient(145deg,#fff,#a9dfff 38%,#5b8ee4 72%,#253d8b);box-shadow:0 20px 38px #020a2eaa,inset 0 0 17px #fff,inset -8px -8px 20px #4265bd;animation:botFloat 4.2s ease-in-out infinite}
+.bot-face{width:94px;height:72px;border-radius:27px;background:linear-gradient(145deg,#061337,#0b347d);border:3px solid #a1f3ff;box-shadow:0 0 24px #16dfff,inset 0 0 15px #2a83ff66}
+.bot-face i{width:10px;height:17px;background:#57efff;box-shadow:0 0 13px #00cfff}
+.bot-cap{font-size:28px;top:-22px;text-shadow:0 0 15px #ffcf5a}
+.bot-book{font-size:39px;filter:drop-shadow(0 4px 8px #0008)}
+.float-chip{border:1px solid #6ce7ff99;background:#0a2b638f;color:#b9f6ff;box-shadow:0 0 22px #12bfff55;backdrop-filter:blur(10px)}
+@media(max-width:1000px){.app{grid-template-columns:235px minmax(0,1fr)}.main{padding-inline:22px}.midad-hero{padding:28px}}
+@media(max-width:760px){.app{display:block}.sidebar{width:min(290px,86vw);background:#09162af7}.main{padding:0 14px 70px}.topbar{height:66px}.content{padding-top:18px}.midad-hero{min-height:245px;padding:24px 20px;border-radius:21px}.hero-copy{max-width:100%;position:relative;z-index:2}.midad-hero h1{font-size:36px}.midad-hero h2{font-size:19px}.midad-hero p{max-width:90%;font-size:13px}.hero-visual{width:170px;height:170px;position:absolute;left:-10px;bottom:0;opacity:.42;transform:scale(.78);transform-origin:bottom left}.hero-cta{min-height:44px}.brand{padding-bottom:15px}}
+@media(max-width:420px){.midad-hero{min-height:255px;padding:20px 16px}.midad-hero h1{font-size:32px}.midad-hero h2{font-size:17px}.midad-hero p{max-width:100%;font-size:12px}.hero-visual{opacity:.27;transform:scale(.68)}.top-actions .softbtn{font-size:11px;padding:8px 10px}}
+
 </style></head>
 <body>
 <div class="app">
