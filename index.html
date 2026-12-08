@@ -570,7 +570,7 @@ function pdfTextLooksCorrupt(value){
  const text=String(value||"").trim(),words=text.split(/\s+/).filter(Boolean);
  if(words.length<12)return false;
  const arabic=words.filter(w=>/[\u0600-\u06FF]/.test(w));
- const single=arabic.filter(w=>w.replace(/[\\u064B-\\u065F\\u0670]/g,"").length===1).length;
+ const single=arabic.filter(w=>w.replace(/[\u064B-\u065F\u0670]/g,"").length===1).length;
  const isolated=(text.match(/(?:[\u0621-\u064A]\s+){3,}[\u0621-\u064A]/g)||[]).join("").length;
  const bad=(text.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length;
  return (arabic.length>=10&&single/Math.max(1,arabic.length)>.18)||isolated>Math.max(12,text.length*.08)||bad>0;
