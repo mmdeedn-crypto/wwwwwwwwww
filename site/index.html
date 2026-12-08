@@ -254,7 +254,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const state={books:[],current:null,db:null,busy:false};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.style.display="none",3200)}
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open("midad-ai-v2",1);r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains("books"))db.createObjectStore("books",{keyPath:"id"});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open("riwaq-ai-v2",1);r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains("books"))db.createObjectStore("books",{keyPath:"id"});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function tx(mode,fn){return new Promise((resolve,reject)=>{const t=state.db.transaction("books",mode),s=t.objectStore("books");const req=fn(s);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 const saveBook=b=>tx("readwrite",s=>s.put(b));
 const getBooks=()=>tx("readonly",s=>s.getAll());
