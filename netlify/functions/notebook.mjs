@@ -18,7 +18,7 @@ function allowRequest(ip){
 function parseContent(data){const content=(data?.choices?.[0]?.message?.content||"").trim();if(!content)throw Error("لم يرجع النموذج محتوى");return content}
 export default async(request,context)=>{
  const origin=request.headers.get("origin")||"";
- if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":origin,"access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400","vary":"Origin"}});
+ if(request.method==="OPTIONS"){const allowed=["https://mmdeedn-crypto.github.io","https://dulcet-mandazi-0eba88.netlify.app"];if(!allowed.includes(origin))return new Response(null,{status:403,headers:{"vary":"Origin"}});return new Response(null,{status:204,headers:{"access-control-allow-origin":origin,"access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400","vary":"Origin"}});}
  if(request.method!=="POST")return json({ok:false,error:"Method not allowed"},405,origin);
  const ip=context?.ip||request.headers.get("x-nf-client-connection-ip")||"unknown";
  if(!allowRequest(ip))return json({ok:false,error:"تجاوزت عدد الطلبات المسموح. انتظر دقيقة ثم حاول مجدداً."},429,origin);
@@ -29,7 +29,7 @@ export default async(request,context)=>{
  let serverOpenAI="",serverAnthropic="";
  try{serverOpenAI=Netlify.env.get("OPENAI_API_KEY")||"";serverAnthropic=Netlify.env.get("ANTHROPIC_API_KEY")||""}catch{}
  const personalKey=clean(input.apiKey,300);
- const openaiKey=serverOpenAI||personalKey;
+ const openaiKey=personalKey||serverOpenAI;
  const anthropicKey=openaiKey?"":serverAnthropic;
  if(!openaiKey&&!anthropicKey)return json({ok:false,error:"لم يتم ضبط مفتاح الخادم بعد. أضف مفتاح OpenAI الشخصي من الإعدادات أو اضبط OPENAI_API_KEY في Netlify."},503,origin);
  if(mode==="test"){
