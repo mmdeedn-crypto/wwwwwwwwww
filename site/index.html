@@ -143,7 +143,7 @@ function placeBlueprint(){
  const p=getBuildSpot(),[w,h,d]=blueprintDims(blueprintType),radius=Math.ceil(Math.max(w,d)/2)+1;
  for(let dx=-radius;dx<=radius;dx++)for(let dz=-radius;dz<=radius;dz++){
   const gx=p.cx+dx,gz=p.cz+dz,top=terrainHeight(gx,gz);
-  if(top>p.base){for(let yy=p.base+1;yy<=top;yy++)remove(gx,yy,gz)}
+  if(top>p.base){for(let yy=p.base+1;yy<=p.base+14;yy++)remove(gx,yy,gz)}
   else if(top<p.base){for(let yy=top+1;yy<=p.base;yy++)if(!blocks.has(key(gx,yy,gz)))add(gx,yy,gz,'stone')}
  }
  buildAt(p.cx,p.base+1,p.cz,blueprintType);xp+=10;level=1+Math.floor(xp/25);updateHUD();save();toast('🏗️ تم بناء '+blueprintLabel(blueprintType));toggleBuilder(false)
