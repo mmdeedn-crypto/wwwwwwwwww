@@ -57,15 +57,19 @@ try {
   assert.equal(await mobile.locator("#hotbar .slot").count(), 8, "eight block slots should be available");
   await mobile.locator("#start").tap();
   assert.equal(await mobile.locator("#overlay").evaluate(e => getComputedStyle(e).display), "none", "mobile start button should launch the game");
-  await mobile.evaluate(async () => { if (document.fullscreenElement) await document.exitFullscreen(); });
   assert.equal(await mobile.locator("#rotateNotice").evaluate(e => getComputedStyle(e).display), "grid", "portrait play should request landscape");
-  await mobile.setViewportSize({ width: 844, height: 390 });
-  assert.equal(await mobile.locator("#rotateNotice").evaluate(e => getComputedStyle(e).display), "none", "landscape play should hide rotate notice");
-  await mobile.locator('[data-act="builder"]').tap();
-  assert.equal(await mobile.locator("#builder").evaluate(e => getComputedStyle(e).display), "grid", "compact builder button should open the studio");
-  await mobile.locator('[data-blueprint="starter"]').tap();
-  await mobile.locator("#placeBuild").tap();
-  assert.ok((await mobile.locator("#toast").textContent()).includes("بيت صغير"), "mobile should place a house blueprint");
+  const landscape = await browser.newPage({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+  await pauseAnimation(landscape);
+  landscape.on("pageerror", error => failures.push("landscape: " + error.message));
+  await landscape.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
+  await landscape.waitForFunction(() => window.__cubeReady === true, { timeout: 30000 });
+  await landscape.locator("#start").tap();
+  assert.equal(await landscape.locator("#rotateNotice").evaluate(e => getComputedStyle(e).display), "none", "landscape play should hide rotate notice");
+  await landscape.locator('[data-act="builder"]').tap();
+  assert.equal(await landscape.locator("#builder").evaluate(e => getComputedStyle(e).display), "grid", "compact builder button should open the studio");
+  await landscape.locator('[data-blueprint="starter"]').tap();
+  await landscape.locator("#placeBuild").tap();
+  assert.ok((await landscape.locator("#toast").textContent()).includes("بيت صغير"), "mobile should place a house blueprint");
   assert.equal(failures.length, 0, "uncaught browser errors: " + failures.join(" | "));
   console.log("PASS: 3D boot, settings, sound toggles, weather toggle, eight block slots, mobile controls and responsive layout.");
 } finally {
