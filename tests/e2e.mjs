@@ -58,6 +58,14 @@ try {
   await mobile.locator("#start").tap();
   assert.equal(await mobile.locator("#overlay").evaluate(e => getComputedStyle(e).display), "none", "mobile start button should launch the game");
   assert.equal(await mobile.locator("#rotateNotice").evaluate(e => getComputedStyle(e).display), "grid", "portrait play should request landscape");
+  const landscape = await browser.newPage({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+  await pauseAnimation(landscape);
+  landscape.on("pageerror", error => failures.push("landscape: " + error.message));
+  await landscape.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
+  await landscape.waitForFunction(() => window.__cubeReady === true, { timeout: 30000 });
+  assert.equal(await landscape.locator("#mobile").evaluate(e => getComputedStyle(e).display), "flex", "landscape touch controls must remain visible at 844px width");
+  assert.equal(await landscape.locator("#pad button").count(), 4, "landscape should show all four movement directions");
+  assert.equal(await landscape.locator("#actions button").count(), 3, "landscape should show three compact action buttons");
   assert.equal(failures.length, 0, "uncaught browser errors: " + failures.join(" | "));
   console.log("PASS: 3D boot, settings, sound toggles, weather toggle, eight block slots, mobile controls and responsive layout.");
 } finally {
