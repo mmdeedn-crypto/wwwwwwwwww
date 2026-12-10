@@ -20,8 +20,10 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--use-gl=swiftshader"] });
 const failures = [];
+const pauseAnimation = page => page.addInitScript(() => { const native = window.requestAnimationFrame.bind(window); let calls = 0; window.requestAnimationFrame = callback => calls++ === 0 ? native(callback) : 0; });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await pauseAnimation(page);
   page.on("pageerror", error => failures.push(error.message));
   await page.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__cubeReady === true, { timeout: 30000 });
@@ -37,6 +39,7 @@ try {
   await page.locator("#musicBtn").click();
   assert.ok((await page.locator("#musicBtn").textContent()).includes("الموسيقى"));
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await pauseAnimation(mobile);
   mobile.on("pageerror", error => failures.push("mobile: " + error.message));
   await mobile.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
   await mobile.waitForFunction(() => window.__cubeReady === true, { timeout: 30000 });
