@@ -101,7 +101,7 @@ const builderEl=document.querySelector('#builder');
 function toggleBuilder(force){builderOpen=typeof force==='boolean'?force:!builderOpen;builderEl.style.display=builderOpen?'grid':'none';if(document.pointerLockElement)document.exitPointerLock();if(builderOpen){document.querySelector('#buildStatus').textContent='المخطط المحدد: '+blueprintLabel(blueprintType)+' · الإطار الأخضر يوضح موقع وحجم البناء · R تدوير · Enter بناء';updateBlueprintPreview()}else blueprintPreview.visible=false}
 function blueprintLabel(t){return ({starter:'بيت صغير',villa:'فيلا عصرية',farm:'مزرعة',barn:'حظيرة',greenhouse:'بيت زجاجي',tower:'برج مراقبة'})[t]||t}
 function rotateBlueprint(){blueprintRotation=(blueprintRotation+1)%4;document.querySelector('#buildStatus').textContent='تم تدوير '+blueprintLabel(blueprintType)+' · الاتجاه '+(blueprintRotation*90)+'°';updateBlueprintPreview()}
-function blueprintDims(type){return ({starter:[7,5,7],villa:[11,10,9],farm:[11,3,9],barn:[9,5,7],greenhouse:[9,5,9],tower:[5,12,5]})[type]||[7,5,7]}
+function blueprintDims(type){return ({starter:[7,7,7],villa:[11,10,9],farm:[11,3,9],barn:[9,7,7],greenhouse:[9,5,9],tower:[5,12,5]})[type]||[7,5,7]}
 const blueprintPreview=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0x9cff9c,wireframe:true,transparent:true,opacity:.82}));
 scene.add(blueprintPreview);blueprintPreview.visible=false;
 function getBuildSpot(){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));return {cx:Math.round(player.pos.x+forward.x*7),cz:Math.round(player.pos.z+forward.z*7),base:terrainHeight(Math.round(player.pos.x+forward.x*7),Math.round(player.pos.z+forward.z*7))}}
@@ -125,7 +125,7 @@ function buildAt(cx,y,cz,type){
   for(let x=0;x<w;x++)for(let z=0;z<d;z++)put(x,4,z,'glass');
  }else{
   floor(w,d,'wood');const wallH=type==='villa'?4:3,wallMat=type==='villa'?'brick':'wood',mid=Math.floor(w/2);
-  for(let yy=1;yy<=wallH;yy++){for(let x=0;x<w;x++){if(!(x===mid&&yy<=2))put(x,yy,0,wallMat);put(x,yy,d-1,wallMat)}for(let z=1;z<d-1;z++){put(0,yy,z,wallMat);put(w-1,yy,z,wallMat)}}
+  for(let yy=1;yy<=wallH;yy++){for(let x=0;x<w;x++){const windowSlot=yy>=2&&yy<=3&&(x===1||x===w-2);if(!(x===mid&&yy<=2)&&!windowSlot)put(x,yy,0,wallMat);if(!windowSlot)put(x,yy,d-1,wallMat)}for(let z=1;z<d-1;z++){put(0,yy,z,wallMat);put(w-1,yy,z,wallMat)}}
   for(let yy=2;yy<=3;yy++)for(const x of [1,w-2]){put(x,yy,0,'glass');put(x,yy,d-1,'glass')}
   if(type==='barn')for(let x=1;x<w-1;x++)put(x,1,1,'leaves');
   if(type==='villa'){
