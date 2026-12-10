@@ -57,6 +57,7 @@ try {
   assert.equal(await mobile.locator("#hotbar .slot").count(), 8, "eight block slots should be available");
   await mobile.locator("#start").tap();
   assert.equal(await mobile.locator("#overlay").evaluate(e => getComputedStyle(e).display), "none", "mobile start button should launch the game");
+  await mobile.evaluate(async () => { if (document.fullscreenElement) await document.exitFullscreen(); });
   assert.equal(await mobile.locator("#rotateNotice").evaluate(e => getComputedStyle(e).display), "grid", "portrait play should request landscape");
   await mobile.setViewportSize({ width: 844, height: 390 });
   assert.equal(await mobile.locator("#rotateNotice").evaluate(e => getComputedStyle(e).display), "none", "landscape play should hide rotate notice");
