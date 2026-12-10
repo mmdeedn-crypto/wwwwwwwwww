@@ -98,19 +98,57 @@ function isMobile(){return matchMedia('(pointer:coarse)').matches}
 // Smart building studio: procedural house, farm and utility blueprints
 let builderOpen=false,blueprintType='starter',blueprintRotation=0;
 const builderEl=document.querySelector('#builder');
-function toggleBuilder(force){builderOpen=typeof force==='boolean'?force:!builderOpen;builderEl.style.display=builderOpen?'grid':'none';if(builderOpen){if(document.pointerLockElement)document.exitPointerLock();document.querySelector('#buildStatus').textContent='المخطط المحدد: '+blueprintLabel(blueprintType)+' · R للتدوير · Enter للبناء'}}
+function toggleBuilder(force){builderOpen=typeof force==='boolean'?force:!builderOpen;builderEl.style.display=builderOpen?'grid':'none';if(document.pointerLockElement)document.exitPointerLock();if(builderOpen){document.querySelector('#buildStatus').textContent='المخطط المحدد: '+blueprintLabel(blueprintType)+' · الإطار الأخضر يوضح موقع وحجم البناء · R تدوير · Enter بناء';updateBlueprintPreview()}else blueprintPreview.visible=false}
 function blueprintLabel(t){return ({starter:'بيت صغير',villa:'فيلا عصرية',farm:'مزرعة',barn:'حظيرة',greenhouse:'بيت زجاجي',tower:'برج مراقبة'})[t]||t}
-function rotateBlueprint(){blueprintRotation=(blueprintRotation+1)%4;document.querySelector('#buildStatus').textContent='تم تدوير '+blueprintLabel(blueprintType)+' · الاتجاه '+(blueprintRotation*90)+'°'}
-function buildAt(x,y,z,type){
- const put=(dx,dy,dz,mat)=>{let a=dx,b=dz;if(blueprintRotation===1){a=-dz;b=dx}else if(blueprintRotation===2){a=-dx;b=-dz}else if(blueprintRotation===3){a=dz;b=-dx}add(Math.round(x+a),Math.round(y+dy),Math.round(z+b),mat)};
- const floor=(w,d,mat='wood',yy=0)=>{for(let a=0;a<w;a++)for(let b=0;b<d;b++)put(a,yy,b,mat)};
- const wall=(w,d,h,mat='wood')=>{for(let yy=1;yy<=h;yy++){for(let a=0;a<w;a++){if(!(a===Math.floor(w/2)&&yy<=2)){put(a,yy,0,mat);put(a,yy,d-1,mat)}}for(let b=1;b<d-1;b++){put(0,yy,b,mat);put(w-1,yy,b,mat)}}};
- if(type==='farm'){for(let a=0;a<11;a++)for(let b=0;b<9;b++)put(a,0,b,'dirt');for(let a=0;a<11;a++){put(a,1,0,'wood');put(a,1,8,'wood')}for(let b=1;b<8;b++){put(0,1,b,'wood');put(10,1,b,'wood')}for(let a=1;a<10;a++){put(a,1,4,'water');for(let b of [2,3,5,6]){put(a,1,b,'leaves');if((a+b)%3===0)put(a,2,b,'leaves')}}for(let a=0;a<11;a+=2){put(a,2,0,'leaves');put(a,2,8,'leaves')}}
- else if(type==='tower'){floor(5,5,'wood');for(let yy=1;yy<=9;yy++)for(let a=0;a<5;a++)for(let b=0;b<5;b++)if(a===0||a===4||b===0||b===4)put(a,yy,b,'wood');floor(5,5,'brick',10);for(let a=0;a<5;a++)for(let b=0;b<5;b++)if(a===0||a===4||b===0||b===4)put(a,11,b,'wood')}
- else {const w=type==='villa'?11:type==='barn'?9: type==='greenhouse'?9:7,d=type==='villa'?9:type==='barn'?7:type==='greenhouse'?9:7,h=type==='villa'?5:3;floor(w,d,'wood');if(type==='greenhouse'){for(let yy=1;yy<=3;yy++){for(let a=0;a<w;a++){put(a,yy,0,'glass');put(a,yy,d-1,'glass')}for(let b=1;b<d-1;b++){put(0,yy,b,'glass');put(w-1,yy,b,'glass')}}for(let a=1;a<w-1;a++)for(let b=1;b<d-1;b++){put(a,1,b,'dirt');if((a+b)%2===0)put(a,2,b,'leaves')}for(let a=0;a<w;a++)for(let b=0;b<d;b++)put(a,4,b,'glass')}else{wall(w,d,h,type==='villa'?'brick':'wood');for(let yy=2;yy<=3;yy++){put(1,yy,0,'glass');put(w-2,yy,0,'glass');put(1,yy,d-1,'glass');put(w-2,yy,d-1,'glass')}if(type==='villa'){for(let a=0;a<w;a++)put(a,6,0,'wood');for(let a=0;a<w;a++)for(let b=0;b<d;b++)if(a===0||a===w-1||b===0||b===d-1)put(a,7,b,'brick');for(let a=1;a<w-1;a++)for(let b=1;b<d-1;b++)put(a,7,b,'wood');for(let a=1;a<w-1;a++){put(a,5,-1,'wood');put(a,5,-2,'wood')}}else if(type==='barn'){for(let a=1;a<w-1;a++)put(a,1,1,'leaves')}if(type!=='villa'){for(let a=0;a<w;a++)for(let b=0;b<d;b++)put(a,h+1,b,type==='barn'?'brick':'wood')}}}
+function rotateBlueprint(){blueprintRotation=(blueprintRotation+1)%4;document.querySelector('#buildStatus').textContent='تم تدوير '+blueprintLabel(blueprintType)+' · الاتجاه '+(blueprintRotation*90)+'°';updateBlueprintPreview()}
+function blueprintDims(type){return ({starter:[7,5,7],villa:[11,10,9],farm:[11,3,9],barn:[9,5,7],greenhouse:[9,5,9],tower:[5,12,5]})[type]||[7,5,7]}
+const blueprintPreview=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0x9cff9c,wireframe:true,transparent:true,opacity:.82}));
+scene.add(blueprintPreview);blueprintPreview.visible=false;
+function getBuildSpot(){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));return {cx:Math.round(player.pos.x+forward.x*7),cz:Math.round(player.pos.z+forward.z*7),base:terrainHeight(Math.round(player.pos.x+forward.x*7),Math.round(player.pos.z+forward.z*7))}}
+function updateBlueprintPreview(){if(!builderOpen){blueprintPreview.visible=false;return}const [w,h,d]=blueprintDims(blueprintType),p=getBuildSpot();blueprintPreview.visible=true;blueprintPreview.position.set(p.cx,p.base+1+h/2,p.cz);blueprintPreview.scale.set(blueprintRotation%2?d:w,h,blueprintRotation%2?w:d)}
+function buildAt(cx,y,cz,type){
+ const [w,h,d]=blueprintDims(type);
+ const put=(dx,dy,dz,mat)=>{const ox=dx-(w-1)/2,oz=dz-(d-1)/2;let rx=ox,rz=oz;if(blueprintRotation===1){rx=-oz;rz=ox}else if(blueprintRotation===2){rx=-ox;rz=-oz}else if(blueprintRotation===3){rx=oz;rz=-ox}add(Math.round(cx+rx),Math.round(y+dy),Math.round(cz+rz),mat)};
+ const floor=(ww,dd,mat='wood',yy=0)=>{for(let x=0;x<ww;x++)for(let z=0;z<dd;z++)put(x,yy,z,mat)};
+ if(type==='farm'){
+  for(let x=0;x<w;x++)for(let z=0;z<d;z++)put(x,0,z,'dirt');
+  for(let x=0;x<w;x++){put(x,1,0,'wood');put(x,1,d-1,'wood')}
+  for(let z=1;z<d-1;z++){put(0,1,z,'wood');put(w-1,1,z,'wood')}
+  for(let x=1;x<w-1;x++){put(x,1,Math.floor(d/2),'water');for(let z=1;z<d-1;z++)if(z!==Math.floor(d/2)){put(x,1,z,'leaves');if((x+z)%3===0)put(x,2,z,'leaves')}}
+  for(let x=0;x<w;x+=2){put(x,2,0,'leaves');put(x,2,d-1,'leaves')}
+ }else if(type==='tower'){
+  floor(w,d,'wood');for(let yy=1;yy<=9;yy++)for(let x=0;x<w;x++)for(let z=0;z<d;z++)if(x===0||x===w-1||z===0||z===d-1)put(x,yy,z,'wood');
+  floor(w,d,'brick',10);for(let x=0;x<w;x++)for(let z=0;z<d;z++)if(x===0||x===w-1||z===0||z===d-1)put(x,11,z,'wood');
+ }else if(type==='greenhouse'){
+  floor(w,d,'wood');for(let yy=1;yy<=3;yy++){for(let x=0;x<w;x++){put(x,yy,0,'glass');put(x,yy,d-1,'glass')}for(let z=1;z<d-1;z++){put(0,yy,z,'glass');put(w-1,yy,z,'glass')}}
+  for(let x=1;x<w-1;x++)for(let z=1;z<d-1;z++){put(x,1,z,'dirt');if((x+z)%2===0)put(x,2,z,'leaves')}
+  for(let x=0;x<w;x++)for(let z=0;z<d;z++)put(x,4,z,'glass');
+ }else{
+  floor(w,d,'wood');const wallH=type==='villa'?4:3,wallMat=type==='villa'?'brick':'wood',mid=Math.floor(w/2);
+  for(let yy=1;yy<=wallH;yy++){for(let x=0;x<w;x++){if(!(x===mid&&yy<=2))put(x,yy,0,wallMat);put(x,yy,d-1,wallMat)}for(let z=1;z<d-1;z++){put(0,yy,z,wallMat);put(w-1,yy,z,wallMat)}}
+  for(let yy=2;yy<=3;yy++)for(const x of [1,w-2]){put(x,yy,0,'glass');put(x,yy,d-1,'glass')}
+  if(type==='barn')for(let x=1;x<w-1;x++)put(x,1,1,'leaves');
+  if(type==='villa'){
+   floor(w,d,'wood',5);for(let yy=6;yy<=8;yy++){for(let x=0;x<w;x++){put(x,yy,0,'brick');put(x,yy,d-1,'brick')}for(let z=1;z<d-1;z++){put(0,yy,z,'brick');put(w-1,yy,z,'brick')}}
+   for(let x=0;x<w;x++)for(let z=0;z<d;z++)if(x===0||x===w-1||z===0||z===d-1)put(x,9,z,'brick');
+   for(let x=1;x<w-1;x++)for(let z=1;z<d-1;z++)put(x,9,z,'wood');
+  }else{
+   const roof=type==='barn'?'brick':'wood';
+   for(let x=0;x<w;x++)for(let z=0;z<d;z++){const rise=Math.floor((d/2-Math.abs(z-(d-1)/2))*.62);put(x,wallH+1+rise,z,roof)}
+  }
+ }
 }
-function placeBlueprint(){if(!builderOpen)return;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const cx=Math.round(player.pos.x+forward.x*5),cz=Math.round(player.pos.z+forward.z*5);const size=blueprintType==='farm'?11:blueprintType==='villa'?11:blueprintType==='tower'?5:9;let base=terrainHeight(cx,cz);for(let dx=-Math.ceil(size/2);dx<=Math.ceil(size/2);dx++)for(let dz=-Math.ceil(size/2);dz<=Math.ceil(size/2);dz++){const gx=cx+dx,gz=cz+dz,top=terrainHeight(gx,gz);if(top>base){for(let yy=base+1;yy<=top;yy++)remove(gx,yy,gz)}else if(top<base){for(let yy=top+1;yy<=base;yy++)if(!blocks.has(key(gx,yy,gz)))add(gx,yy,gz,'stone')}}buildAt(cx-size/2,base+1,cz-size/2,blueprintType);xp+=10;level=1+Math.floor(xp/25);updateHUD();save();toast('🏗️ تم بناء '+blueprintLabel(blueprintType));toggleBuilder(false)}
-document.querySelectorAll('[data-blueprint]').forEach(b=>b.onclick=()=>{blueprintType=b.dataset.blueprint;document.querySelector('#buildStatus').textContent='المخطط المحدد: '+blueprintLabel(blueprintType)+' · R للتدوير · Enter للبناء';document.querySelectorAll('.blueprint').forEach(x=>x.style.borderColor=x===b?'#a9d66e':'#ffffff25')});
+function placeBlueprint(){
+ if(!builderOpen)return;
+ const p=getBuildSpot(),[w,h,d]=blueprintDims(blueprintType),radius=Math.ceil(Math.max(w,d)/2)+1;
+ for(let dx=-radius;dx<=radius;dx++)for(let dz=-radius;dz<=radius;dz++){
+  const gx=p.cx+dx,gz=p.cz+dz,top=terrainHeight(gx,gz);
+  if(top>p.base){for(let yy=p.base+1;yy<=top;yy++)remove(gx,yy,gz)}
+  else if(top<p.base){for(let yy=top+1;yy<=p.base;yy++)if(!blocks.has(key(gx,yy,gz)))add(gx,yy,gz,'stone')}
+ }
+ buildAt(p.cx,p.base+1,p.cz,blueprintType);xp+=10;level=1+Math.floor(xp/25);updateHUD();save();toast('🏗️ تم بناء '+blueprintLabel(blueprintType));toggleBuilder(false)
+}
+document.querySelectorAll('[data-blueprint]').forEach(b=>b.onclick=()=>{blueprintType=b.dataset.blueprint;document.querySelector('#buildStatus').textContent='المخطط المحدد: '+blueprintLabel(blueprintType)+' · الإطار الأخضر يعرض مساحة البناء';document.querySelectorAll('.blueprint').forEach(x=>x.style.borderColor=x===b?'#a9d66e':'#ffffff25');updateBlueprintPreview()});
 document.querySelector('#closeBuilder').onclick=()=>toggleBuilder(false);document.querySelector('#rotateBuild').onclick=rotateBlueprint;document.querySelector('#placeBuild').onclick=placeBlueprint;document.querySelector('#craftFromBuild').onclick=()=>{toggleBuilder(false);toggleCraft()};
 
 // Survival, inventory, crafting, day/night and hostile creatures
