@@ -19,8 +19,20 @@
 @media(orientation:portrait) and (max-width:900px) and (pointer:coarse){body.playing #rotateNotice{display:grid}}
 @media(orientation:landscape) and (pointer:coarse){#mobile{bottom:78px;left:12px;right:12px}#pad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,38px)}#actions button{width:46px!important;height:46px!important}#hotbar{bottom:8px}.slot{width:36px;height:37px}#survival{top:62px;right:10px;max-width:180px;gap:4px}#survival span{padding:5px 7px}#hint{top:58px;max-width:55vw}#quick{top:10px;bottom:auto}}
 @media(max-width:700px){#blueprints{grid-template-columns:repeat(2,minmax(0,1fr))}#builderBox{padding:14px}}
+
+#quick #viewBtn{background:#355943cc}
+#builderBox{max-height:84dvh}
+#buildStatus{background:#ffffff0d;border:1px solid #ffffff18;border-radius:12px;padding:10px}
+@media(orientation:landscape) and (pointer:coarse){
+ #top{top:7px;left:8px;right:8px}#brand{padding:6px 10px;font-size:13px}#stats{padding:6px 9px}
+ #mobile{bottom:68px}#pad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,34px);gap:3px}
+ #actions button{width:44px!important;height:44px!important}#hotbar{bottom:5px;padding:4px;gap:3px}.slot{width:33px;height:34px;font-size:17px}
+ #quick{top:7px;left:8px;gap:4px}#quick button{padding:6px 8px;font-size:10px}
+ #survival{top:53px;right:8px;max-width:170px}#hint{top:51px;font-size:10px;padding:5px 8px}#saveMsg{bottom:48px}
+}
+@media(max-height:520px) and (orientation:landscape){#builderBox{max-height:92dvh;padding:10px}.blueprint{min-height:66px;padding:6px}.blueprint span{font-size:22px!important}#blueprints{gap:6px}}
 </style></head><body><div id="game"></div><div id="top"><div id="brand">🧱 مكعّبات <small style="display:block;font-size:10px;color:#c6e3c2">عالمك المفتوح</small></div><div id="stats">🌤️ نهار · ❤️ 20 · 🌍 عالم جديد</div></div><div id="hint">WASD حركة · Space قفز · B ورشة البناء · R تدوير · Enter بناء · F هجوم · Q تبديل المنظور</div><div id="cross"></div><div id="hotbar"></div><div id="survival"><span id="health">❤️ 20/20</span><span id="food">🍗 20/20</span><span id="clock">☀️ نهار</span><span id="level">⭐ المستوى 1</span></div><div id="toast"></div><div id="craft"><div id="craftBox"><h2>🛠️ طاولة التصنيع</h2><p id="materials" style="color:#c8d8c9"></p><div id="recipes"></div><p style="text-align:center"><button id="closeCraft">إغلاق (C)</button></p></div></div><div id="saveMsg"></div>
-<div id="quick"><button id="musicBtn" title="الموسيقى">♫ الموسيقى: تشغيل</button><button id="settingsBtn" title="الإعدادات">⚙ الإعدادات</button></div>
+<div id="quick"><button id="musicBtn" title="الموسيقى">♫ الصوت</button><button id="viewBtn" title="تبديل المنظور">👁 منظور ثالث</button><button id="settingsBtn" title="الإعدادات">⚙</button></div>
 <div id="settings"><div id="settingsBox"><h2>⚙ إعدادات مكعّبات</h2><label>مستوى الصوت <input id="volume" type="range" min="0" max="100" value="38"></label><label><input id="musicCheck" type="checkbox" checked> موسيقى خلفية هادئة</label><label><input id="sfxCheck" type="checkbox" checked> أصوات التكسير والبناء والمخلوقات</label><label><input id="rainCheck" type="checkbox"> أجواء المطر</label><p class="settingsNote">الموسيقى والمؤثرات الصوتية أصلية ومولّدة داخل اللعبة.</p><button id="closeSettings">حفظ وإغلاق</button></div></div>
 <div id="builder"><div id="builderBox">
  <div id="builderHead"><div><h2 style="margin:0">🏗️ ورشة البناء الذكية</h2><small style="color:#b9cbb9">اختَر مخططاً وسيُبنى أمامك مباشرة</small></div><button id="closeBuilder" class="secondary">✕</button></div>
@@ -56,14 +68,31 @@ if(!load()){generate();try{localStorage.setItem('cubeWorld',JSON.stringify([...b
 // Hotbar
 const bar=document.querySelector('#hotbar');icons.forEach((ic,i)=>{let e=document.createElement('div');e.className='slot'+(i===0?' active':'');e.innerHTML=ic+`<small>${i+1}</small>`;e.onclick=()=>select(i);bar.appendChild(e)});function select(i){selected=i;[...bar.children].forEach((e,n)=>e.classList.toggle('active',n===i))}
 let yaw=0,pitch=0,locked=false,lastRaycast=0;const player={pos:new THREE.Vector3(0,5,0),vel:new THREE.Vector3(),ground:false};const keys={};const ray=new THREE.Raycaster();let target=null;
-let thirdPerson=false;
-function look(){camera.rotation.order='YXZ';if(thirdPerson){camera.position.set(player.pos.x+Math.sin(yaw)*5,player.pos.y+2.1+Math.sin(pitch)*1.2,player.pos.z+Math.cos(yaw)*5);camera.lookAt(player.pos.x,player.pos.y+.35,player.pos.z);arm.visible=false}else{camera.rotation.y=yaw;camera.rotation.x=pitch;camera.position.copy(player.pos).y+=.55;arm.visible=true}}
+let thirdPerson=true,cameraDistance=5.6;
+camera.fov=80;camera.updateProjectionMatrix();
+function look(){
+ camera.rotation.order='YXZ';
+ if(thirdPerson){
+  const focus=new THREE.Vector3(player.pos.x,player.pos.y+.12,player.pos.z);
+  const desired=new THREE.Vector3(player.pos.x+Math.sin(yaw)*cameraDistance,player.pos.y+1.7+Math.sin(pitch)*1.6,player.pos.z+Math.cos(yaw)*cameraDistance);
+  camera.position.lerp(desired,.24);camera.lookAt(focus);arm.visible=false;
+ }else{camera.rotation.y=yaw;camera.rotation.x=pitch;camera.position.copy(player.pos).y+=.55;arm.visible=true}
+}
+function toggleCamera(){thirdPerson=!thirdPerson;document.querySelector('#viewBtn').textContent=thirdPerson?'👁 منظور ثالث':'👁 منظور أول';toast(thirdPerson?'منظور الشخص الثالث':'منظور الشخص الأول')}
 function hit(force=false){const stamp=performance.now();if(!force&&stamp-lastRaycast<110)return target;lastRaycast=stamp;ray.setFromCamera(new THREE.Vector2(0,0),camera);let a=ray.intersectObjects([...meshes.values()],false);target=a.length&&a[0].distance<6?a[0]:null;return target}
 function breakBlock(){let h=hit(true);if(!h)return;let p=h.object.position,t=h.object.userData.type;spawnBlockBits(p,t);playSfx('break');swingHand();remove(p.x,p.y,p.z);inventory[t]=(inventory[t]||0)+1;xp+=1;level=1+Math.floor(xp/25);updateHUD();save();toast('جمعت '+blockName[t]+' +1')}
 function placeBlock(){let h=hit(true);if(!h)return;let n=h.face.normal.clone();let p=h.object.position.clone().add(n);let px=Math.round(p.x),py=Math.round(p.y),pz=Math.round(p.z);if(Math.abs(px-player.pos.x)<1&&Math.abs(pz-player.pos.z)<1&&Math.abs(py-player.pos.y)<2)return;if((inventory[types[selected]]||0)<1){toast('ما عندك من هذا المكعب!');return}add(px,py,pz,types[selected]);playSfx('place');swingHand();inventory[types[selected]]--;updateHUD();save()}
 renderer.domElement.addEventListener('click',()=>{if(!locked&&!isMobile())renderer.domElement.requestPointerLock()});document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.45,Math.min(1.45,pitch))});document.addEventListener('mousedown',e=>{if(!locked||builderOpen||document.querySelector('#craft').style.display==='grid'||document.querySelector('#settings').style.display==='grid')return;if(e.button===0){if(!attackMob())breakBlock()}if(e.button===2)placeBlock()});document.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code.startsWith('Digit'))select(Math.max(0,Math.min(7,Number(e.code.slice(5))-1)));if(e.code==='Space'&&player.ground)player.vel.y=8;if(e.code==='KeyC')toggleCraft();if(e.code==='KeyF')attackMob();if(e.code==='KeyB')toggleBuilder();if(e.code==='KeyR'&&builderOpen)rotateBlueprint();if(e.code==='Enter'&&builderOpen)placeBlueprint();if(e.code==='KeyQ'){thirdPerson=!thirdPerson;toast(thirdPerson?'منظور الشخص الثالث':'منظور الشخص الأول')}if(e.code==='ShiftLeft'||e.code==='ShiftRight')sprinting=true;if(e.code==='Escape')save()});addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='ShiftLeft'||e.code==='ShiftRight')sprinting=false});
-let mobile={};let sprinting=false;document.querySelectorAll('[data-m]').forEach(b=>{let k=b.dataset.m;b.addEventListener('touchstart',e=>{e.preventDefault();mobile[k]=true},{passive:false});['touchend','touchcancel'].forEach(ev=>b.addEventListener(ev,()=>mobile[k]=false))});document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('touchstart',e=>{e.preventDefault();let a=b.dataset.act;if(a==='interact'){if(!attackMob())breakBlock()}if(a==='builder')toggleBuilder();if(a==='jump'&&player.ground)player.vel.y=8},{passive:false}));
+addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code.startsWith('Digit'))select(Math.max(0,Math.min(7,Number(e.code.slice(5))-1)));if(e.code==='Space'&&player.ground)player.vel.y=8;if(e.code==='KeyC')toggleCraft();if(e.code==='KeyF')attackMob();if(e.code==='KeyB')toggleBuilder();if(e.code==='KeyR'&&builderOpen)rotateBlueprint();if(e.code==='Enter'&&builderOpen)placeBlueprint();if(e.code==='KeyQ')toggleCamera()if(e.code==='ShiftLeft'||e.code==='ShiftRight')sprinting=true;if(e.code==='Escape')save()});addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='ShiftLeft'||e.code==='ShiftRight')sprinting=false});
+let mobile={},sprinting=false;
+document.querySelectorAll('[data-m]').forEach(b=>{let k=b.dataset.m;b.addEventListener('pointerdown',e=>{e.preventDefault();mobile[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>mobile[k]=false))});
+const interactButton=document.querySelector('[data-act="interact"]');let interactTimer=null,placedByHold=false;
+interactButton.addEventListener('pointerdown',e=>{e.preventDefault();placedByHold=false;interactTimer=setTimeout(()=>{placeBlock();placedByHold=true},420)});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>interactButton.addEventListener(ev,()=>{if(interactTimer)clearTimeout(interactTimer);interactTimer=null;if(!placedByHold&&!builderOpen){if(!attackMob())breakBlock()}}));
+document.querySelector('[data-act="builder"]').addEventListener('pointerdown',e=>{e.preventDefault();toggleBuilder()});
+document.querySelector('[data-act="jump"]').addEventListener('pointerdown',e=>{e.preventDefault();if(player.ground)player.vel.y=8});
+document.querySelector('#viewBtn').onclick=toggleCamera;
+renderer.domElement.addEventListener('wheel',e=>{if(thirdPerson){cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.008,3.2,9);e.preventDefault()}},{passive:false});
 let touchX=0,touchY=0;renderer.domElement.addEventListener('touchstart',e=>{if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length!==1)return;let t=e.touches[0],dx=t.clientX-touchX,dy=t.clientY-touchY;yaw-=dx*.006;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*.006));touchX=t.clientX;touchY=t.clientY},{passive:true});
 function isMobile(){return matchMedia('(pointer:coarse)').matches}
 // Smart building studio: procedural house, farm and utility blueprints
@@ -144,6 +173,13 @@ updateHUD();setMusicButton();
 
 function canMoveTo(x,z){const low=Math.floor(player.pos.y-.35),high=Math.floor(player.pos.y+.25);for(const y of [low,high]){if(blocks.has(key(Math.round(x),y,Math.round(z))))return false}return true}
 let last=performance.now();function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-last)/1000,.04);last=now;let f=(keys.KeyW||keys.ArrowUp||mobile.forward?1:0)-(keys.KeyS||keys.ArrowDown||mobile.back?1:0),s=(keys.KeyD||keys.ArrowRight||mobile.right?1:0)-(keys.KeyA||keys.ArrowLeft||mobile.left?1:0);let dir=new THREE.Vector3(s,0,-f);if(dir.lengthSq())dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);let speed=(sprinting||keys.ShiftLeft?7.2:5);const nx=player.pos.x+dir.x*speed*dt,nz=player.pos.z+dir.z*speed*dt;if(canMoveTo(nx,player.pos.z))player.pos.x=nx;if(canMoveTo(player.pos.x,nz))player.pos.z=nz;player.vel.y-=22*dt;player.pos.y+=player.vel.y*dt;let ground=terrainHeight(Math.round(player.pos.x),Math.round(player.pos.z))+1.9;if(player.pos.y<ground){player.pos.y=ground;player.vel.y=0;player.ground=true}else player.ground=false;if(player.pos.y< -8){player.pos.set(0,7,0);player.vel.set(0,0,0)}look();avatar.visible=thirdPerson;avatar.position.set(player.pos.x,player.pos.y-1.85,player.pos.z);avatar.rotation.y=yaw;avatarLimbs.forEach((l,i)=>l.rotation.x=Math.sin(walkPhase+(i%2)*Math.PI)*(moving?0.55:0.025));updateSurvival(dt,now);updateEnemies(dt,now);updatePassive(dt,now);updateAtmosphere(dt);const moving=dir.lengthSq()>0;walkPhase+=dt*(moving?10:2);arm.position.y=-.48+(moving?Math.sin(walkPhase)*.035:0);arm.rotation.x=handSwing>0?-.75*handSwing:Math.sin(walkPhase)*.035;handSwing=Math.max(0,handSwing-dt*4.8);if(moving&&player.ground){stepClock+=dt;if(stepClock>.48){playSfx('step');stepClock=0}}renderer.render(scene,camera)}requestAnimationFrame(animate);
-function start(){document.body.classList.add('playing');document.querySelector('#overlay').style.display='none';initAudio();if(isMobile()){document.querySelector('#hint').textContent='اسحب الشاشة لتدوير المنظور · 🏗 لفتح ورشة البناء · ⛏ للتفاعل · ⬆ للقفز';if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}else toast('انقر داخل العالم لتفعيل تحريك الكاميرا')}document.querySelector('#start').onclick=start;document.querySelector('#new').onclick=()=>{if(confirm('إنشاء عالم جديد؟ سيتم استبدال العالم المحفوظ.')){localStorage.removeItem('cubeWorld');location.reload()}};
-addEventListener('beforeunload',save);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+async function start(){
+ document.body.classList.add('playing');document.querySelector('#overlay').style.display='none';initAudio();
+ if(isMobile()){
+  document.querySelector('#hint').textContent='اسحب لتدوير الكاميرا · ⛏ اضغط للكسر أو اضغط مطولاً للبناء · 🏗 الورشة · Q المنظور';
+  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{}
+  try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch{}
+ }else toast('WASD حركة · B ورشة البناء · Q تبديل المنظور');
+}document.querySelector('#start').onclick=start;document.querySelector('#new').onclick=()=>{if(confirm('إنشاء عالم جديد؟ سيتم استبدال العالم المحفوظ.')){localStorage.removeItem('cubeWorld');location.reload()}};
+addEventListener('beforeunload',save);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth>innerHeight?80:72;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
