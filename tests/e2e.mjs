@@ -38,6 +38,14 @@ try {
   assert.equal(await page.locator("#settings").evaluate(e => getComputedStyle(e).display), "none", "settings panel should close");
   await page.locator("#musicBtn").click();
   assert.ok((await page.locator("#musicBtn").textContent()).includes("الموسيقى"));
+  await page.keyboard.press("b");
+  assert.equal(await page.locator("#builder").evaluate(e => getComputedStyle(e).display), "grid", "builder should open with B");
+  await page.locator('[data-blueprint="farm"]').click();
+  await page.keyboard.press("r");
+  assert.ok((await page.locator("#buildStatus").textContent()).includes("90"), "blueprint should rotate with R");
+  await page.locator("#placeBuild").click();
+  assert.equal(await page.locator("#builder").evaluate(e => getComputedStyle(e).display), "none", "placing a blueprint should close builder");
+  assert.ok((await page.locator("#toast").textContent()).includes("مزرعة"), "farm blueprint should be built");
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await pauseAnimation(mobile);
   mobile.on("pageerror", error => failures.push("mobile: " + error.message));
@@ -45,10 +53,18 @@ try {
   await mobile.waitForFunction(() => window.__cubeReady === true, { timeout: 30000 });
   const layout = await mobile.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
   assert.ok(layout.scroll <= layout.width + 1, "mobile layout should not overflow horizontally: " + JSON.stringify(layout));
-  assert.equal(await mobile.locator("#mobile [data-act]").count(), 5, "mobile should expose all five action controls");
+  assert.equal(await mobile.locator("#mobile [data-act]").count(), 3, "mobile should expose only three compact action controls");
   assert.equal(await mobile.locator("#hotbar .slot").count(), 8, "eight block slots should be available");
   await mobile.locator("#start").tap();
   assert.equal(await mobile.locator("#overlay").evaluate(e => getComputedStyle(e).display), "none", "mobile start button should launch the game");
+  assert.equal(await mobile.locator("#rotateNotice").evaluate(e => getComputedStyle(e).display), "grid", "portrait play should request landscape");
+  await mobile.setViewportSize({ width: 844, height: 390 });
+  assert.equal(await mobile.locator("#rotateNotice").evaluate(e => getComputedStyle(e).display), "none", "landscape play should hide rotate notice");
+  await mobile.locator('[data-act="builder"]').tap();
+  assert.equal(await mobile.locator("#builder").evaluate(e => getComputedStyle(e).display), "grid", "compact builder button should open the studio");
+  await mobile.locator('[data-blueprint="starter"]').tap();
+  await mobile.locator("#placeBuild").tap();
+  assert.ok((await mobile.locator("#toast").textContent()).includes("بيت صغير"), "mobile should place a house blueprint");
   assert.equal(failures.length, 0, "uncaught browser errors: " + failures.join(" | "));
   console.log("PASS: 3D boot, settings, sound toggles, weather toggle, eight block slots, mobile controls and responsive layout.");
 } finally {
