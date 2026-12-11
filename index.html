@@ -821,7 +821,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 }
 
 
-/* v1.6.2 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
+/* v1.6.3 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
 html body #sidebar{
  position:fixed!important;
  top:8px!important;
@@ -851,6 +851,15 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
 @media(max-width:860px){
  html body #sidebar{width:min(320px,calc(100vw - 16px))!important;top:8px!important;bottom:8px!important;height:auto!important}
 }
+
+
+/* v1.6.3 — اختصار درج مصادر المادة من داخل السبورة */
+#showSourcesQuick{border:1px solid var(--line)!important;background:var(--panel3)!important;color:var(--text)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:700!important;white-space:nowrap}
+#worksidePanel.sources-drawer-open{position:fixed!important;top:12px!important;left:12px!important;bottom:12px!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;z-index:1300!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;box-shadow:0 20px 70px #0009!important;animation:sourcesDrawerIn .2s ease-out}
+#worksidePanel.sources-drawer-open>.panel{margin:0!important}
+body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#08051599;backdrop-filter:blur(2px);z-index:1299}
+@keyframes sourcesDrawerIn{from{transform:translateX(-18px);opacity:.7}to{transform:translateX(0);opacity:1}}
+@media(max-width:700px){#worksidePanel.sources-drawer-open{left:8px!important;top:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important}}
 
 </style></head>
 <body>
@@ -1111,6 +1120,7 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
       <div class="study-page-switch" role="tablist" aria-label="صفحات الدرس">
        <button type="button" id="showBoardPage" class="active" aria-selected="true">✎ السبورة والشرح</button>
        <button type="button" id="showSourcePage" aria-selected="false">▤ الملف الأصلي</button>
+       <button type="button" id="showSourcesQuick" title="إظهار مصادر المادة">▤ مصادر المادة</button>
        <button type="button" id="addSourceQuick" title="إضافة ملف للمادة" aria-label="إضافة ملف للمادة">＋</button>
       </div>
       <section id="lessonBoardPage" class="study-page-view">
@@ -1137,7 +1147,7 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
      </div>
     </div>
    </div>
-   <aside class="workside">
+   <aside class="workside" id="worksidePanel">
     <div class="panel"><div class="section-head" style="margin:0 0 12px"><h2 style="font-size:16px">مصادر المادة</h2><span class="small muted" id="sourceCount">0</span></div>
      <button type="button" class="source-add" id="pickFiles"><span class="upload-icon">＋</span><strong>رفع ملف للدراسة</strong><small>PDF، صور، Word، TXT أو Markdown · يمكنك اختيار عدة ملفات</small></button>
      <input id="sourceFiles" type="file" accept=".pdf,.txt,.md,.docx,.png,.jpg,.jpeg,.webp,.bmp,text/plain,application/pdf,image/*,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
@@ -1162,7 +1172,7 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.2</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.3</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
@@ -2408,6 +2418,11 @@ function applyMode(mode,save=true){
 }
 
 $("#newBook").onclick=$("#newBook2").onclick=askCreate;const quickCreate=$("#quickCreate"),quickLibrary=$("#quickLibrary"),quickSettings=$("#quickSettings");if(quickCreate)quickCreate.onclick=askCreate;if(quickLibrary)quickLibrary.onclick=()=>showView("library");if(quickSettings)quickSettings.onclick=()=>showView("settings");$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>{const open=$("#sidebar").classList.toggle("open");document.body.classList.toggle("sidebar-visible",open)};
+ 
+ $("#showSourcesQuick").onclick=()=>{const p=$("#worksidePanel"),open=p.classList.toggle("sources-drawer-open");document.body.classList.toggle("sources-drawer-visible",open);$("#showSourcesQuick").setAttribute("aria-expanded",String(open));};
+ document.addEventListener("click",e=>{if(document.body.classList.contains("sources-drawer-visible")&&!e.target.closest("#worksidePanel")&&!e.target.closest("#showSourcesQuick")){$("#worksidePanel").classList.remove("sources-drawer-open");document.body.classList.remove("sources-drawer-visible");$("#showSourcesQuick").setAttribute("aria-expanded","false")}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("sources-drawer-visible")){$("#worksidePanel").classList.remove("sources-drawer-open");document.body.classList.remove("sources-drawer-visible");$("#showSourcesQuick").setAttribute("aria-expanded","false")}});
+
  on("#showBoardPage","click",()=>setStudyPage("board"));
  on("#showSourcePage","click",()=>setStudyPage("source"));
  on("#addSourceQuick","click",()=>$("#pickFiles").click());
