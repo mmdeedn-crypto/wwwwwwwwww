@@ -803,10 +803,19 @@ body{min-height:100vh;min-height:100dvh}
    <div class="view-head"><div><h1>الإعدادات</h1><p>إعدادات تشغيل مِداد والصوت والخصوصية.</p></div></div>
    <div class="panel" style="margin-top:14px"><h3>الصوت</h3>
     <p class="muted small">يقرأ مِداد الدرس بصوت عربي. «تلقائي» يستخدم صوت العربية الموجود في جهازك (سريع وبدون انقطاع)، وإن لم يوجد يحاول الصوت العصبي.</p>
-    <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="auto">تلقائي (موصى به)</option><option value="device">صوت الجهاز</option><option value="neural">الصوت العصبي (يحتاج تنزيل أولي)</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
+    <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="auto">تلقائي (موصى به)</option><option value="device">صوت الجهاز</option><option value="neural">الصوت العصبي (يحتاج تنزيل أولي)</option><option value="cloud">صوت OpenAI الطبيعي (يحتاج مفتاح OpenAI)</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
     <p class="muted small" id="voiceStatus"></p></div>
-   <div class="panel"><h3>المدرّس الذكي المحلي</h3>
-    <p class="muted small">الشرح الذكي يعمل داخل المتصفح دون مفتاح API. قد يحتاج النموذج النصي إلى تنزيل أولي ومساحة ذاكرة تقارب 1 غيغابايت أثناء التشغيل. النموذج الصغير قد يخطئ في العربية؛ لذلك يعتمد التلخيص والقراءة أساساً على نص ملفك نفسه.</p>
+   <div class="panel"><h3>ربط نموذج ذكاء اصطناعي</h3>
+    <p class="muted small">اربط OpenRouter أو OpenAI أو Gemini أو أي واجهة متوافقة مع OpenAI. المفتاح يُحفظ على هذا الجهاز فقط؛ لا تستخدم جهازاً عاماً.</p>
+    <div class="field"><label for="apiProvider">مزود النموذج</label><select id="apiProvider"><option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="custom">واجهة متوافقة مخصصة</option></select></div>
+    <div class="field"><label for="apiModel">اسم النموذج</label><input id="apiModel" placeholder="openai/gpt-4o-mini أو gemini-2.0-flash"></div>
+    <div class="field" id="apiBaseWrap" hidden><label for="apiBase">عنوان API الأساسي</label><input id="apiBase" placeholder="https://example.com/v1"></div>
+    <div class="field"><label for="apiKey">مفتاح API</label><input id="apiKey" type="password" autocomplete="off" placeholder="ألصق مفتاح النموذج هنا"></div>
+    <div class="teacher-actions"><button class="primary" id="saveApiSettings" type="button">حفظ الإعدادات</button><button class="softbtn" id="testApiConnection" type="button">اختبار الاتصال</button><button class="softbtn" id="clearApiSettings" type="button">مسح المفتاح</button></div>
+    <p class="muted small" id="apiStatus" role="status">لم يتم ربط نموذج خارجي بعد.</p>
+   </div>
+   <div class="panel"><h3>المدرّس الذكي المحلي (بديل)</h3>
+    <p class="muted small">يعمل دون مفتاح API، لكنه يحتاج تنزيل نموذج كبير لأول مرة وذاكرة مناسبة.</p>
     <p class="muted small" id="localAiStatus">سيبدأ التحميل عند أول شرح أو سؤال.</p><button class="primary" id="prepareLocalAI" type="button">تهيئة المدرّس المحلي</button></div>
    <div class="panel"><h3>البيانات والخصوصية</h3>
     <p class="muted small">تُحفظ موادك الدراسية ومصادرك محلياً في قاعدة بيانات المتصفح (IndexedDB). حذف بيانات المتصفح قد يؤدي إلى فقدانها؛ صدّر نسخة احتياطية للاحتفاظ بها.</p>
@@ -891,16 +900,15 @@ body{min-height:100vh;min-height:100dvh}
 <script>
 window.MIDAD_AVATAR="data:image/jpeg;base64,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";
 let pdfReady=false;
-function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=()=>rej(Error("fail "+src));document.head.append(sc)})}
+const loadedScripts=new Set();
+function loadScript(src,timeout=25000){return new Promise((res,rej)=>{if(loadedScripts.has(src)){res();return}const sc=document.createElement("script");let done=false;const finish=e=>{if(done)return;done=true;clearTimeout(timer);if(e){sc.remove();rej(Error("تعذر تحميل المكتبة من "+src))}else{loadedScripts.add(src);res()}};const timer=setTimeout(()=>finish(Error("timeout")),timeout);sc.src=src;sc.async=true;sc.onload=()=>finish();sc.onerror=()=>finish(Error("network"));document.head.append(sc)})}
 async function ensurePdfJs(){
  if(!window.pdfjsLib){
-  try{await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");if(window.pdfjsLib&&!pdfjsLib.GlobalWorkerOptions.workerSrc)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"}catch{}
+  const urls=["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js","https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"];
+  for(const url of urls){try{await loadScript(url);if(window.pdfjsLib)break}catch(e){console.warn("PDF CDN failed",url,e)}}
  }
- if(!window.pdfjsLib)throw Error("تعذر تحميل قارئ PDF (يحتاج اتصالاً بالإنترنت أول مرة). تحقق من الاتصال ثم حدّث الصفحة.");
- if(!pdfReady){
-  if(!pdfjsLib.GlobalWorkerOptions.workerSrc)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  pdfReady=true;
- }
+ if(!window.pdfjsLib)throw Error("تعذر تحميل قارئ PDF من المصادر البديلة. تحقق من الإنترنت أو جرّب ملفاً أصغر.");
+ if(!pdfReady){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";pdfReady=true}
  return pdfjsLib;
 }
 // الخطوط والترميزات (CMap) ضرورية لقراءة العربية من ملفات PDF التي لا تحمل جدول ToUnicode
@@ -1212,10 +1220,11 @@ function isGoodArabic(text){
 
 async function ensureOCRWorker(){
  if(!window.Tesseract){
-  try{await loadScript("https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js")}
-  catch{try{await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js")}catch{throw Error("تعذر تحميل محرك التعرّف الضوئي (OCR). تحقق من الإنترنت ثم أعد المحاولة.")}}
+  const urls=["https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js","https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js","https://unpkg.com/tesseract.js@5.1.0/dist/tesseract.min.js"];
+  let ok=false;for(const url of urls){try{await loadScript(url);if(window.Tesseract){ok=true;break}}catch(e){console.warn("OCR CDN failed",url,e)}}
+  if(!ok)throw Error("تعذر تحميل محرك OCR من المصادر البديلة. تحقق من الإنترنت ثم أعد المحاولة.");
  }
- const attempts=[()=>Tesseract.createWorker("ara+eng"),()=>Tesseract.createWorker("ara+eng",1,{langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/ara/4.0.0_best_int",gzip:true})];
+ const attempts=[()=>Tesseract.createWorker("ara+eng"),()=>Tesseract.createWorker("ara+eng",1,{langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/ara/4.0.0_best_int",gzip:true}),()=>Tesseract.createWorker("ara+eng",1,{langPath:"https://tessdata.projectnaptha.com/4.0.0",gzip:true})];
  let last=null;
  for(const make of attempts){try{return await withTimeout(make(),120000,"انتهت مهلة تحميل بيانات اللغة العربية للـOCR")}catch(e){last=e;console.warn("OCR worker attempt failed",e)}}
  throw Error("تعذر تجهيز التعرّف الضوئي العربي: "+(last?.message||last)+". تأكد من اتصال الإنترنت.");
@@ -1245,10 +1254,13 @@ async function extractImage(file){
  }finally{await worker.terminate();canvas.width=canvas.height=1}
 }
 async function extractDOCX(file){
- if(!window.mammoth)await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js";sc.onload=res;sc.onerror=()=>rej(Error("تعذر تحميل قارئ Word. تحقق من الاتصال."));document.head.append(sc)});
- const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()}),value=String(result.value||"").trim();
- if(!value)throw Error("ملف Word لا يحتوي نصاً قابلاً للاستخراج.");
- return paginateText(value);
+ if(!window.mammoth){
+  const urls=["https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js","https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js","https://unpkg.com/mammoth@1.9.0/mammoth.browser.min.js"];
+  let ok=false;for(const url of urls){try{await loadScript(url);if(window.mammoth){ok=true;break}}catch(e){console.warn("Word reader CDN failed",url,e)}}
+  if(!ok)throw Error("تعذر تحميل قارئ Word من المصادر البديلة. جرّب حفظ الملف بصيغة DOCX أو PDF.");
+ }
+ const result=await withTimeout(mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()}),45000,"انتهت مهلة قراءة ملف Word");
+ const value=String(result.value||"").trim();if(!value)throw Error("ملف Word لا يحتوي نصاً قابلاً للاستخراج أو قد يكون تالفاً.");return paginateText(value);
 }
 async function extractPDF(file,forceOCR=false){
  const lib=await ensurePdfJs(),buf=await file.arrayBuffer();let pdf;
