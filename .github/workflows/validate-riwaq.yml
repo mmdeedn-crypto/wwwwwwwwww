@@ -17,7 +17,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('site/index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
             .map(m => m[1]).filter(s => s.trim());
           if (!scripts.length) throw new Error('No inline JavaScript found');
           scripts.forEach((source, i) => {
@@ -27,7 +27,7 @@ jobs:
           for (const required of ['async function fetchWithTimeout', 'async function ensurePdfJs', 'function boardShow', 'function tx(']) {
             if (!html.includes(required)) throw new Error('Required runtime helper missing: ' + required);
           }
-          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
           const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
           console.log('Validated ' + scripts.length + ' inline scripts and required runtime helpers.');
