@@ -802,7 +802,7 @@ body{min-height:100vh;min-height:100dvh}
   <section id="settingsView" style="display:none">
    <div class="view-head"><div><h1>الإعدادات</h1><p>إعدادات تشغيل مِداد والصوت والخصوصية.</p></div></div>
    <div class="panel" style="margin-top:14px"><h3>الصوت</h3>
-    <p class="muted small">يقرأ مِداد الدرس بصوت عربي. «تلقائي» يستخدم صوت العربية الموجود في جهازك (سريع وبدون انقطاع)، وإن لم يوجد يحاول الصوت العصبي.</p>
+    <p class="muted small">يقرأ مِداد الدرس بصوت عربي. «تلقائي» يجرّب الصوت العصبي العربي أولاً ثم صوت الجهاز. ويمكن اختيار صوت OpenAI الطبيعي عند ربط مفتاح OpenAI.</p>
     <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="auto">تلقائي (موصى به)</option><option value="device">صوت الجهاز</option><option value="neural">الصوت العصبي (يحتاج تنزيل أولي)</option><option value="cloud">صوت OpenAI الطبيعي (يحتاج مفتاح OpenAI)</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
     <p class="muted small" id="voiceStatus"></p></div>
    <div class="panel"><h3>ربط نموذج ذكاء اصطناعي</h3>
@@ -890,7 +890,7 @@ body{min-height:100vh;min-height:100dvh}
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مِداد AI &nbsp; v1.1.0</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مِداد AI &nbsp; v1.2.0</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
@@ -1819,22 +1819,24 @@ function pickArabicVoice(voices){
  return ar.slice().sort((a,b)=>score(b)-score(a))[0];
 }
 async function resolveEngines(){
- if(voiceEngine==="neural")return["neural"];
- const voices=await voicesReady(),v=pickArabicVoice(voices);
- // بعض الأجهزة (أندرويد) لا تعرض قائمة الأصوات لكنها تنطق العربية عند تحديد اللغة، فنجرّبها أولاً
- if(v||!voices.length)return voiceEngine==="auto"?["device","neural"]:["device"];
- if(voiceEngine==="device")throw Error("لا يوجد صوت عربي في جهازك. ثبّت حزمة الصوت العربي من إعدادات الجهاز (اللغة ← تحويل النص إلى كلام) أو اختر «الصوت العصبي» من الإعدادات.");
- return["neural"];
+ if(voiceEngine==="cloud"){const c=readApiConfig();if(c.provider!=="openai"||!c.key)throw Error("الصوت الطبيعي يحتاج اختيار OpenAI وحفظ مفتاحه في إعدادات النماذج.");return["cloud"]}
+ if(voiceEngine==="neural")return["neural","device"];
+ const voices=await voicesReady();if(voiceEngine==="auto")return["neural","device"];
+ const v=pickArabicVoice(voices);if(v||!voices.length)return["device","neural"];
+ throw Error("لا يوجد صوت عربي في جهازك. اختر تلقائي أو الصوت العصبي.");
 }
 async function ensureArabicTTS(){
  if(arabicTTS)return arabicTTS;if(arabicTTSError)throw Error(arabicTTSError);
  if(!arabicTTSPromise){
   arabicTTSPromise=(async()=>{
    const status=$("#lessonStatus");if(status)status.textContent="جارٍ تحميل الصوت العربي العصبي (مرة واحدة)...";
-   const mod=await withTimeout(import("https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm"),60000,"تعذر تحميل مكتبة الصوت العصبي");
-   const tts=await withTimeout(mod.NabraTTS.load({dtype:"fp16",device:"auto",onProgress:p=>{if(status&&p.total)status.textContent="تحميل الصوت العربي: "+Math.round(p.loaded/p.total*100)+"%"}}),240000,"انتهت مهلة تحميل الصوت العصبي");
-   arabicTTS=tts;if(status)status.textContent="الصوت العربي العصبي جاهز.";return tts;
-  })().catch(e=>{arabicTTSError=e?.message||"تعذر تحميل الصوت العربي العصبي";arabicTTSPromise=null;throw e});
+   const mod=await importFirst(["https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm","https://esm.sh/nabra-tts"]);
+   let tts,last;for(const config of [{dtype:"fp16",device:"auto"},{dtype:"q8",device:"wasm"},{dtype:"fp32",device:"wasm"}]){
+    try{tts=await withTimeout(mod.NabraTTS.load({...config,onProgress:p=>{if(status&&p.total)status.textContent="تحميل الصوت العربي: "+Math.round(p.loaded/p.total*100)+"%"}}),240000,"انتهت مهلة تحميل الصوت العصبي");break}
+    catch(e){last=e;console.warn("Nabra TTS configuration failed",config,e)}
+   }
+   if(!tts)throw last||Error("تعذر تهيئة محرك الصوت العصبي");arabicTTS=tts;if(status)status.textContent="الصوت العربي العصبي جاهز.";return tts;
+  })().catch(e=>{arabicTTSPromise=null;throw e});
  }
  return arabicTTSPromise;
 }
@@ -1885,10 +1887,19 @@ async function neuralSpeakChunks(chunks,start,run,onChunk){
   if(run!==lessonRunId)return"interrupted";
  }
 }
+async function cloudSpeakChunks(chunks,start,run,onChunk){
+ const c=readApiConfig();if(c.provider!=="openai"||!c.key)throw Error("اختر OpenAI واحفظ مفتاح API لتشغيل الصوت الطبيعي.");
+ for(let i=start;i<chunks.length;i++){
+  if(run!==lessonRunId)return"interrupted";onChunk(i);
+  const res=await fetchWithTimeout("https://api.openai.com/v1/audio/speech",{method:"POST",headers:{Authorization:"Bearer "+c.key,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-4o-mini-tts",voice:"coral",input:chunks[i],instructions:"اقرأ النص العربي بصوت عربي طبيعي وواضح وودود، بسرعة معتدلة، مع نطق سليم للأسماء والمصطلحات.",response_format:"mp3"})},90000);
+  if(!res.ok){let d={};try{d=await res.json()}catch{}throw Error("فشل توليد الصوت: "+(d?.error?.message||"HTTP "+res.status))}
+  await playBlob(await res.blob());if(run!==lessonRunId)return"interrupted";
+ }
+}
 async function speakChunksWith(engines,chunks,start,run,onChunk){
  let lastErr=null;
  for(const e of engines){
-  try{activeEngine=e;return e==="device"?await deviceSpeakChunks(chunks,start,run,onChunk):await neuralSpeakChunks(chunks,start,run,onChunk)}
+  try{activeEngine=e;return e==="device"?await deviceSpeakChunks(chunks,start,run,onChunk):e==="cloud"?await cloudSpeakChunks(chunks,start,run,onChunk):await neuralSpeakChunks(chunks,start,run,onChunk)}
   catch(err){lastErr=err;if(run!==lessonRunId)return"interrupted";console.warn("Voice engine failed:",e,err)}
  }
  throw lastErr||Error("لا يتوفر محرك صوت");
@@ -1930,12 +1941,12 @@ function stopLesson(clear=false){
 function stopAnswerAudio(){lessonRunId++;stopCurrentAudio();answerSpeechActive=false;try{window.speechSynthesis?.cancel()}catch{}deviceUtts.length=0}
 function pauseLesson(){
  if(!lessonActive||lessonPaused)return;lessonPaused=true;
- if(activeEngine==="neural"&&currentAudio){try{currentAudio.pause()}catch{}}else{try{window.speechSynthesis?.cancel()}catch{}}
+ if((activeEngine==="neural"||activeEngine==="cloud")&&currentAudio){try{currentAudio.pause()}catch{}}else{try{window.speechSynthesis?.cancel()}catch{}}
  updateLessonUI();
 }
 function resumeLesson(){
  if(!lessonActive||!lessonPaused)return;lessonPaused=false;
- if(activeEngine==="neural"&&currentAudio){currentAudio.play().catch(()=>{});updateLessonUI();return}
+ if((activeEngine==="neural"||activeEngine==="cloud")&&currentAudio){currentAudio.play().catch(()=>{});updateLessonUI();return}
  runLesson();
 }
 function restartChunk(){if(lessonActive&&!lessonPaused){runLesson()}}
