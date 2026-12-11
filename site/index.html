@@ -821,7 +821,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 }
 
 
-/* v1.6.3 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
+/* v1.6.4 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
 html body #sidebar{
  position:fixed!important;
  top:8px!important;
@@ -853,13 +853,55 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
 }
 
 
-/* v1.6.3 — اختصار درج مصادر المادة من داخل السبورة */
+/* v1.6.4 — اختصار درج مصادر المادة من داخل السبورة */
 #showSourcesQuick{border:1px solid var(--line)!important;background:var(--panel3)!important;color:var(--text)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:700!important;white-space:nowrap}
 #worksidePanel.sources-drawer-open{position:fixed!important;top:12px!important;left:12px!important;bottom:12px!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;z-index:1300!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;box-shadow:0 20px 70px #0009!important;animation:sourcesDrawerIn .2s ease-out}
 #worksidePanel.sources-drawer-open>.panel{margin:0!important}
 body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#08051599;backdrop-filter:blur(2px);z-index:1299}
 @keyframes sourcesDrawerIn{from{transform:translateX(-18px);opacity:.7}to{transform:translateX(0);opacity:1}}
 @media(max-width:700px){#worksidePanel.sources-drawer-open{left:8px!important;top:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important}}
+
+
+/* v1.6.4 — مصادر المادة كاختصار + عرض الدرس المقسوم */
+#workspace.board-mode{grid-template-columns:minmax(0,1fr)!important}
+#workspace.board-mode #worksidePanel{display:none!important}
+#workspace.board-mode #worksidePanel.sources-drawer-open{
+ display:flex!important;position:fixed!important;top:14px!important;right:14px!important;left:auto!important;bottom:14px!important;
+ width:min(390px,calc(100vw - 28px))!important;height:auto!important;max-height:calc(100dvh - 28px)!important;
+ overflow-y:auto!important;z-index:1300!important;padding:0!important;flex-direction:column!important;gap:12px!important;
+ box-shadow:0 22px 70px #000b!important;border:1px solid var(--line)!important;border-radius:20px!important;
+}
+#workspace.board-mode #worksidePanel.sources-drawer-open>.panel{margin:0!important}
+body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#08051599;backdrop-filter:blur(3px);z-index:1299}
+#showSourcesQuick{border:1px solid var(--line)!important;background:var(--panel3)!important;color:var(--text)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:800!important;white-space:nowrap}
+.lesson-split-view{display:block;min-width:0}
+.lesson-split-view.split-active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;width:100%;max-width:none}
+.lesson-split-view.split-active>.study-page-view{display:block!important;min-width:0;width:100%;height:calc(100dvh - 230px);min-height:440px}
+.lesson-split-view.split-active #lessonBoardPage .acad{display:block!important;width:100%;margin:0!important}
+.lesson-split-view.split-active #lessonBoardPage .acad-main{width:100%;height:100%}
+.lesson-split-view.split-active #lessonBoardPage .acad-board{height:calc(100dvh - 310px)!important;min-height:380px;max-height:none;overflow:auto}
+.lesson-split-view.split-active #lessonSourcePage .acad-page{display:flex!important;flex-direction:column;width:100%;height:100%;max-width:none;margin:0}
+.lesson-split-view.split-active #lessonSourcePage .ap-view{height:calc(100dvh - 275px)!important;min-height:380px;max-height:none;flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:12px}
+.lesson-split-view.split-active #lessonSourcePage .ap-view img{width:100%;height:auto;max-width:100%;object-fit:contain}
+#boardTab.board-fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;overflow:auto!important;z-index:99999!important;box-sizing:border-box!important;padding:16px!important;margin:0!important;background:var(--bg)!important}
+#boardTab.board-fullscreen>*{max-width:none!important;width:100%!important;margin-inline:0!important}
+#boardTab.board-fullscreen .teacher-full-head{top:-16px!important;margin:-16px -16px 14px!important}
+#boardTab.board-fullscreen .study-page-switch{margin-bottom:10px}
+#boardTab.board-fullscreen .lesson-split-view.split-active{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+#boardTab.board-fullscreen .lesson-split-view.split-active>.study-page-view{height:calc(100dvh - 245px);min-height:400px}
+#boardTab.board-fullscreen .lesson-split-view.split-active #lessonBoardPage .acad-board{height:calc(100dvh - 320px)!important}
+#boardTab.board-fullscreen .lesson-split-view.split-active #lessonSourcePage .ap-view{height:calc(100dvh - 270px)!important}
+#boardTab.board-fullscreen .board-full-actions{display:none}
+@media(max-width:760px){
+ .lesson-split-view.split-active{grid-template-columns:minmax(0,1fr)!important}
+ .lesson-split-view.split-active>.study-page-view{height:auto;min-height:360px}
+ .lesson-split-view.split-active #lessonBoardPage .acad-board{height:60vh!important;min-height:360px}
+ .lesson-split-view.split-active #lessonSourcePage .ap-view{height:60vh!important;min-height:360px}
+ #boardTab.board-fullscreen .lesson-split-view.split-active{grid-template-columns:minmax(0,1fr)!important}
+ #boardTab.board-fullscreen .lesson-split-view.split-active>.study-page-view{height:auto;min-height:42vh}
+ #boardTab.board-fullscreen .lesson-split-view.split-active #lessonBoardPage .acad-board{height:44vh!important;min-height:300px}
+ #boardTab.board-fullscreen .lesson-split-view.split-active #lessonSourcePage .ap-view{height:44vh!important;min-height:300px}
+}
 
 </style></head>
 <body>
@@ -1123,6 +1165,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
        <button type="button" id="showSourcesQuick" title="إظهار مصادر المادة">▤ مصادر المادة</button>
        <button type="button" id="addSourceQuick" title="إضافة ملف للمادة" aria-label="إضافة ملف للمادة">＋</button>
       </div>
+      <div id="lessonSplitView" class="lesson-split-view">
       <section id="lessonBoardPage" class="study-page-view">
        <div class="acad">
         <div class="acad-main">
@@ -1136,6 +1179,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
       <section id="lessonSourcePage" class="study-page-view" hidden>
        <aside class="acad-page"><div class="ap-head">الملف الأصلي <span id="apNum"></span></div><div class="ap-view"><img id="abPage" alt="الصفحة الأصلية من الملف" hidden><div class="ap-empty" id="abPageEmpty">ستظهر هنا صفحة الملف التي يشرحها المدرّس.</div></div></aside>
       </section>
+      </div>
       <div class="board-full-actions"><button class="primary" id="openBoardFull" type="button">⛶ فتح السبورة بكامل الشاشة</button></div>
       <div class="lesson-source-card" id="lessonSourceCard" hidden><div class="lesson-source-copy"><span class="lesson-source-kicker">شرح الصفحة من ملفك</span><h3 id="lessonSourceTitle">سيظهر شرح الصفحة هنا</h3><p id="lessonSourceText">بعد بدء الدرس سيعرض مَدَد الصفحة الأصلية والنص المقروء.</p><small id="lessonSourceRef"></small></div><img id="lessonPageImage" alt="صورة الصفحة الأصلية من الملف" hidden></div>
       
@@ -1172,7 +1216,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.3</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.4</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
@@ -1365,7 +1409,7 @@ function openNotebook(id){
 }
 
 function setStudyPage(page){const board=page==="board";$("#lessonBoardPage").hidden=!board;$("#lessonSourcePage").hidden=board;$("#showBoardPage").classList.toggle("active",board);$("#showSourcePage").classList.toggle("active",!board);$("#showBoardPage").setAttribute("aria-selected",String(board));$("#showSourcePage").setAttribute("aria-selected",String(!board));if(!board){const s=lessonSlides[lessonIndex];if(s)setPageView(s)}}
-function showTab(tab){["chat","studio","notes","board"].forEach(t=>$("#"+t+"Tab").style.display=t===tab?"block":"none");$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===tab));if(tab==="board"){setStudyPage("board");loadBoard();if(lessonSlides.length)drawTeacherBoard(-1)}}
+function showTab(tab){["chat","studio","notes","board"].forEach(t=>$("#"+t+"Tab").style.display=t===tab?"block":"none");$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===tab));const ws=$("#workspace"),side=$("#worksidePanel");ws.classList.toggle("board-mode",tab==="board");if(tab!=="board"){side.classList.remove("sources-drawer-open");document.body.classList.remove("sources-drawer-visible")}if(tab==="board"){setStudyPage("board");loadBoard();if(lessonSlides.length)drawTeacherBoard(-1)}}
 function renderSources(){const b=state.current;if(!b)return;$("#sourceCount").textContent=b.sources.length;$("#sourceList").innerHTML=b.sources.map(s=>'<div class="source-item"><div class="fileicon">'+esc(String(s.type||"pdf").toUpperCase())+'</div><div class="source-meta"><b>'+esc(s.name)+'</b><small>'+s.pages.length+' صفحة · '+fmtBytes(s.size)+'</small></div><button class="del" data-del="'+s.id+'" title="حذف المصدر">✕</button></div>').join("")||'<div class="empty small">لم تضف مصادر بعد</div>';$("#bookMeta").textContent=b.sources.length?b.sources.length+" مصدر · "+b.sources.reduce((n,s)=>n+s.pages.length,0)+" صفحة محللة":"أضف مصادرك حتى يبدأ مَدَد بتحليلها.";$$("[data-del]").forEach(x=>x.onclick=()=>deleteSource(x.dataset.del))}
 async function createNotebook(){
  const btn=$("#createConfirm");if(btn.disabled)return;btn.disabled=true;
@@ -2362,8 +2406,8 @@ async function speakAnswer(text,btn){
 }
 function applyRateChange(){updateAudioCard();restartChunk()}
 function bindLessonControls(){
- $("#openBoardFull").onclick=()=>{$("#boardTab").classList.add("board-fullscreen");document.body.style.overflow="hidden"};
- $("#closeBoardFull").onclick=()=>{$("#boardTab").classList.remove("board-fullscreen");document.body.style.overflow="";showTab("chat")};
+ $("#openBoardFull").onclick=()=>{const b=$("#boardTab"),src=$("#lessonSourcePage"),s=lessonSlides[lessonIndex];b.classList.add("board-fullscreen");$("#lessonSplitView").classList.add("split-active");$("#lessonBoardPage").hidden=false;src.hidden=false;if(s)setPageView(s);document.body.style.overflow="hidden";};
+ $("#closeBoardFull").onclick=()=>{$("#boardTab").classList.remove("board-fullscreen");$("#lessonSplitView").classList.remove("split-active");$("#lessonSourcePage").hidden=true;document.body.style.overflow="";};
  $("#startLesson").onclick=startLesson;
  $("#lessonPause").onclick=()=>{lessonPaused?resumeLesson():pauseLesson()};
  $("#lessonStop").onclick=()=>{stopLesson();$("#lessonStatus").textContent="تم إيقاف الشرح."};
