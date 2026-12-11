@@ -847,7 +847,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 }
 
 
-/* v1.6.5 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
+/* v1.6.6 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
 html body #sidebar{
  position:fixed!important;
  top:8px!important;
@@ -879,7 +879,7 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
 }
 
 
-/* v1.6.5 — اختصار درج مصادر المادة من داخل السبورة */
+/* v1.6.6 — اختصار درج مصادر المادة من داخل السبورة */
 #showSourcesQuick{border:1px solid var(--line)!important;background:var(--panel3)!important;color:var(--text)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:700!important;white-space:nowrap}
 #worksidePanel.sources-drawer-open{position:fixed!important;top:12px!important;left:12px!important;bottom:12px!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;z-index:1300!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;box-shadow:0 20px 70px #0009!important;animation:sourcesDrawerIn .2s ease-out}
 #worksidePanel.sources-drawer-open>.panel{margin:0!important}
@@ -888,7 +888,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 @media(max-width:700px){#worksidePanel.sources-drawer-open{left:8px!important;top:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important}}
 
 
-/* v1.6.5 — مصادر المادة كاختصار + عرض الدرس المقسوم */
+/* v1.6.6 — مصادر المادة كاختصار + عرض الدرس المقسوم */
 #workspace.board-mode{grid-template-columns:minmax(0,1fr)!important}
 #workspace.board-mode #worksidePanel{display:none!important}
 #workspace.board-mode #worksidePanel.sources-drawer-open{
@@ -930,7 +930,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 }
 
 
-/* v1.6.5 — compact toolbar, guided teaching cards, Arabic neural voice */
+/* v1.6.6 — compact toolbar, guided teaching cards, Arabic neural voice */
 .topbar{min-height:40px}
 #boardTab .teacher-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #boardTab .teacher-actions button,#boardTab .teacher-actions select{min-height:38px;padding:7px 11px;font-size:13px}
@@ -1272,7 +1272,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.5</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.6</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
@@ -2014,7 +2014,7 @@ function renderCards(cards,box){if(!cards.length){box.textContent="لم يتم �
 let lessonSlides=[],lessonIndex=0,lessonChunkIndex=0,lessonActive=false,lessonPaused=false,lessonSpeaking=false,lessonRunId=0,activeEngine="device";
 let arabicTTS=null,arabicTTSPromise=null,arabicTTSError="",currentAudio=null,currentAudioUrl=null,currentAudioResolve=null,answerSpeechActive=false;
 let voiceVolume=1,voiceMuted=false,voiceEngine="heygen",heygenAudioCache={},boardSlideIndex=-1;
-try{voiceEngine=localStorage.getItem("midad-voice-engine")||"free"}catch{}
+try{const pref=localStorage.getItem("midad-voice-pref-v2");voiceEngine=localStorage.getItem("midad-voice-engine")||"free";if(pref!=="1"){voiceEngine="free";localStorage.setItem("midad-voice-engine","free");localStorage.setItem("midad-voice-pref-v2","1")}}catch{}
 const deviceUtts=[],chunkCache=new WeakMap();
 const dashPdf={bookId:null,idx:0};
 
@@ -2610,11 +2610,7 @@ function bindUI(){
     await playBlob(tts.toWav(result.audio));
     st.textContent="الصوت العربي العصبي المجاني يعمل بنجاح.";
    }catch(neuralError){
-    const voices=await voicesReady(),voice=pickArabicVoice(voices);
-    if(!voice)throw neuralError;
-    const utterance=new SpeechSynthesisUtterance(sample);utterance.voice=voice;utterance.lang=voice.lang||"ar-SA";utterance.rate=1;
-    await new Promise((resolve,reject)=>{utterance.onend=resolve;utterance.onerror=()=>reject(Error("تعذر تشغيل صوت الجهاز"));window.speechSynthesis.speak(utterance)});
-    st.textContent="تم تشغيل صوت الجهاز كبديل مجاني.";
+    throw Error("تعذر تحميل الصوت العربي العصبي. تحقق من الإنترنت ثم أعد المحاولة؛ لم نستخدم صوت الجهاز حتى لا يرجع الصوت الرديء. "+(neuralError?.message||""));
    }
   }catch(e){st.textContent="تعذر تشغيل البدائل المجانية: "+e.message}
   finally{answerSpeechActive=false}
