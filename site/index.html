@@ -2277,7 +2277,7 @@ function on(sel,ev,fn){const e=$(sel);if(e)e.addEventListener(ev,fn)}
  const SUPABASE_KEY="sb_publishable_oxg5CCZHTJaI8p9jc9iBdA_04m6vwVp";
  const gate=document.getElementById("midadAuthGate"),btn=document.getElementById("midadGoogleSignIn"),guest=document.getElementById("midadGuestEnter"),err=document.getElementById("midadAuthError");
  const GOOGLE_SVG=btn?btn.innerHTML:"";
- try{if(sessionStorage.getItem("midad_guest_session")==="1"&&gate)gate.hidden=true}catch{}
+ try{sessionStorage.removeItem("midad_guest_session")}catch{}
  guest?.addEventListener("click",async()=>{if(!clientReady())return;guest.disabled=true;const old=guest.textContent;guest.textContent="جارٍ إنشاء جلسة آمنة…";if(err)err.style.display="none";try{const {data,error}=await window.__midadSupabase.auth.signInAnonymously({options:{data:{app:"midad-ai",mode:"guest"}}});if(error)throw error;if(!data?.session?.access_token||!data?.user)throw Error("لم يتم إنشاء جلسة ضيف موثّقة.");reveal(data.user);if(gate)gate.hidden=true;try{sessionStorage.removeItem("midad_guest_session")}catch{}}catch(e){showError("تعذر تفعيل الدخول كضيف: "+(e.message||"فعّل Anonymous Sign-Ins من إعدادات Supabase Auth."));guest.disabled=false;guest.textContent=old}});
  function clientReady(){if(window.__midadSupabase?.auth)return true;showError("خدمة تسجيل الدخول لم تجهز بعد. حدّث الصفحة.");return false}
  const showError=m=>{if(err){err.textContent=m;err.style.display="block"}};
