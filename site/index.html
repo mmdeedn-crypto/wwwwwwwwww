@@ -847,7 +847,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 }
 
 
-/* v1.6.6 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
+/* v1.6.7 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
 html body #sidebar{
  position:fixed!important;
  top:8px!important;
@@ -879,7 +879,7 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
 }
 
 
-/* v1.6.6 — اختصار درج مصادر المادة من داخل السبورة */
+/* v1.6.7 — اختصار درج مصادر المادة من داخل السبورة */
 #showSourcesQuick{border:1px solid var(--line)!important;background:var(--panel3)!important;color:var(--text)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:700!important;white-space:nowrap}
 #worksidePanel.sources-drawer-open{position:fixed!important;top:12px!important;left:12px!important;bottom:12px!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;z-index:1300!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;box-shadow:0 20px 70px #0009!important;animation:sourcesDrawerIn .2s ease-out}
 #worksidePanel.sources-drawer-open>.panel{margin:0!important}
@@ -888,7 +888,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 @media(max-width:700px){#worksidePanel.sources-drawer-open{left:8px!important;top:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important}}
 
 
-/* v1.6.6 — مصادر المادة كاختصار + عرض الدرس المقسوم */
+/* v1.6.7 — مصادر المادة كاختصار + عرض الدرس المقسوم */
 #workspace.board-mode{grid-template-columns:minmax(0,1fr)!important}
 #workspace.board-mode #worksidePanel{display:none!important}
 #workspace.board-mode #worksidePanel.sources-drawer-open{
@@ -930,7 +930,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 }
 
 
-/* v1.6.6 — compact toolbar, guided teaching cards, Arabic neural voice */
+/* v1.6.7 — compact toolbar, guided teaching cards, Arabic neural voice */
 .topbar{min-height:40px}
 #boardTab .teacher-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #boardTab .teacher-actions button,#boardTab .teacher-actions select{min-height:38px;padding:7px 11px;font-size:13px}
@@ -1272,7 +1272,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.6</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.7</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
@@ -1922,7 +1922,7 @@ async function ensureLocalEngine(){
  return localEnginePromise;
 }
 async function searchWebContext(query){const q=String(query||"").trim();if(!q)return[];const urls=["https://ar.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=3","https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=2"];for(const url of urls){try{const response=await fetchWithTimeout(url,{},9000);if(!response.ok)continue;const items=(await response.json())?.query?.search||[];if(!items.length)continue;const out=[];for(const item of items.slice(0,3)){const lang=url.includes("ar.wikipedia")?"ar":"en";const summary=await fetchWithTimeout("https://"+lang+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(item.title),{},7000).then(r=>r.ok?r.json():null).catch(()=>null);const extract=String(summary?.extract||item.snippet||"").replace(/<[^>]+>/g," ").trim();if(extract)out.push({source:"الويب: "+item.title,page:"ويب",text:extract.slice(0,1700),score:1,url:summary?.content_urls?.desktop?.page||"https://"+lang+".wikipedia.org/wiki/"+encodeURIComponent(item.title)})}if(out.length)return out}catch(e){console.warn("Web research unavailable",e)}}return[]}
-function modelPrompt(mode,question,passages,webResults){const sourceText=passages.map((p,i)=>"[S"+(i+1)+"] "+p.source+" — صفحة "+p.page+"\n"+p.text).join("\n\n");const webText=webResults.map((p,i)=>"[S"+(passages.length+i+1)+"] "+p.source+" — مصدر إنترنت\n"+p.text).join("\n\n");const common="أنت مدرس خصوصي عربي واضح وصبور. اشرح باللهجة العراقية البيضاء المفهومة مع الحفاظ على المصطلحات العلمية. اعتمد أولاً على ملف الطالب. لا تخترع معلومة أو رقم صفحة. أرفق مع كل معلومة رمز المصدر [S1] ونحوه، وميّز معلومات الإنترنت بوضوح. إذا لم تجد جواباً موثوقاً قل لا أستطيع الجزم. لا تخلط بين الملف ومعلومات الويب.\n\nمحتوى الملف:\n"+sourceText+"\n\nمعلومات ويب إضافية عند الحاجة:\n"+(webText||"لا توجد نتائج ويب إضافية.");const tasks={ask:"أجب عن سؤال الطالب بدقة وبأسلوب تعليمي واضح. إذا كان الملف لا يغطي السؤال فاستخدم معلومات الويب المتاحة واذكر أنها من الويب. السؤال: "+question,summary:"لخص الملف في نقاط مرتبة مع أهم التعاريف والمفاهيم، واحتفظ بمراجع الصفحات.",quiz:"أنشئ 5 أسئلة اختيار من متعدد. أخرج JSON فقط: {\"questions\":[{\"question\":\"\",\"options\":[\"\",\"\",\"\",\"\"],\"correct\":0,\"explanation\":\"\"}]}",flashcards:"أنشئ 8 بطاقات مراجعة وأخرج JSON فقط: {\"cards\":[{\"front\":\"\",\"back\":\"\"}]}", "study-plan":"أنشئ خطة مذاكرة وأخرج JSON فقط: {\"sessions\":[{\"name\":\"\",\"duration\":\"\",\"tasks\":[\"\"],\"goal\":\"\"}]}",teach:"حوّل الملف إلى درس خصوصي تفاعلي منظم، لا تلخصه كفقرة طويلة. أخرج JSON فقط بهذا الشكل: {\"title\":\"عنوان الدرس\",\"slides\":[{\"title\":\"عنوان الفكرة\",\"concept\":\"تعريف أو الفكرة الأساسية بجملة قصيرة\",\"explanation\":\"شرح مبسط من 2 إلى 3 جمل يربط الفكرة بسببها ونتيجتها\",\"example\":\"مثال واضح من الحياة أو من نفس المصدر\",\"question\":\"سؤال تحقق قصير للطالب\",\"answer\":\"إجابة السؤال باختصار\",\"narration\":\"نص المدرس المنطوق باللهجة العراقية البيضاء المفهومة، 3 إلى 5 جمل مترابطة، مع وقفات طبيعية، دون قراءة عناوين الحقول\",\"board\":[\"كلمات مفتاحية قصيرة\",\"علاقة أو قانون مهم\"],\"sources\":[\"S1\"]}]}. أنشئ 4 إلى 7 شرائح. كل شريحة تعالج فكرة واحدة فقط بهذا التسلسل: الفكرة، الشرح، المثال، سؤال التحقق. لا تكرر الفكرة ولا تنشئ سؤالاً لا يدعمه الملف. اجعل النص المنطوق طبيعياً كمدرس يشرح لطالب أمامه، لا كقارئ آلي يقرأ نقاطاً. أرفق مصادر كل فكرة."};return common+"\n\nالمهمة: "+tasks[mode]}
+function modelPrompt(mode,question,passages,webResults){const sourceText=passages.map((p,i)=>"[S"+(i+1)+"] "+p.source+" — صفحة "+p.page+"\n"+p.text).join("\n\n");const webText=webResults.map((p,i)=>"[S"+(passages.length+i+1)+"] "+p.source+" — مصدر إنترنت\n"+p.text).join("\n\n");const common="أنت مدرس خصوصي عربي واضح وصبور. اشرح بالعربية الفصحى المبسطة والواضحة، ويمكن استخدام تعبير عراقي خفيف عند الحاجة، مع الحفاظ على المصطلحات العلمية. اعتمد أولاً على ملف الطالب. لا تخترع معلومة أو رقم صفحة. أرفق مع كل معلومة رمز المصدر [S1] ونحوه، وميّز معلومات الإنترنت بوضوح. إذا لم تجد جواباً موثوقاً قل لا أستطيع الجزم. لا تخلط بين الملف ومعلومات الويب.\n\nمحتوى الملف:\n"+sourceText+"\n\nمعلومات ويب إضافية عند الحاجة:\n"+(webText||"لا توجد نتائج ويب إضافية.");const tasks={ask:"أجب عن سؤال الطالب بدقة وبأسلوب تعليمي واضح. إذا كان الملف لا يغطي السؤال فاستخدم معلومات الويب المتاحة واذكر أنها من الويب. السؤال: "+question,summary:"لخص الملف في نقاط مرتبة مع أهم التعاريف والمفاهيم، واحتفظ بمراجع الصفحات.",quiz:"أنشئ 5 أسئلة اختيار من متعدد. أخرج JSON فقط: {\"questions\":[{\"question\":\"\",\"options\":[\"\",\"\",\"\",\"\"],\"correct\":0,\"explanation\":\"\"}]}",flashcards:"أنشئ 8 بطاقات مراجعة وأخرج JSON فقط: {\"cards\":[{\"front\":\"\",\"back\":\"\"}]}", "study-plan":"أنشئ خطة مذاكرة وأخرج JSON فقط: {\"sessions\":[{\"name\":\"\",\"duration\":\"\",\"tasks\":[\"\"],\"goal\":\"\"}]}",teach:"حوّل الملف إلى درس خصوصي تفاعلي منظم، لا تلخصه كفقرة طويلة. أخرج JSON فقط بهذا الشكل: {\"title\":\"عنوان الدرس\",\"slides\":[{\"title\":\"عنوان الفكرة\",\"concept\":\"تعريف أو الفكرة الأساسية بجملة قصيرة\",\"explanation\":\"شرح مبسط من 2 إلى 3 جمل يربط الفكرة بسببها ونتيجتها\",\"example\":\"مثال واضح من الحياة أو من نفس المصدر\",\"question\":\"سؤال تحقق قصير للطالب\",\"answer\":\"إجابة السؤال باختصار\",\"narration\":\"نص المدرس المنطوق بالعربية الفصحى المبسطة السلسة، 3 إلى 5 جمل مترابطة، مع وقفات طبيعية ونطق سهل للصوت العربي العصبي، دون قراءة عناوين الحقول\",\"board\":[\"كلمات مفتاحية قصيرة\",\"علاقة أو قانون مهم\"],\"sources\":[\"S1\"]}]}. أنشئ 4 إلى 7 شرائح. كل شريحة تعالج فكرة واحدة فقط بهذا التسلسل: الفكرة، الشرح، المثال، سؤال التحقق. لا تكرر الفكرة ولا تنشئ سؤالاً لا يدعمه الملف. اجعل النص المنطوق طبيعياً كمدرس يشرح لطالب أمامه، لا كقارئ آلي يقرأ نقاطاً. أرفق مصادر كل فكرة."};return common+"\n\nالمهمة: "+tasks[mode]}
 async function callAI(mode,question=""){
  const hits=retrieve(question||state.current?.name||"المفاهيم الرئيسية"),passages=splitPassages(hits);
  if(!passages.length)throw Error("لم أجد نصاً في مصادر هذه المادة. ارفع ملفاً أولاً.");
