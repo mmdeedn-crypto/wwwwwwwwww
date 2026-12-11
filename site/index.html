@@ -2287,7 +2287,6 @@ function bindUI(){
   }catch(e){st.textContent="تعذر تشغيل البدائل المجانية: "+e.message}
   finally{answerSpeechActive=false}
  });
- });
  try{const n=localStorage.getItem("midad-profile-name");if(n)$("#profName").textContent=n}catch{}
  $("#profAvatar").src=window.MIDAD_AVATAR||"";
  let m="dark";try{m=localStorage.getItem("midad-mode")||"dark"}catch{}applyMode(m,false);
