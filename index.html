@@ -790,6 +790,11 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
  #boardTab .teacher-actions .start-lesson{grid-column:1/-1}
 }
 
+
+/* اختصار سريع لإضافة مصدر دون فتح لوحة المصادر */
+#chatPanel .study-page-switch #addSourceQuick{margin-inline-start:auto;width:44px;min-width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border-radius:13px;font-size:26px;line-height:1;flex:0 0 44px;box-shadow:0 5px 18px #0002}
+@media(max-width:640px){#chatPanel .study-page-switch #addSourceQuick{grid-column:auto;margin:0;width:44px;min-width:44px;justify-self:end}}
+
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1049,7 +1054,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
       <div class="study-page-switch" role="tablist" aria-label="صفحات الدرس">
        <button type="button" id="showBoardPage" class="active" aria-selected="true">✎ السبورة والشرح</button>
        <button type="button" id="showSourcePage" aria-selected="false">▤ الملف الأصلي</button>
-       <button type="button" id="addSourceQuick">＋ إضافة ملف</button>
+       <button type="button" id="addSourceQuick" title="إضافة ملف للمادة" aria-label="إضافة ملف للمادة">＋</button>
       </div>
       <section id="lessonBoardPage" class="study-page-view">
        <div class="acad">
@@ -2348,7 +2353,7 @@ function applyMode(mode,save=true){
 $("#newBook").onclick=$("#newBook2").onclick=askCreate;const quickCreate=$("#quickCreate"),quickLibrary=$("#quickLibrary"),quickSettings=$("#quickSettings");if(quickCreate)quickCreate.onclick=askCreate;if(quickLibrary)quickLibrary.onclick=()=>showView("library");if(quickSettings)quickSettings.onclick=()=>showView("settings");$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>{const open=$("#sidebar").classList.toggle("open");document.body.classList.toggle("sidebar-visible",open)};
  on("#showBoardPage","click",()=>setStudyPage("board"));
  on("#showSourcePage","click",()=>setStudyPage("source"));
- on("#addSourceQuick","click",()=>$("#sourceFiles").click());
+ on("#addSourceQuick","click",()=>$("#pickFiles").click());
  document.addEventListener("click",e=>{if(document.body.classList.contains("sidebar-visible")&&!e.target.closest("#sidebar")&&!e.target.closest("#menuBtn")){$("#sidebar").classList.remove("open");document.body.classList.remove("sidebar-visible")}});
 $$("[data-view]").forEach(x=>x.onclick=()=>showView(x.dataset.view));$("#renameBook").onclick=async()=>{const n=prompt("اسم المادة الجديد",state.current.name);if(n?.trim()){state.current.name=n.trim();$("#bookTitle").textContent=state.current.name;$("#crumb").textContent="موادي الدراسية / "+state.current.name;await saveBook(state.current);renderHome()}};$("#notes").oninput=()=>{if(!state.current)return;state.current.notes=$("#notes").value;clearTimeout($("#notes").timer);$("#notesStatus").textContent="جارٍ الحفظ...";$("#notes").timer=setTimeout(()=>saveBook(state.current).then(()=>$("#notesStatus").textContent="تم الحفظ تلقائياً"),400)};
 async function health(){$("#backendStatus").textContent="المدرّس المحلي متاح — GPU أو CPU حسب جهازك";initApiSettings();return{hosting:"GitHub Pages",ai:navigator.gpu?"WebGPU مع بديل CPU/WASM":"CPU/WASM"}}
