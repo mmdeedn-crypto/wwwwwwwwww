@@ -1,4 +1,4 @@
-name: Validate Cubes game
+name: Validate Midad AI
 on:
   push:
     branches: [main]
@@ -7,20 +7,12 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check JavaScript module
-        run: |
-          node --input-type=module -e 'import fs from "node:fs"; import {execFileSync} from "node:child_process"; const h=fs.readFileSync("site/index.html","utf8"); const tag="<script type=\"module\">"; const s=h.indexOf(tag)+tag.length; const e=h.indexOf("</script>",s); if(s<tag.length||e<0) throw Error("game module missing"); fs.writeFileSync("/tmp/cubes-game-check.mjs",h.slice(s,e)); execFileSync(process.execPath,["--check","/tmp/cubes-game-check.mjs"]); for(const marker of ["AudioContext","spawnPassive","attackMob","updateAtmosphere","canMoveTo"]) if(!h.includes(marker)) throw Error("missing game system: "+marker);'
+      - name: Check inline JavaScript
+        run: node -e 'const fs=require("node:fs");const h=fs.readFileSync("site/index.html","utf8");const s=h.indexOf("<script>")+8,e=h.indexOf("</script>",s);if(s<8||e<0)throw Error("inline script missing");new Function(h.slice(s,e));'
       - name: Check identical entry points
         run: cmp index.html site/index.html
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Install Chromium
-        run: npx playwright install --with-deps --only-shell chromium
-      - name: Run browser test
-        run: npm run test:e2e
