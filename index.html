@@ -1477,7 +1477,7 @@ function localStudyResult(mode,question,passages){
  return "خطة مذاكرة سريعة:\n1. اقرأ أول جزء من المصدر لمدة 20 دقيقة.\n2. دوّن 5 مصطلحات أساسية.\n3. راجع الأمثلة والتعاريف لمدة 15 دقيقة.\n4. اختبر نفسك من الأسئلة والبطاقات.\n5. أعد مراجعة النقاط الصعبة بعد استراحة قصيرة.\n\nهذه خطة عامة مبنية على تقسيم المحتوى المتاح.";
 }
 let localEngine=null,localEnginePromise=null,localEngineModel="";
-async function fetchWithTimeout(url,options={},ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{...options,signal:c.signal,credentials:"omit"})}finally{clearTimeout(t)}}
+async function importFirst(urls){let last;for(const url of urls){try{return await import(url)}catch(e){last=e;console.warn("Module CDN failed",url,e)}}throw last||Error("تعذر تحميل مكتبة النموذج")}
 async function ensureLocalEngine(){
  if(localEngine)return localEngine;
  if(!localEnginePromise){
@@ -1485,23 +1485,24 @@ async function ensureLocalEngine(){
    const status=$("#localAiStatus")||$("#lessonStatus");
    if(navigator.gpu){
     try{
-     if(status)status.textContent="جارٍ تهيئة نموذج المدرّس على معالج الرسوميات...";
-     const adapter=await navigator.gpu.requestAdapter();
+     if(status)status.textContent="جارٍ تهيئة نموذج WebGPU...";
+     const adapter=await withTimeout(navigator.gpu.requestAdapter(),20000,"لم يستجب معالج الرسوميات");
      if(!adapter)throw Error("لم يتم العثور على معالج رسومي مناسب.");
      const model=adapter.features?.has("shader-f16")?"Qwen2.5-0.5B-Instruct-q4f16_1-MLC":"Qwen2.5-0.5B-Instruct-q4f32_1-MLC";
-     const mod=await import("https://esm.run/@mlc-ai/web-llm");
-     localEngine=await mod.CreateMLCEngine(model,{initProgressCallback:p=>{if(status)status.textContent=p.text||"جارٍ تنزيل نموذج الذكاء الاصطناعي..."}});
+     const mod=await withTimeout(importFirst(["https://esm.run/@mlc-ai/web-llm","https://esm.sh/@mlc-ai/web-llm"]),45000,"تعذر تحميل مكتبة WebLLM");
+     localEngine=await withTimeout(mod.CreateMLCEngine(model,{initProgressCallback:p=>{if(status)status.textContent=p.text||"جارٍ تنزيل النموذج المحلي..."}}),300000,"انتهت مهلة تنزيل نموذج WebGPU");
      localEngineModel=model;
-    }catch(gpuError){
-     console.warn("WebGPU failed; switching to CPU/WASM",gpuError);
-     localEngine=null;
-     if(status)status.textContent="تعذر تشغيل WebGPU؛ أنتقل تلقائياً إلى نسخة CPU/WASM...";
-    }
+    }catch(gpuError){console.warn("WebGPU unavailable; switching to CPU/WASM",gpuError);localEngine=null;if(status)status.textContent="تعذر WebGPU؛ أجرب محرك CPU/WASM البديل..."}
    }
    if(!localEngine){
-    if(status)status.textContent="جارٍ تجهيز نسخة CPU/WASM؛ قد تكون أبطأ...";
-    const mod=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4/+esm");
-    const generator=await mod.pipeline("text-generation","onnx-community/Qwen2.5-0.5B-Instruct",{dtype:"q4",progress_callback:p=>{if(status&&p?.progress!=null)status.textContent="تحميل نموذج CPU: "+Math.round(p.progress)+"%"}});
+    if(status)status.textContent="جارٍ تحميل محرك CPU/WASM...";
+    const mod=await withTimeout(importFirst(["https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/+esm","https://esm.sh/@huggingface/transformers@3.7.2"]),60000,"تعذر تحميل مكتبة النموذج البديل");
+    let generator,last;
+    for(const dtype of ["q4","q8"]){
+     try{generator=await withTimeout(mod.pipeline("text-generation","onnx-community/Qwen2.5-0.5B-Instruct",{dtype,progress_callback:p=>{if(status&&p?.progress!=null)status.textContent="تحميل النموذج المحلي "+Math.round(p.progress)+"% — "+dtype}}),300000,"انتهت مهلة تنزيل النموذج المحلي");break}
+     catch(e){last=e;console.warn("CPU model dtype failed",dtype,e)}
+    }
+    if(!generator)throw Error("فشل تنزيل نموذج CPU. تحقق من مساحة التخزين والإنترنت ثم أعد المحاولة. "+(last?.message||""));
     localEngine={chat:{completions:{create:async({messages,max_tokens,temperature})=>{
      const output=await generator(messages,{max_new_tokens:max_tokens||700,temperature:temperature??0.25,do_sample:true});
      const generated=output?.[0]?.generated_text;
@@ -1511,9 +1512,9 @@ async function ensureLocalEngine(){
     }}}};
     localEngineModel="Qwen2.5-0.5B · CPU/WASM";
    }
-   if(status)status.textContent="المدرّس المحلي جاهز على هذا الجهاز.";
+   if(status)status.textContent="النموذج المحلي جاهز على هذا الجهاز.";
    return localEngine;
-  })().catch(e=>{localEnginePromise=null;throw e});
+  })().catch(e=>{localEngine=null;localEnginePromise=null;throw e});
  }
  return localEnginePromise;
 }
@@ -1525,22 +1526,61 @@ async function callAI(mode,question=""){
  let webResults=[];const best=Math.max(0,...hits.map(x=>x.score||0));
  if(mode==="ask"&&question&&best<2.2)webResults=await searchWebContext(question);
  const fallback=()=>({ok:true,content:localStudyResult(mode,question,passages),passages:[...passages,...webResults],provider:"استخراج محلي من ملفك",model:"extractive",webUsed:webResults.length>0});
- const long=mode==="teach";
+ const long=mode==="teach",messages=[{role:"system",content:"أنت مِداد، مدرس عربي يشرح من المصادر ولا يختلق. أخرج البنية المطلوبة بدقة."},{role:"user",content:modelPrompt(mode,question,passages,webResults)}];
+ const cfg=currentApiConfig();
+ if(cfg.key){
+  try{const r=await requestModel(messages,{temperature:.25,max_tokens:long?1800:1100});if(!["quiz","flashcards","teach","study-plan"].includes(mode)&&!isGoodArabic(r.content))throw Error("إجابة النموذج غير سليمة لغوياً");return{ok:true,content:r.content,passages:[...passages,...webResults],provider:r.provider,model:r.model,webUsed:webResults.length>0}}
+  catch(apiError){console.warn("Connected API failed",apiError);if(mode==="teach")throw Error("تعذر استخدام النموذج المتصل: "+apiError.message);toast("تعذر اتصال النموذج الخارجي؛ أستخدم البديل المحلي إن أمكن. "+apiError.message)}
+ }
  try{
-  const engine=await withTimeout(ensureLocalEngine(),long?150000:25000,"المدرّس الذكي يحتاج وقتاً أطول للتحميل");
-  const result=await withTimeout(engine.chat.completions.create({messages:[{role:"system",content:"أنت مِداد، مدرس عربي يشرح من المصادر ولا يختلق. أخرج البنية المطلوبة بدقة."},{role:"user",content:modelPrompt(mode,question,passages,webResults)}],temperature:.25,max_tokens:long?1400:850}),long?150000:60000,"انتهت مهلة توليد الإجابة");
-  const content=result?.choices?.[0]?.message?.content?.trim();
-  if(!content)throw Error("لم يرجع النموذج إجابة. أعد المحاولة.");
+  const engine=await withTimeout(ensureLocalEngine(),long?300000:60000,"انتهت مهلة تجهيز النموذج المحلي");
+  const result=await withTimeout(engine.chat.completions.create({messages,temperature:.25,max_tokens:long?1400:850}),long?180000:90000,"انتهت مهلة توليد الإجابة");
+  const content=result?.choices?.[0]?.message?.content?.trim();if(!content)throw Error("لم يرجع النموذج إجابة. أعد المحاولة.");
   if(!["quiz","flashcards","teach","study-plan"].includes(mode)&&!isGoodArabic(content))throw Error("إجابة النموذج غير سليمة لغوياً");
   return{ok:true,content,passages:[...passages,...webResults],provider:"نموذج محلي على جهازك",model:localEngineModel,webUsed:webResults.length>0};
- }catch(engineError){
-  console.warn("Local AI unavailable:",engineError);
-  if(mode==="teach")throw Error("لم يعمل نموذج المدرّس الذكي: "+(engineError.message||engineError));
-  return fallback();
- }
+ }catch(engineError){console.warn("Local AI unavailable:",engineError);if(mode==="teach")throw Error("لم يعمل نموذج المدرّس الذكي: "+(engineError.message||engineError));return fallback();}
 }
 
-function initApiSettings(){localStorage.removeItem("riwaq_user_api_key");const status=$("#localAiStatus");if(status)status.textContent=navigator.gpu?"جاهز للتهيئة — WebGPU سريع ولا يحتاج مفتاحاً.":"سيستخدم مِداد نسخة CPU/WASM؛ أبطأ لكنها لا تحتاج WebGPU ولا مفتاحاً.";const button=$("#prepareLocalAI");if(button)button.onclick=async()=>{button.disabled=true;try{await ensureLocalEngine();toast("المدرّس المحلي جاهز")}catch(e){status.textContent=e.message;toast(e.message)}finally{button.disabled=false}}}
+const API_CONFIG_KEY="midad-api-config-v1";
+function readApiConfig(){try{return JSON.parse(localStorage.getItem(API_CONFIG_KEY)||"{}")}catch{return{}}}
+function currentApiConfig(){const saved=readApiConfig();return{provider:$("#apiProvider")?.value||saved.provider||"openrouter",model:($("#apiModel")?.value||saved.model||"").trim(),base:($("#apiBase")?.value||saved.base||"").trim().replace(/\/$/,""),key:($("#apiKey")?.value||saved.key||"").trim()}}
+function defaultApiModel(provider){return provider==="gemini"?"gemini-2.0-flash":provider==="openai"?"gpt-4o-mini":provider==="custom"?"":"openai/gpt-4o-mini"}
+function apiEndpoint(c){if(c.provider==="gemini")return "https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(c.model||defaultApiModel(c.provider))+":generateContent?key="+encodeURIComponent(c.key);if(c.provider==="openai")return "https://api.openai.com/v1/chat/completions";if(c.provider==="custom")return (c.base||"").replace(/\/$/,"")+"/chat/completions";return "https://openrouter.ai/api/v1/chat/completions"}
+async function requestModel(messages,opts={}){
+ const c=currentApiConfig();if(!c.key)return null;c.model=c.model||defaultApiModel(c.provider);
+ if(c.provider==="custom"&&!c.base)throw Error("أدخل عنوان API الأساسي للمزود المخصص.");
+ const url=apiEndpoint(c),headers={"Content-Type":"application/json"};if(c.provider!=="gemini")headers.Authorization="Bearer "+c.key;
+ const body=c.provider==="gemini"?{contents:messages.map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})),generationConfig:{temperature:opts.temperature??.25,maxOutputTokens:opts.max_tokens||900}}:{model:c.model,messages,temperature:opts.temperature??.25,max_tokens:opts.max_tokens||900};
+ const res=await fetchWithTimeout(url,{method:"POST",headers,body:JSON.stringify(body)},90000),data=await res.json().catch(()=>({}));
+ if(!res.ok)throw Error("فشل اتصال "+c.provider+": "+(data?.error?.message||data?.message||("HTTP "+res.status)));
+ const content=c.provider==="gemini"?data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n"):data?.choices?.[0]?.message?.content;
+ if(!String(content||"").trim())throw Error("اتصل مِداد بالمزود لكن لم يرجع النموذج إجابة. تحقق من اسم النموذج وصلاحيات المفتاح.");
+ return{content:String(content).trim(),provider:c.provider,model:c.model};
+}
+function saveApiConfig(){
+ const c=currentApiConfig();if(!c.key){$("#apiStatus").textContent="أدخل مفتاح API أولاً.";return false}
+ if(c.provider==="custom"&&!c.base){$("#apiStatus").textContent="أدخل عنوان API الأساسي للمزود المخصص.";return false}
+ if(!c.model)c.model=defaultApiModel(c.provider);
+ try{localStorage.setItem(API_CONFIG_KEY,JSON.stringify(c));$("#apiModel").value=c.model;$("#apiStatus").textContent="تم حفظ إعدادات النموذج على هذا الجهاز.";return true}
+ catch(e){$("#apiStatus").textContent="تعذر حفظ الإعدادات في المتصفح: "+e.message;return false}
+}
+async function testApiConnection(){
+ const st=$("#apiStatus"),btn=$("#testApiConnection");if(!saveApiConfig())return;
+ btn.disabled=true;st.textContent="جارٍ اختبار الاتصال بالنموذج...";
+ try{const r=await requestModel([{role:"user",content:"أجب بكلمة واحدة: متصل"}],{max_tokens:20,temperature:0});st.textContent="نجح الاتصال ✓ "+r.provider+" · "+r.model;toast("اتصال النموذج ناجح")}
+ catch(e){st.textContent="فشل الاتصال: "+e.message;toast("فشل الاتصال: "+e.message)}
+ finally{btn.disabled=false}
+}
+function initApiSettings(){
+ const c=readApiConfig();$("#apiProvider").value=c.provider||"openrouter";$("#apiModel").value=c.model||defaultApiModel(c.provider||"openrouter");$("#apiBase").value=c.base||"";$("#apiKey").value=c.key||"";
+ const toggle=()=>{const p=$("#apiProvider").value;$("#apiBaseWrap").hidden=p!=="custom";if(!$("#apiModel").value.trim())$("#apiModel").value=defaultApiModel(p)};
+ $("#apiProvider").onchange=toggle;toggle();
+ $("#saveApiSettings").onclick=()=>{if(saveApiConfig())toast("تم حفظ إعدادات النموذج")};
+ $("#testApiConnection").onclick=testApiConnection;
+ $("#clearApiSettings").onclick=()=>{localStorage.removeItem(API_CONFIG_KEY);$("#apiKey").value="";$("#apiStatus").textContent="تم مسح المفتاح من هذا المتصفح.";toast("تم مسح مفتاح النموذج")};
+ const status=$("#localAiStatus");if(status)status.textContent=navigator.gpu?"يمكن تشغيل نموذج محلي عبر WebGPU عند الحاجة.":"يمكن تشغيل نموذج محلي عبر CPU/WASM، لكنه أبطأ.";
+ const button=$("#prepareLocalAI");if(button)button.onclick=async()=>{button.disabled=true;try{await ensureLocalEngine();toast("المدرّس المحلي جاهز")}catch(e){if(status)status.textContent=e.message;toast(e.message)}finally{button.disabled=false}};
+}
 let boardDrawing=false,boardEraseMode=false;
 function boardCtx(){return $("#boardCanvas").getContext("2d")}
 function loadBoard(){const canvas=$("#boardCanvas");if(!canvas||!state.current)return;const ctx=boardCtx();ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);if(state.current.boardImage){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,canvas.width,canvas.height);img.src=state.current.boardImage}$("#boardStatus").textContent=state.current.boardImage?"تم تحميل رسمك المحفوظ.":"سبورة فارغة — ابدأ الرسم."}
