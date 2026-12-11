@@ -795,6 +795,31 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 #chatPanel .study-page-switch #addSourceQuick{margin-inline-start:auto;width:44px;min-width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border-radius:13px;font-size:26px;line-height:1;flex:0 0 44px;box-shadow:0 5px 18px #0002}
 @media(max-width:640px){#chatPanel .study-page-switch #addSourceQuick{grid-column:auto;margin:0;width:44px;min-width:44px;justify-self:end}}
 
+
+/* ===== مَدَد 1.6.1 — تصحيح اتجاه ومكان القائمة الجانبية ===== */
+.sidebar{
+ position:fixed!important;
+ top:10px!important;
+ right:10px!important;
+ left:auto!important;
+ bottom:10px!important;
+ inset-inline-start:auto!important;
+ inset-inline-end:10px!important;
+ width:min(290px,calc(100vw - 24px))!important;
+ height:auto!important;
+ max-height:calc(100dvh - 20px)!important;
+ transform:translateX(calc(100% + 24px))!important;
+ transition:transform .24s ease!important;
+ z-index:121!important;
+}
+.sidebar.open{transform:translateX(0)!important}
+#menuBtn{display:inline-flex!important;position:relative;z-index:122!important}
+body.sidebar-visible{overflow:hidden}
+body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#08051599;backdrop-filter:blur(3px);z-index:120}
+@media(max-width:640px){
+ .sidebar{right:8px!important;left:auto!important;width:min(290px,calc(100vw - 16px))!important;top:8px!important;bottom:8px!important;max-height:calc(100dvh - 16px)!important}
+}
+
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1105,7 +1130,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.5.0</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.1</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
