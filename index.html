@@ -1902,7 +1902,7 @@ function selectedHeyGenVoice(){return $("#heygenVoice")?.value||"bilal"}
 async function generateHeyGenAudio(text){
  const sbClient=window.__midadSupabase;if(!sbClient?.functions?.invoke)throw Error("خدمة Supabase لم تجهز بعد. حدّث الصفحة ثم حاول مجدداً.");
  const {data,error}=await sbClient.functions.invoke("midad-heygen-tts",{body:{text,voice:selectedHeyGenVoice()}});
- if(error)throw Error(error.message||"تعذر الاتصال بخدمة HeyGen");
+ if(error){let detail=error.message||"تعذر الاتصال بخدمة HeyGen";try{const payload=await error.context?.clone?.().json();detail=payload?.error||payload?.message||detail}catch{}throw Error(detail)}
  if(data?.error)throw Error(data.error);
  if(!data?.audio_url)throw Error("لم يرجع HeyGen رابط الصوت.");
  return data;
@@ -2278,7 +2278,8 @@ function on(sel,ev,fn){const e=$(sel);if(e)e.addEventListener(ev,fn)}
  const gate=document.getElementById("midadAuthGate"),btn=document.getElementById("midadGoogleSignIn"),guest=document.getElementById("midadGuestEnter"),err=document.getElementById("midadAuthError");
  const GOOGLE_SVG=btn?btn.innerHTML:"";
  try{if(sessionStorage.getItem("midad_guest_session")==="1"&&gate)gate.hidden=true}catch{}
- guest?.addEventListener("click",()=>{if(gate)gate.hidden=true;try{sessionStorage.setItem("midad_guest_session","1")}catch{}});
+ guest?.addEventListener("click",async()=>{if(!clientReady())return;guest.disabled=true;const old=guest.textContent;guest.textContent="جارٍ إنشاء جلسة آمنة…";if(err)err.style.display="none";try{const {data,error}=await window.__midadSupabase.auth.signInAnonymously({options:{data:{app:"midad-ai",mode:"guest"}}});if(error)throw error;if(!data?.session?.access_token||!data?.user)throw Error("لم يتم إنشاء جلسة ضيف موثّقة.");reveal(data.user);if(gate)gate.hidden=true;try{sessionStorage.removeItem("midad_guest_session")}catch{}}catch(e){showError("تعذر تفعيل الدخول كضيف: "+(e.message||"فعّل Anonymous Sign-Ins من إعدادات Supabase Auth."));guest.disabled=false;guest.textContent=old}});
+ function clientReady(){if(window.__midadSupabase?.auth)return true;showError("خدمة تسجيل الدخول لم تجهز بعد. حدّث الصفحة.");return false}
  const showError=m=>{if(err){err.textContent=m;err.style.display="block"}};
  const reveal=user=>{
   if(gate)gate.hidden=true;
