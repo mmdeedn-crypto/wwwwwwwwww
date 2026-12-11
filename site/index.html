@@ -34,6 +34,38 @@
  #settingsView .teacher-actions>*{grid-column:1}
  #settingsView .panel{padding:12px}
 }
+
+/* ===== مِداد 1.4 — ترتيب الواجهة وتجربة الدرس ===== */
+:root{--radius:18px}
+.panel,.card,.lesson-source-card,.board-tools{border-radius:18px}
+#settingsView{display:grid;gap:14px;align-content:start}
+#settingsView>.panel{margin:0!important;padding:clamp(14px,2.2vw,22px)!important}
+#settingsView .panel h3{font-size:17px;margin-bottom:8px}
+#settingsView .field{margin-top:12px}
+#settingsView .teacher-actions{gap:10px}
+#settingsView .teacher-actions button,#settingsView .teacher-actions select{min-height:46px;border-radius:13px}
+#settingsView #voiceEngine,#settingsView #heygenVoice{min-width:0;flex:1 1 180px}
+#settingsView #voiceStatus,#settingsView #apiStatus{padding:9px 12px;border-radius:12px;background:var(--bg2)}
+#boardTab .board-teacher{gap:16px}
+#boardTab .teacher-head{padding:4px 2px 10px;border-bottom:1px solid var(--line2)}
+#boardTab .teacher-actions{gap:8px}
+#boardTab .teacher-actions button{min-height:44px;border-radius:12px}
+#boardTab .acad-board{border-radius:18px;box-shadow:0 12px 34px #00000012}
+#boardTab .teacher-narration{border-radius:14px;line-height:2.1;padding:15px 17px}
+#boardTab .acad-layout{gap:14px}
+#boardTab .acad-page{min-width:0}
+#boardTab .ap-view{border-radius:14px;overflow:hidden}
+#boardTab .lesson-status,#boardTab .teacher-status{gap:10px}
+@media(max-width:760px){
+ #settingsView{padding-inline:0}
+ #settingsView .teacher-actions{display:grid;grid-template-columns:1fr 1fr}
+ #settingsView .teacher-actions>*{min-width:0;width:100%}
+ #settingsView #voiceEngine,#settingsView #heygenVoice{grid-column:1/-1}
+ #boardTab .teacher-head{align-items:flex-start}
+ #boardTab .teacher-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #boardTab .teacher-actions>*{min-width:0;width:100%}
+ #boardTab .acad-board{height:clamp(340px,56vh,540px);padding:12px 10px 44px}
+}
 </style>
 <style>
 :root{
@@ -827,7 +859,7 @@ body{min-height:100vh;min-height:100dvh}
    <div class="view-head"><div><h1>الإعدادات</h1><p>إعدادات تشغيل مِداد والصوت والخصوصية.</p></div></div>
    <div class="panel" style="margin-top:14px"><h3>الصوت</h3>
     <p class="muted small">يقرأ مِداد الدرس بصوت عربي. «تلقائي» يجرّب الصوت العصبي العربي أولاً ثم صوت الجهاز. ويمكن اختيار صوت OpenAI الطبيعي عند ربط مفتاح OpenAI.</p>
-    <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="auto">تلقائي (موصى به)</option><option value="device">صوت الجهاز</option><option value="neural">الصوت العصبي (يحتاج تنزيل أولي)</option><option value="cloud">صوت OpenAI الطبيعي (يحتاج مفتاح OpenAI)</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
+    <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="heygen">HeyGen Voice — الصوت الطبيعي</option><option value="device">صوت الجهاز (بديل)</option></select><select id="heygenVoice" aria-label="الصوت العربي"><option value="bilal">بلال — واضح وتفاعلي</option><option value="marwan">مروان — هادئ ومتزن</option><option value="fouad">فؤاد — عميق وواضح</option><option value="lamia">لمياء — احترافي</option><option value="reem">ريم — ناعم وودود</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
     <p class="muted small" id="voiceStatus"></p></div>
    <div class="panel"><h3>ربط نموذج ذكاء اصطناعي</h3>
     <p class="muted small">اربط OpenRouter أو OpenAI أو Gemini أو أي واجهة متوافقة مع OpenAI. المفتاح يُحفظ على هذا الجهاز فقط؛ لا تستخدم جهازاً عاماً.</p>
@@ -914,7 +946,7 @@ body{min-height:100vh;min-height:100dvh}
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مِداد AI &nbsp; v1.3.1</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مِداد AI &nbsp; v1.4.0</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
@@ -1654,8 +1686,8 @@ function renderQuiz(questions,box,refs){if(!questions.length){box.textContent="�
 function renderCards(cards,box){if(!cards.length){box.textContent="لم يتم إنشاء بطاقات.";return}let i=0,flip=false;function draw(){const c=cards[i];box.innerHTML='<h3>بطاقات المراجعة</h3><div id="flipCard" style="min-height:170px;border:1px solid #655caa;background:#182442;border-radius:16px;padding:25px;display:grid;place-items:center;text-align:center;cursor:pointer;font-size:19px;line-height:1.9">'+esc(flip?c.back:c.front)+'<small style="display:block;color:var(--muted);font-size:11px">اضغط لقلب البطاقة</small></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><button class="softbtn" id="cardPrev">السابق</button><span class="small muted">'+(i+1)+' / '+cards.length+'</span><button class="softbtn" id="cardNext">التالي</button></div>';$("#flipCard").onclick=()=>{flip=!flip;draw()};$("#cardPrev").onclick=()=>{i=(i-1+cards.length)%cards.length;flip=false;draw()};$("#cardNext").onclick=()=>{i=(i+1)%cards.length;flip=false;draw()}}draw()}
 let lessonSlides=[],lessonIndex=0,lessonChunkIndex=0,lessonActive=false,lessonPaused=false,lessonSpeaking=false,lessonRunId=0,activeEngine="device";
 let arabicTTS=null,arabicTTSPromise=null,arabicTTSError="",currentAudio=null,currentAudioUrl=null,currentAudioResolve=null,answerSpeechActive=false;
-let voiceVolume=1,voiceMuted=false,voiceEngine="auto";
-try{voiceEngine=localStorage.getItem("midad-voice-engine")||"auto"}catch{}
+let voiceVolume=1,voiceMuted=false,voiceEngine="heygen",heygenAudioCache={},boardSlideIndex=-1;
+try{voiceEngine=localStorage.getItem("midad-voice-engine")||"heygen"}catch{}
 const deviceUtts=[],chunkCache=new WeakMap();
 const dashPdf={bookId:null,idx:0};
 
@@ -1695,7 +1727,7 @@ function writing(html,text,anim){
  return wb;
 }
 function boardReset(){
- BC={s:-1,c:-1,ctx:{},keys:new Set()};const p=$("#abPaper");if(p)p.innerHTML="";
+ BC={s:-1,c:-1,ctx:{},keys:new Set()};boardSlideIndex=-1;const p=$("#abPaper");if(p)p.innerHTML="";
  const sub=$("#acadSub");if(sub)sub.textContent="";
 }
 function displayText(t){
@@ -1765,8 +1797,8 @@ function setPageView(s){
 }
 function boardShow(si,ci){
  const paper=$("#abPaper"),s=lessonSlides[si];if(!paper||!s)return;
+ if(boardSlideIndex!==si){boardReset();boardSlideIndex=si}
  const key=si+":"+ci;
- // لا تمسح ما كُتب سابقاً عند الرجوع أو إعادة تشغيل الصوت؛ أضف الأجزاء الجديدة فقط.
  if(BC.keys?.has(key)){BC.s=si;BC.c=ci;setPageView(s);return}
  renderChunk(si,ci,true);
  if(!BC.keys)BC.keys=new Set();
@@ -1776,8 +1808,8 @@ function boardShow(si,ci){
 function drawTeacherBoard(){
  if(lessonActive||BC.s>=0||!lessonSlides.length)return;
  const s=lessonSlides[lessonIndex];if(!s)return;
+ boardReset();boardSlideIndex=lessonIndex;
  const n=Math.min(6,slideChunks(s).length);
- for(let a=0;a<lessonIndex;a++){const m=slideChunks(lessonSlides[a]).length;for(let b=0;b<m;b++){renderChunk(a,b,false);BC.keys.add(a+":"+b)}}
  for(let b=0;b<n;b++){renderChunk(lessonIndex,b,false);BC.keys.add(lessonIndex+":"+b)}
  BC.s=lessonIndex;BC.c=n-1;setPageView(s);
 }
@@ -1862,11 +1894,34 @@ function pickArabicVoice(voices){
  return ar.slice().sort((a,b)=>score(b)-score(a))[0];
 }
 async function resolveEngines(){
- if(voiceEngine==="cloud"){const c=readApiConfig();if(c.provider!=="openai"||!c.key)throw Error("الصوت الطبيعي يحتاج اختيار OpenAI وحفظ مفتاحه في إعدادات النماذج.");return["cloud"]}
- if(voiceEngine==="neural")return["neural","device"];
- const voices=await voicesReady();if(voiceEngine==="auto")return["neural","device"];
- const v=pickArabicVoice(voices);if(v||!voices.length)return["device","neural"];
- throw Error("لا يوجد صوت عربي في جهازك. اختر تلقائي أو الصوت العصبي.");
+ if(voiceEngine==="heygen")return["heygen"];
+ const voices=await voicesReady();if(pickArabicVoice(voices))return["device"];
+ throw Error("لا يوجد صوت عربي في جهازك. اختر HeyGen أو أضف صوتاً عربياً إلى الجهاز.");
+}
+function selectedHeyGenVoice(){return $("#heygenVoice")?.value||"bilal"}
+async function generateHeyGenAudio(text){
+ const {data,error}=await client.functions.invoke("midad-heygen-tts",{body:{text,voice:selectedHeyGenVoice()}});
+ if(error)throw Error(error.message||"تعذر الاتصال بخدمة HeyGen");
+ if(data?.error)throw Error(data.error);
+ if(!data?.audio_url)throw Error("لم يرجع HeyGen رابط الصوت.");
+ return data;
+}
+function playHeyGenSlide(slide,si,run){
+ return new Promise((resolve,reject)=>{
+  const key=selectedHeyGenVoice()+"|"+String(slide.narration||"");
+  const clip=heygenAudioCache[key];if(!clip?.audio_url){reject(Error("ملف الصوت غير جاهز."));return}
+  const chunks=slideChunks(slide),audio=new Audio(clip.audio_url);audio.volume=voiceMuted?0:voiceVolume;currentAudio=audio;currentAudioUrl=null;
+  let done=false,last=-1;
+  const finish=(err)=>{if(done)return;done=true;if(currentAudio===audio)currentAudio=null;if(currentAudioResolve===finish2)currentAudioResolve=null;err?reject(err):resolve()};
+  const finish2=()=>finish();
+  currentAudioResolve=finish2;
+  const paint=()=>{if(run!==lessonRunId||!lessonActive)return;const fraction=audio.duration>0?Math.min(1,audio.currentTime/audio.duration):0;const idx=Math.min(chunks.length-1,Math.floor(fraction*chunks.length));if(idx>=0&&idx!==last){last=idx;lessonChunkIndex=idx;lessonSpeaking=true;showSpoken(slide,chunks[idx],idx,chunks.length)}};
+  audio.addEventListener("timeupdate",paint);
+  audio.addEventListener("ended",()=>finish(),{once:true});
+  audio.addEventListener("error",()=>finish(Error("تعذر تشغيل الصوت الذي جهزه HeyGen.")),{once:true});
+  audio.addEventListener("loadedmetadata",paint,{once:true});
+  audio.play().catch(e=>finish(Error(e?.name==="NotAllowedError"?"اضغط تشغيل للسماح بالصوت.":e?.message||"تعذر تشغيل صوت HeyGen")));
+ });
 }
 async function ensureArabicTTS(){
  if(arabicTTS)return arabicTTS;if(arabicTTSError)throw Error(arabicTTSError);
@@ -1942,7 +1997,7 @@ async function cloudSpeakChunks(chunks,start,run,onChunk){
 async function speakChunksWith(engines,chunks,start,run,onChunk){
  let lastErr=null;
  for(const e of engines){
-  try{activeEngine=e;return e==="device"?await deviceSpeakChunks(chunks,start,run,onChunk):e==="cloud"?await cloudSpeakChunks(chunks,start,run,onChunk):await neuralSpeakChunks(chunks,start,run,onChunk)}
+  try{activeEngine=e;return e==="device"?await deviceSpeakChunks(chunks,start,run,onChunk):e==="cloud"?await cloudSpeakChunks(chunks,start,run,onChunk):e==="heygen"?await Promise.resolve("use-slide-audio"):await neuralSpeakChunks(chunks,start,run,onChunk)}
   catch(err){lastErr=err;if(run!==lessonRunId)return"interrupted";console.warn("Voice engine failed:",e,err)}
  }
  throw lastErr||Error("لا يتوفر محرك صوت");
@@ -1952,14 +2007,33 @@ async function runLesson(){
  const run=++lessonRunId;lessonActive=true;lessonPaused=false;lessonSpeaking=false;updateLessonUI();
  try{
   const engines=await resolveEngines();
+  if(engines[0]==="heygen"){
+   const status=$("#lessonStatus");
+   for(let i=0;i<lessonSlides.length;i++){
+    if(run!==lessonRunId||!lessonActive)return;
+    const slide=lessonSlides[i],key=selectedHeyGenVoice()+"|"+String(slide.narration||"");
+    if(!heygenAudioCache[key]){
+     if(status)status.textContent="يجهّز HeyGen الصوت الكامل للدرس: "+(i+1)+" / "+lessonSlides.length+"…";
+     heygenAudioCache[key]=await generateHeyGenAudio(slide.narration||slide.title||"");
+    }
+   }
+   if(status)status.textContent="اكتمل تجهيز الصوت. يبدأ الشرح الآن…";
+  }
   while(run===lessonRunId&&lessonActive&&lessonIndex<lessonSlides.length){
    const slide=lessonSlides[lessonIndex],chunks=slideChunks(slide);
    if(!chunks.length){lessonIndex++;lessonChunkIndex=0;continue}
    if(lessonChunkIndex>=chunks.length)lessonChunkIndex=0;
-   updateLessonUI();showSpoken(slide,chunks[lessonChunkIndex],lessonChunkIndex,chunks.length);
-   const res=await speakChunksWith(engines,chunks,lessonChunkIndex,run,i=>{lessonChunkIndex=i;lessonSpeaking=true;showSpoken(slide,chunks[i],i,chunks.length)});
+   updateLessonUI();
+   if(engines[0]==="heygen"){
+    lessonChunkIndex=0;showSpoken(slide,chunks[0],0,chunks.length);
+    await playHeyGenSlide(slide,lessonIndex,run);
+   }else{
+    showSpoken(slide,chunks[lessonChunkIndex],lessonChunkIndex,chunks.length);
+    const res=await speakChunksWith(engines,chunks,lessonChunkIndex,run,i=>{lessonChunkIndex=i;lessonSpeaking=true;showSpoken(slide,chunks[i],i,chunks.length)});
+    if(res==="interrupted")return;
+   }
    if(run!==lessonRunId||!lessonActive)return;
-   if(res==="interrupted"||lessonPaused)return;
+   if(lessonPaused)return;
    if(state.current)Stats.heard(state.current.id,lessonIndex);renderStats();
    lessonIndex++;lessonChunkIndex=0;lessonSpeaking=false;
   }
@@ -1984,12 +2058,12 @@ function stopLesson(clear=false){
 function stopAnswerAudio(){lessonRunId++;stopCurrentAudio();answerSpeechActive=false;try{window.speechSynthesis?.cancel()}catch{}deviceUtts.length=0}
 function pauseLesson(){
  if(!lessonActive||lessonPaused)return;lessonPaused=true;
- if((activeEngine==="neural"||activeEngine==="cloud")&&currentAudio){try{currentAudio.pause()}catch{}}else{try{window.speechSynthesis?.cancel()}catch{}}
+ if((activeEngine==="neural"||activeEngine==="cloud"||activeEngine==="heygen")&&currentAudio){try{currentAudio.pause()}catch{}}else{try{window.speechSynthesis?.cancel()}catch{}}
  updateLessonUI();
 }
 function resumeLesson(){
  if(!lessonActive||!lessonPaused)return;lessonPaused=false;
- if((activeEngine==="neural"||activeEngine==="cloud")&&currentAudio){currentAudio.play().catch(()=>{});updateLessonUI();return}
+ if((activeEngine==="neural"||activeEngine==="cloud"||activeEngine==="heygen")&&currentAudio){currentAudio.play().catch(()=>{});updateLessonUI();return}
  runLesson();
 }
 function restartChunk(){if(lessonActive&&!lessonPaused){runLesson()}}
@@ -2006,7 +2080,7 @@ async function startLesson(){
   try{applyAnalysis(book,buildQuickAnalysis(book));lessonSlides=book.lessonSlides;await saveBook(book)}
   catch(e){const s=$("#lessonStatus");if(s)s.textContent=e.message;toast(e.message);return}
  }
-stopLesson();lessonIndex=0;lessonChunkIndex=0;runLesson();
+stopLesson();boardReset();lessonIndex=0;lessonChunkIndex=0;runLesson();
 }
 function toggleLessonPlayback(){
  if(lessonActive){lessonPaused?resumeLesson():pauseLesson();return}
@@ -2028,7 +2102,7 @@ async function aiRewriteLesson(){
    return{title:String(x.title||"الجزء "+(i+1)).trim(),narration:String(x.narration).trim(),board:Array.isArray(x.board)?x.board.map(v=>String(v).trim()).filter(Boolean):[],refs,source:p.source,page:p.page};
   });
   if(slides.length<2)throw Error("لم ينتج النموذج الصغير شرحاً عربياً سليماً، لذلك أبقيت قراءة نص ملفك كما هو.");
-  stopLesson();boardReset();lessonSlides=slides;book.lessonSlides=slides;await saveBook(book);updateLessonUI();renderHome();toast("تم إنشاء شرح مبسّط من النموذج المحلي");
+  stopLesson();boardReset();heygenAudioCache={};lessonSlides=slides;book.lessonSlides=slides;await saveBook(book);updateLessonUI();renderHome();toast("تم إنشاء شرح مبسّط من النموذج المحلي");
  }catch(e){$("#lessonStatus").textContent=e.message;toast(e.message)}
  finally{state.busy=false;if(btn)btn.disabled=false}
 }
@@ -2168,14 +2242,16 @@ function bindUI(){
  chip.addEventListener("click",e=>{if(e.target.closest(".logout"))return;rename()});chip.addEventListener("keydown",e=>{if(e.key==="Enter")rename()});
  const sel=$("#voiceEngine");sel.value=voiceEngine;
  sel.onchange=()=>{voiceEngine=sel.value;try{localStorage.setItem("midad-voice-engine",voiceEngine)}catch{}};
+ const hv=$("#heygenVoice");try{hv.value=localStorage.getItem("midad-heygen-voice")||"bilal"}catch{}
+ hv.onchange=()=>{try{localStorage.setItem("midad-heygen-voice",hv.value)}catch{}heygenAudioCache={}};
  on("#voiceTest","click",async()=>{
-  const st=$("#voiceStatus");stopLesson();st.textContent="جارٍ التجربة...";
+  const st=$("#voiceStatus");stopLesson();st.textContent="جارٍ تجهيز تجربة الصوت عبر HeyGen…";
   try{
-   const voices=await voicesReady(),v=pickArabicVoice(voices);
-   st.textContent=v?"صوت الجهاز العربي المتاح: "+v.name+" ("+v.lang+")":"لا يوجد صوت عربي في الجهاز — سيُستخدم الصوت العصبي إن توفر.";
    const run=++lessonRunId;answerSpeechActive=true;
-   await speakChunksWith(await resolveEngines(),splitSpeech("مرحباً بك في مِداد. هذا اختبار لوضوح الصوت العربي."),0,run,()=>{});
-  }catch(e){st.textContent="تعذر تشغيل الصوت: "+e.message}finally{answerSpeechActive=false}
+   const clip=await generateHeyGenAudio("مرحباً بك في مِداد. هذا اختبار لوضوح الصوت العربي.");
+   const audio=new Audio(clip.audio_url);audio.volume=voiceMuted?0:voiceVolume;await audio.play();await new Promise((resolve,reject)=>{audio.onended=resolve;audio.onerror=()=>reject(Error("تعذر تشغيل الصوت"))});
+   st.textContent="HeyGen Voice يعمل بنجاح.";
+  }catch(e){st.textContent="تعذر تشغيل HeyGen: "+e.message}finally{answerSpeechActive=false}
  });
  try{const n=localStorage.getItem("midad-profile-name");if(n)$("#profName").textContent=n}catch{}
  $("#profAvatar").src=window.MIDAD_AVATAR||"";
