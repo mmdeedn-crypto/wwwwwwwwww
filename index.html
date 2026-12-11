@@ -847,7 +847,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 }
 
 
-/* v1.6.7 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
+/* v1.6.8 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
 html body #sidebar{
  position:fixed!important;
  top:8px!important;
@@ -879,7 +879,7 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
 }
 
 
-/* v1.6.7 — اختصار درج مصادر المادة من داخل السبورة */
+/* v1.6.8 — اختصار درج مصادر المادة من داخل السبورة */
 #showSourcesQuick{border:1px solid var(--line)!important;background:var(--panel3)!important;color:var(--text)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:700!important;white-space:nowrap}
 #worksidePanel.sources-drawer-open{position:fixed!important;top:12px!important;left:12px!important;bottom:12px!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;z-index:1300!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;box-shadow:0 20px 70px #0009!important;animation:sourcesDrawerIn .2s ease-out}
 #worksidePanel.sources-drawer-open>.panel{margin:0!important}
@@ -888,7 +888,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 @media(max-width:700px){#worksidePanel.sources-drawer-open{left:8px!important;top:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important}}
 
 
-/* v1.6.7 — مصادر المادة كاختصار + عرض الدرس المقسوم */
+/* v1.6.8 — مصادر المادة كاختصار + عرض الدرس المقسوم */
 #workspace.board-mode{grid-template-columns:minmax(0,1fr)!important}
 #workspace.board-mode #worksidePanel{display:none!important}
 #workspace.board-mode #worksidePanel.sources-drawer-open{
@@ -930,7 +930,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 }
 
 
-/* v1.6.7 — compact toolbar, guided teaching cards, Arabic neural voice */
+/* v1.6.8 — compact toolbar, guided teaching cards, Arabic neural voice */
 .topbar{min-height:40px}
 #boardTab .teacher-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #boardTab .teacher-actions button,#boardTab .teacher-actions select{min-height:38px;padding:7px 11px;font-size:13px}
@@ -957,6 +957,34 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
  #boardTab .teacher-actions{display:flex;flex-wrap:wrap}
  #boardTab .teacher-actions button,#boardTab .teacher-actions select{flex:1 1 42%;min-width:0}
  #boardTab .lesson-step{padding:10px 12px}
+}
+
+
+/* v1.6.8 — شريط أيقونات صغير لقسم السبورة فقط */
+#boardTab .teacher-actions{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:7px!important;
+ width:100%;min-width:0;padding:7px 9px;border:1px solid var(--line2);border-radius:14px;
+ background:color-mix(in srgb,var(--panel2) 78%,transparent);overflow-x:auto;overflow-y:hidden;
+ scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+#boardTab .teacher-actions .tool-icon{
+ flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;
+ display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;
+ border:1px solid var(--line)!important;border-radius:11px!important;background:var(--panel3)!important;
+ color:var(--text)!important;box-shadow:none!important;
+}
+#boardTab .teacher-actions .tool-icon svg{width:17px;height:17px}
+#boardTab .teacher-actions .start-lesson{background:linear-gradient(120deg,#356cff,#7951f5)!important;color:#fff!important;border:0!important}
+#boardTab .teacher-actions .ai-tool{color:#d8b4fe!important}
+#boardTab .teacher-actions .tool-icon:disabled{opacity:.32;cursor:not-allowed}
+#boardTab .teacher-actions .rate-tool{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:38px;padding:0 9px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:11px;color:var(--muted);white-space:nowrap}
+#boardTab .teacher-actions .rate-tool select{width:66px;min-width:66px;height:28px;min-height:28px;padding:2px 5px;border:0;border-radius:7px;background:var(--panel3);font-size:11px;color:var(--text)}
+#boardTab .teacher-actions .tool-icon:hover:not(:disabled){border-color:var(--accent)!important;filter:brightness(1.08)}
+#boardTab .teacher-actions .tool-icon:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){
+ #boardTab .teacher-actions{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap!important;gap:6px!important}
+ #boardTab .teacher-actions .tool-icon{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+ #boardTab .teacher-actions .rate-tool{height:36px}
 }
 
 </style></head>
@@ -1212,7 +1240,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
       <div class="board-teacher">
        <div class="teacher-full-head"><div><strong>مَدَد AI · الصف التفاعلي</strong><span>شرح الملف والصفحة الأصلية والسبورة</span></div><button class="softbtn" id="closeBoardFull" type="button">إغلاق العرض الكامل ✕</button></div>
        <div class="teacher-head"><div><h3>الصف الافتراضي</h3><div class="teacher-sub">قراءة وشرح متدرّج من ملف المادة بصوت عربي</div></div><span class="badge">مدرّس مَدَد</span></div>
-       <div class="teacher-actions"><button class="start-lesson" id="startLesson" type="button">▶ ابدأ شرح الملف</button><button id="lessonPause" type="button" disabled>إيقاف مؤقت</button><button id="lessonStop" type="button" disabled>إيقاف</button><button id="lessonPrev" type="button" disabled>السابق</button><button id="lessonNext" type="button" disabled>التالي</button><select id="lessonRate" aria-label="سرعة الشرح"><option value="0.85">بطيء</option><option value="1" selected>عادي</option><option value="1.15">سريع</option><option value="1.3">أسرع</option></select><button id="aiRewrite" type="button" title="يعيد صياغة الشرح بالنموذج المحلي (تجريبي)">✨ شرح مبسّط بالذكاء الاصطناعي</button></div>
+       <div class="teacher-actions" role="toolbar" aria-label="أدوات التحكم بالشرح"><button class="start-lesson tool-icon" id="startLesson" type="button" title="ابدأ شرح الملف" aria-label="ابدأ شرح الملف"><svg class="i"><use href="#i-play"/></svg></button><button class="tool-icon" id="lessonPause" type="button" title="إيقاف مؤقت أو استئناف" aria-label="إيقاف مؤقت أو استئناف" disabled><svg class="i"><use href="#i-pause"/></svg></button><button class="tool-icon" id="lessonStop" type="button" title="إيقاف الشرح" aria-label="إيقاف الشرح" disabled><svg class="i"><use href="#i-square"/></svg></button><button class="tool-icon" id="lessonPrev" type="button" title="الموضوع السابق" aria-label="الموضوع السابق" disabled><svg class="i"><use href="#i-prev"/></svg></button><button class="tool-icon" id="lessonNext" type="button" title="الموضوع التالي" aria-label="الموضوع التالي" disabled><svg class="i"><use href="#i-next"/></svg></button><label class="rate-tool" title="سرعة الشرح"><span>السرعة</span><select id="lessonRate" aria-label="سرعة الشرح"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label><button class="tool-icon ai-tool" id="aiRewrite" type="button" title="إنشاء شرح مبسّط بالذكاء الاصطناعي" aria-label="إنشاء شرح مبسّط بالذكاء الاصطناعي"><svg class="i"><use href="#i-sparkle"/></svg></button></div>
        <div class="teacher-status"><span id="lessonStatus">ارفع ملفاً ثم ابدأ الشرح الصوتي</span><div class="teacher-progress"><span id="lessonProgress"></span></div><span id="lessonCount">0 / 0</span></div>
       </div>
       <div class="study-page-switch" role="tablist" aria-label="صفحات الدرس">
@@ -1272,7 +1300,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.7</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.8</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
