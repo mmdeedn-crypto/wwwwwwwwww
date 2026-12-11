@@ -847,7 +847,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 }
 
 
-/* v1.6.8 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
+/* v1.6.9 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
 html body #sidebar{
  position:fixed!important;
  top:8px!important;
@@ -879,7 +879,7 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
 }
 
 
-/* v1.6.8 — اختصار درج مصادر المادة من داخل السبورة */
+/* v1.6.9 — اختصار درج مصادر المادة من داخل السبورة */
 #showSourcesQuick{border:1px solid var(--line)!important;background:var(--panel3)!important;color:var(--text)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:700!important;white-space:nowrap}
 #worksidePanel.sources-drawer-open{position:fixed!important;top:12px!important;left:12px!important;bottom:12px!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;z-index:1300!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;box-shadow:0 20px 70px #0009!important;animation:sourcesDrawerIn .2s ease-out}
 #worksidePanel.sources-drawer-open>.panel{margin:0!important}
@@ -888,7 +888,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 @media(max-width:700px){#worksidePanel.sources-drawer-open{left:8px!important;top:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important}}
 
 
-/* v1.6.8 — مصادر المادة كاختصار + عرض الدرس المقسوم */
+/* v1.6.9 — مصادر المادة كاختصار + عرض الدرس المقسوم */
 #workspace.board-mode{grid-template-columns:minmax(0,1fr)!important}
 #workspace.board-mode #worksidePanel{display:none!important}
 #workspace.board-mode #worksidePanel.sources-drawer-open{
@@ -930,7 +930,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 }
 
 
-/* v1.6.8 — compact toolbar, guided teaching cards, Arabic neural voice */
+/* v1.6.9 — compact toolbar, guided teaching cards, Arabic neural voice */
 .topbar{min-height:40px}
 #boardTab .teacher-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #boardTab .teacher-actions button,#boardTab .teacher-actions select{min-height:38px;padding:7px 11px;font-size:13px}
@@ -960,7 +960,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 }
 
 
-/* v1.6.8 — شريط أيقونات صغير لقسم السبورة فقط */
+/* v1.6.9 — شريط أيقونات صغير لقسم السبورة فقط */
 #boardTab .teacher-actions{
  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:7px!important;
  width:100%;min-width:0;padding:7px 9px;border:1px solid var(--line2);border-radius:14px;
@@ -1300,7 +1300,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.8</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.9</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
@@ -1908,7 +1908,7 @@ function localStudyResult(mode,question,passages){
  return "خطة مذاكرة سريعة:\n1. اقرأ أول جزء من المصدر لمدة 20 دقيقة.\n2. دوّن 5 مصطلحات أساسية.\n3. راجع الأمثلة والتعاريف لمدة 15 دقيقة.\n4. اختبر نفسك من الأسئلة والبطاقات.\n5. أعد مراجعة النقاط الصعبة بعد استراحة قصيرة.\n\nهذه خطة عامة مبنية على تقسيم المحتوى المتاح.";
 }
 let localEngine=null,localEnginePromise=null,localEngineModel="";
-async function importFirst(urls){let last;for(const url of urls){try{return await import(url)}catch(e){last=e;console.warn("Module CDN failed",url,e)}}throw last||Error("تعذر تحميل مكتبة النموذج")}
+async function importFirst(urls){let last;const failures=[];for(const url of urls){try{return await import(url)}catch(e){last=e;failures.push(url+" — "+(e?.message||String(e)));console.warn("Module CDN failed",url,e)}}const error=Error("تعذر تحميل مكتبة النموذج من جميع المصادر: "+failures.join(" | "));error.cause=last;throw error}
 async function ensureLocalEngine(){
  if(localEngine)return localEngine;
  if(!localEnginePromise){
@@ -2281,7 +2281,7 @@ async function ensureArabicTTS(){
  if(!arabicTTSPromise){
   arabicTTSPromise=(async()=>{
    const status=$("#lessonStatus");if(status)status.textContent="جارٍ تحميل الصوت العربي العصبي (مرة واحدة)...";
-   const mod=await importFirst(["https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm","https://esm.sh/nabra-tts"]);
+   const mod=await importFirst(["https://cdn.jsdelivr.net/npm/nabra-tts@0.1.0/+esm","https://esm.run/nabra-tts@0.1.0","https://esm.sh/nabra-tts@0.1.0?bundle"]);if(typeof mod?.NabraTTS?.load!=="function")throw Error("تم تحميل مكتبة الصوت لكن واجهة NabraTTS غير متاحة من CDN.");
    let tts,last;for(const config of [{dtype:"fp16",device:"auto"},{dtype:"q8",device:"wasm"},{dtype:"fp32",device:"wasm"}]){
     try{tts=await withTimeout(mod.NabraTTS.load({...config,onProgress:p=>{if(status&&p.total)status.textContent="تحميل الصوت العربي: "+Math.round(p.loaded/p.total*100)+"%"}}),240000,"انتهت مهلة تحميل الصوت العصبي");break}
     catch(e){last=e;console.warn("Nabra TTS configuration failed",config,e)}
