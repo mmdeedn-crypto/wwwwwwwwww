@@ -858,7 +858,7 @@ body{min-height:100vh;min-height:100dvh}
   <section id="settingsView" style="display:none">
    <div class="view-head"><div><h1>الإعدادات</h1><p>إعدادات تشغيل مِداد والصوت والخصوصية.</p></div></div>
    <div class="panel" style="margin-top:14px"><h3>الصوت</h3>
-    <p class="muted small">يقرأ مِداد الدرس بصوت عربي. «تلقائي» يجرّب الصوت العصبي العربي أولاً ثم صوت الجهاز. ويمكن اختيار صوت OpenAI الطبيعي عند ربط مفتاح OpenAI.</p>
+    <p class="muted small">يولّد HeyGen صوت الشرح العربي كاملاً قبل بدء الدرس. اختر صوت المدرّس، ويمكنك استخدام صوت الجهاز كبديل.</p>
     <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="heygen">HeyGen Voice — الصوت الطبيعي</option><option value="device">صوت الجهاز (بديل)</option></select><select id="heygenVoice" aria-label="الصوت العربي"><option value="bilal">بلال — واضح وتفاعلي</option><option value="marwan">مروان — هادئ ومتزن</option><option value="fouad">فؤاد — عميق وواضح</option><option value="lamia">لمياء — احترافي</option><option value="reem">ريم — ناعم وودود</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
     <p class="muted small" id="voiceStatus"></p></div>
    <div class="panel"><h3>ربط نموذج ذكاء اصطناعي</h3>
@@ -1915,7 +1915,7 @@ function playHeyGenSlide(slide,si,run){
   const finish=(err)=>{if(done)return;done=true;if(currentAudio===audio)currentAudio=null;if(currentAudioResolve===finish2)currentAudioResolve=null;err?reject(err):resolve()};
   const finish2=()=>finish();
   currentAudioResolve=finish2;
-  const paint=()=>{if(run!==lessonRunId||!lessonActive)return;const fraction=audio.duration>0?Math.min(1,audio.currentTime/audio.duration):0;const idx=Math.min(chunks.length-1,Math.floor(fraction*chunks.length));if(idx>=0&&idx!==last){last=idx;lessonChunkIndex=idx;lessonSpeaking=true;showSpoken(slide,chunks[idx],idx,chunks.length)}};
+  const paint=()=>{if(run!==lessonRunId||!lessonActive)return;const fraction=audio.duration>0?Math.min(1,audio.currentTime/audio.duration):0;const total=chunks.reduce((n,c)=>n+c.length,0)||1;let used=0,idx=0;for(let j=0;j<chunks.length;j++){used+=chunks[j].length;if(fraction*total<=used){idx=j;break}idx=j}if(idx>=0&&idx!==last){last=idx;lessonChunkIndex=idx;lessonSpeaking=true;showSpoken(slide,chunks[idx],idx,chunks.length)}};
   audio.addEventListener("timeupdate",paint);
   audio.addEventListener("ended",()=>finish(),{once:true});
   audio.addEventListener("error",()=>finish(Error("تعذر تشغيل الصوت الذي جهزه HeyGen.")),{once:true});
@@ -2018,6 +2018,7 @@ async function runLesson(){
     }
    }
    if(status)status.textContent="اكتمل تجهيز الصوت. يبدأ الشرح الآن…";
+   if(lessonPaused)return;
   }
   while(run===lessonRunId&&lessonActive&&lessonIndex<lessonSlides.length){
    const slide=lessonSlides[lessonIndex],chunks=slideChunks(slide);
