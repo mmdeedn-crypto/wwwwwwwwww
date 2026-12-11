@@ -129,7 +129,33 @@ svg.i.fill{fill:currentColor;stroke:none}
 .main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:14px;padding-bottom:62px}
 
 /* ===== Topbar ===== */
-.topbar{display:flex;align-items:center;gap:12px;position:relative;z-index:30}
+.topbar{display:flex;align-items:center;gap:8px;position:relative;z-index:30;flex-wrap:nowrap;min-width:0}
+.topbar>*{min-width:0}
+.brand{gap:6px;min-width:132px}
+.brand .logo{height:34px}.brand .logo.pen{width:22px}.brand .logo.book{width:46px}
+.brand strong{font-size:23px}.brand small{font-size:10px}
+.search label{height:38px;border-radius:11px;padding:0 10px}
+.tb-actions{gap:5px}
+.iconbtn{width:36px;height:36px;border-radius:10px}
+.profile{height:38px;gap:6px;padding:0 7px;border-radius:10px;max-width:160px}
+.profile img{width:28px;height:28px}
+.profile b{font-size:12px;max-width:82px}.profile small{font-size:9px}
+.profile .crown{width:18px;height:18px}
+@media(max-width:1100px){
+ .topbar{gap:6px}.brand{min-width:auto}.brand .logo.pen{display:none}.brand .logo.book{width:38px;height:30px}
+ .brand small{display:none}.brand strong{font-size:20px}
+ .iconbtn{width:33px;height:33px}.tb-actions{gap:4px}
+ .profile{max-width:118px}.profile .pi{display:none}.profile img{width:28px;height:28px}
+ .search label{height:36px}
+}
+@media(max-width:680px){
+ .topbar{gap:5px}.brand .logo.book{display:none}.brand{min-width:auto}
+ .brand strong{font-size:18px}.search{flex:1 1 90px}
+ .search label{padding:0 7px}.search input{font-size:11px}
+ .tb-actions .opt,.tb-actions .hide-m{display:none!important}
+ .tb-actions .iconbtn{width:30px;height:30px}
+ .profile{padding:0 4px;max-width:38px}
+}
 .brand{display:flex;align-items:center;gap:10px;flex:none;min-width:158px;background:none;border:0;padding:0;text-align:right}
 .brand .logo{height:46px;filter:drop-shadow(0 0 8px #2fb7ff99)}.brand .logo.pen{width:30px}.brand .logo.book{width:64px}
 .brand strong{display:block;font-size:30px;line-height:1;font-weight:700;letter-spacing:-.5px;color:#eaf1ff;text-shadow:0 0 14px #4f7cff77}
@@ -821,7 +847,7 @@ body.sidebar-visible:before{content:"";position:fixed;inset:0;background:#080515
 }
 
 
-/* v1.6.4 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
+/* v1.6.5 — القائمة الجانبية درج ثابت من يمين الشاشة على جميع المقاسات */
 html body #sidebar{
  position:fixed!important;
  top:8px!important;
@@ -853,7 +879,7 @@ html body #menuBtn{position:relative!important;z-index:1003!important}
 }
 
 
-/* v1.6.4 — اختصار درج مصادر المادة من داخل السبورة */
+/* v1.6.5 — اختصار درج مصادر المادة من داخل السبورة */
 #showSourcesQuick{border:1px solid var(--line)!important;background:var(--panel3)!important;color:var(--text)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:700!important;white-space:nowrap}
 #worksidePanel.sources-drawer-open{position:fixed!important;top:12px!important;left:12px!important;bottom:12px!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;z-index:1300!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;box-shadow:0 20px 70px #0009!important;animation:sourcesDrawerIn .2s ease-out}
 #worksidePanel.sources-drawer-open>.panel{margin:0!important}
@@ -862,7 +888,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 @media(max-width:700px){#worksidePanel.sources-drawer-open{left:8px!important;top:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important}}
 
 
-/* v1.6.4 — مصادر المادة كاختصار + عرض الدرس المقسوم */
+/* v1.6.5 — مصادر المادة كاختصار + عرض الدرس المقسوم */
 #workspace.board-mode{grid-template-columns:minmax(0,1fr)!important}
 #workspace.board-mode #worksidePanel{display:none!important}
 #workspace.board-mode #worksidePanel.sources-drawer-open{
@@ -901,6 +927,36 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
  #boardTab.board-fullscreen .lesson-split-view.split-active>.study-page-view{height:auto;min-height:42vh}
  #boardTab.board-fullscreen .lesson-split-view.split-active #lessonBoardPage .acad-board{height:44vh!important;min-height:300px}
  #boardTab.board-fullscreen .lesson-split-view.split-active #lessonSourcePage .ap-view{height:44vh!important;min-height:300px}
+}
+
+
+/* v1.6.5 — compact toolbar, guided teaching cards, Arabic neural voice */
+.topbar{min-height:40px}
+#boardTab .teacher-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#boardTab .teacher-actions button,#boardTab .teacher-actions select{min-height:38px;padding:7px 11px;font-size:13px}
+#boardTab .teacher-head{padding:2px 0 8px}
+#boardTab .teacher-head h3{font-size:18px;margin:0}
+#boardTab .teacher-sub{font-size:12px}
+#boardTab .teacher-status{font-size:12px}
+#boardTab .teacher-narration{font-size:16px;line-height:2.05;max-height:190px;overflow:auto;background:var(--panel2);border:1px solid var(--line2)}
+#boardTab .acad-board{padding:18px 16px 36px;overflow:auto}
+#boardTab .ab-paper{display:flex;flex-direction:column;align-items:stretch;gap:12px;direction:rtl}
+#boardTab .lesson-flow{display:flex;flex-direction:column;gap:11px;width:100%;max-width:100%}
+#boardTab .lesson-step{width:100%;border:1px solid var(--line2);border-radius:15px;padding:12px 15px;background:#fff;color:#1e293b;box-shadow:0 3px 12px #0f172a0c;text-align:right;font-size:clamp(14px,1.15vw,17px);line-height:1.9;overflow-wrap:anywhere}
+#boardTab .lesson-step small{display:block;font-size:11px;font-weight:800;color:#64748b;margin-bottom:4px}
+#boardTab .lesson-step.idea{border-right:5px solid #2563eb;background:#eff6ff}
+#boardTab .lesson-step.explain{border-right:5px solid #7c3aed}
+#boardTab .lesson-step.example{border-right:5px solid #059669;background:#f0fdf4}
+#boardTab .lesson-step.keywords{border-right:5px solid #d97706;background:#fffbeb}
+#boardTab .lesson-step.question{border-right:5px solid #db2777;background:#fdf2f8}
+#boardTab .lesson-step.answer{border-right:5px solid #64748b;background:#f8fafc}
+#boardTab .lesson-step ul{margin:3px 0;padding-right:20px}
+#boardTab .lesson-detail{width:100%;font-size:15px;line-height:1.9}
+#voiceStatus{line-height:1.8}
+@media(max-width:760px){
+ #boardTab .teacher-actions{display:flex;flex-wrap:wrap}
+ #boardTab .teacher-actions button,#boardTab .teacher-actions select{flex:1 1 42%;min-width:0}
+ #boardTab .lesson-step{padding:10px 12px}
 }
 
 </style></head>
@@ -1116,8 +1172,8 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
   <section id="settingsView" style="display:none">
    <div class="view-head"><div><h1>الإعدادات</h1><p>إعدادات تشغيل مَدَد والصوت والخصوصية.</p></div></div>
    <div class="panel" style="margin-top:14px"><h3>الصوت</h3>
-    <p class="muted small">HeyGen خيار مدفوع، وعند نفاد الرصيد ينتقل مَدَد تلقائياً إلى الصوت العربي العصبي المجاني، ثم صوت الجهاز إذا تعذر تحميله.</p>
-    <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="heygen">تلقائي: HeyGen ثم البديل المجاني</option><option value="free">الصوت العصبي المجاني</option><option value="device">صوت الجهاز</option></select><select id="heygenVoice" aria-label="الصوت العربي"><option value="bilal">بلال — واضح وتفاعلي</option><option value="marwan">مروان — هادئ ومتزن</option><option value="fouad">فؤاد — عميق وواضح</option><option value="lamia">لمياء — احترافي</option><option value="reem">ريم — ناعم وودود</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
+    <p class="muted small">الصوت الافتراضي هو Nabra العصبي العربي: يعمل داخل المتصفح دون مفتاح أو اشتراك، ويُحمّل مرة أولى (نحو 30 MB) ثم يُخزّن محلياً. لا ينتقل إلى صوت الجهاز الرديء تلقائياً إذا فشل؛ بل يعرض سبب المشكلة.</p>
+    <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="free">الصوت العربي العصبي المجاني (مفضّل)</option><option value="heygen">HeyGen ثم البديل المجاني</option><option value="device">صوت الجهاز (حسب المتوفر)</option></select><select id="heygenVoice" aria-label="الصوت العربي"><option value="bilal">بلال — واضح وتفاعلي</option><option value="marwan">مروان — هادئ ومتزن</option><option value="fouad">فؤاد — عميق وواضح</option><option value="lamia">لمياء — احترافي</option><option value="reem">ريم — ناعم وودود</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
     <p class="muted small" id="voiceStatus"></p></div>
    <div class="panel"><h3>ربط نموذج ذكاء اصطناعي</h3>
     <p class="muted small">اربط OpenRouter أو OpenAI أو Gemini أو أي واجهة متوافقة مع OpenAI. المفتاح يُحفظ على هذا الجهاز فقط؛ لا تستخدم جهازاً عاماً.</p>
@@ -1216,7 +1272,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.4</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مَدَد AI &nbsp; v1.6.5</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
@@ -1866,7 +1922,7 @@ async function ensureLocalEngine(){
  return localEnginePromise;
 }
 async function searchWebContext(query){const q=String(query||"").trim();if(!q)return[];const urls=["https://ar.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=3","https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=2"];for(const url of urls){try{const response=await fetchWithTimeout(url,{},9000);if(!response.ok)continue;const items=(await response.json())?.query?.search||[];if(!items.length)continue;const out=[];for(const item of items.slice(0,3)){const lang=url.includes("ar.wikipedia")?"ar":"en";const summary=await fetchWithTimeout("https://"+lang+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(item.title),{},7000).then(r=>r.ok?r.json():null).catch(()=>null);const extract=String(summary?.extract||item.snippet||"").replace(/<[^>]+>/g," ").trim();if(extract)out.push({source:"الويب: "+item.title,page:"ويب",text:extract.slice(0,1700),score:1,url:summary?.content_urls?.desktop?.page||"https://"+lang+".wikipedia.org/wiki/"+encodeURIComponent(item.title)})}if(out.length)return out}catch(e){console.warn("Web research unavailable",e)}}return[]}
-function modelPrompt(mode,question,passages,webResults){const sourceText=passages.map((p,i)=>"[S"+(i+1)+"] "+p.source+" — صفحة "+p.page+"\n"+p.text).join("\n\n");const webText=webResults.map((p,i)=>"[S"+(passages.length+i+1)+"] "+p.source+" — مصدر إنترنت\n"+p.text).join("\n\n");const common="أنت مدرس خصوصي عربي واضح وصبور. اشرح باللهجة العراقية البيضاء المفهومة مع الحفاظ على المصطلحات العلمية. اعتمد أولاً على ملف الطالب. لا تخترع معلومة أو رقم صفحة. أرفق مع كل معلومة رمز المصدر [S1] ونحوه، وميّز معلومات الإنترنت بوضوح. إذا لم تجد جواباً موثوقاً قل لا أستطيع الجزم. لا تخلط بين الملف ومعلومات الويب.\n\nمحتوى الملف:\n"+sourceText+"\n\nمعلومات ويب إضافية عند الحاجة:\n"+(webText||"لا توجد نتائج ويب إضافية.");const tasks={ask:"أجب عن سؤال الطالب بدقة وبأسلوب تعليمي واضح. إذا كان الملف لا يغطي السؤال فاستخدم معلومات الويب المتاحة واذكر أنها من الويب. السؤال: "+question,summary:"لخص الملف في نقاط مرتبة مع أهم التعاريف والمفاهيم، واحتفظ بمراجع الصفحات.",quiz:"أنشئ 5 أسئلة اختيار من متعدد. أخرج JSON فقط: {\"questions\":[{\"question\":\"\",\"options\":[\"\",\"\",\"\",\"\"],\"correct\":0,\"explanation\":\"\"}]}",flashcards:"أنشئ 8 بطاقات مراجعة وأخرج JSON فقط: {\"cards\":[{\"front\":\"\",\"back\":\"\"}]}", "study-plan":"أنشئ خطة مذاكرة وأخرج JSON فقط: {\"sessions\":[{\"name\":\"\",\"duration\":\"\",\"tasks\":[\"\"],\"goal\":\"\"}]}",teach:"حوّل الملف إلى درس متدرج. أخرج JSON فقط: {\"title\":\"عنوان الدرس\",\"slides\":[{\"title\":\"عنوان نقطة\",\"narration\":\"نص كلام المدرس\",\"board\":[\"جملة قصيرة للسبورة\",\"جملة ثانية\"],\"sources\":[\"S1\"]}]}. أنشئ 4 إلى 7 شرائح، كل شريحة 2 إلى 4 نقاط سبورة قصيرة و2 إلى 4 جمل narration بالعربية الفصحى المبسطة المناسبة للنطق الآلي. أضف معرفات المصادر مثل S1 لكل شريحة."};return common+"\n\nالمهمة: "+tasks[mode]}
+function modelPrompt(mode,question,passages,webResults){const sourceText=passages.map((p,i)=>"[S"+(i+1)+"] "+p.source+" — صفحة "+p.page+"\n"+p.text).join("\n\n");const webText=webResults.map((p,i)=>"[S"+(passages.length+i+1)+"] "+p.source+" — مصدر إنترنت\n"+p.text).join("\n\n");const common="أنت مدرس خصوصي عربي واضح وصبور. اشرح باللهجة العراقية البيضاء المفهومة مع الحفاظ على المصطلحات العلمية. اعتمد أولاً على ملف الطالب. لا تخترع معلومة أو رقم صفحة. أرفق مع كل معلومة رمز المصدر [S1] ونحوه، وميّز معلومات الإنترنت بوضوح. إذا لم تجد جواباً موثوقاً قل لا أستطيع الجزم. لا تخلط بين الملف ومعلومات الويب.\n\nمحتوى الملف:\n"+sourceText+"\n\nمعلومات ويب إضافية عند الحاجة:\n"+(webText||"لا توجد نتائج ويب إضافية.");const tasks={ask:"أجب عن سؤال الطالب بدقة وبأسلوب تعليمي واضح. إذا كان الملف لا يغطي السؤال فاستخدم معلومات الويب المتاحة واذكر أنها من الويب. السؤال: "+question,summary:"لخص الملف في نقاط مرتبة مع أهم التعاريف والمفاهيم، واحتفظ بمراجع الصفحات.",quiz:"أنشئ 5 أسئلة اختيار من متعدد. أخرج JSON فقط: {\"questions\":[{\"question\":\"\",\"options\":[\"\",\"\",\"\",\"\"],\"correct\":0,\"explanation\":\"\"}]}",flashcards:"أنشئ 8 بطاقات مراجعة وأخرج JSON فقط: {\"cards\":[{\"front\":\"\",\"back\":\"\"}]}", "study-plan":"أنشئ خطة مذاكرة وأخرج JSON فقط: {\"sessions\":[{\"name\":\"\",\"duration\":\"\",\"tasks\":[\"\"],\"goal\":\"\"}]}",teach:"حوّل الملف إلى درس خصوصي تفاعلي منظم، لا تلخصه كفقرة طويلة. أخرج JSON فقط بهذا الشكل: {\"title\":\"عنوان الدرس\",\"slides\":[{\"title\":\"عنوان الفكرة\",\"concept\":\"تعريف أو الفكرة الأساسية بجملة قصيرة\",\"explanation\":\"شرح مبسط من 2 إلى 3 جمل يربط الفكرة بسببها ونتيجتها\",\"example\":\"مثال واضح من الحياة أو من نفس المصدر\",\"question\":\"سؤال تحقق قصير للطالب\",\"answer\":\"إجابة السؤال باختصار\",\"narration\":\"نص المدرس المنطوق باللهجة العراقية البيضاء المفهومة، 3 إلى 5 جمل مترابطة، مع وقفات طبيعية، دون قراءة عناوين الحقول\",\"board\":[\"كلمات مفتاحية قصيرة\",\"علاقة أو قانون مهم\"],\"sources\":[\"S1\"]}]}. أنشئ 4 إلى 7 شرائح. كل شريحة تعالج فكرة واحدة فقط بهذا التسلسل: الفكرة، الشرح، المثال، سؤال التحقق. لا تكرر الفكرة ولا تنشئ سؤالاً لا يدعمه الملف. اجعل النص المنطوق طبيعياً كمدرس يشرح لطالب أمامه، لا كقارئ آلي يقرأ نقاطاً. أرفق مصادر كل فكرة."};return common+"\n\nالمهمة: "+tasks[mode]}
 async function callAI(mode,question=""){
  const hits=retrieve(question||state.current?.name||"المفاهيم الرئيسية"),passages=splitPassages(hits);
  if(!passages.length)throw Error("لم أجد نصاً في مصادر هذه المادة. ارفع ملفاً أولاً.");
@@ -1958,7 +2014,7 @@ function renderCards(cards,box){if(!cards.length){box.textContent="لم يتم �
 let lessonSlides=[],lessonIndex=0,lessonChunkIndex=0,lessonActive=false,lessonPaused=false,lessonSpeaking=false,lessonRunId=0,activeEngine="device";
 let arabicTTS=null,arabicTTSPromise=null,arabicTTSError="",currentAudio=null,currentAudioUrl=null,currentAudioResolve=null,answerSpeechActive=false;
 let voiceVolume=1,voiceMuted=false,voiceEngine="heygen",heygenAudioCache={},boardSlideIndex=-1;
-try{voiceEngine=localStorage.getItem("midad-voice-engine")||"heygen"}catch{}
+try{voiceEngine=localStorage.getItem("midad-voice-engine")||"free"}catch{}
 const deviceUtts=[],chunkCache=new WeakMap();
 const dashPdf={bookId:null,idx:0};
 
@@ -2038,24 +2094,20 @@ function renderChunk(si,ci,anim){
   if(s.type==="figure"){const m=slideMedia(s);if(m){const f=mk("figure","ab-fig",'<div class="frame"><img alt="" src="'+esc(m.src)+'"></div>');addBlock(paper,f,anim)}}
  }
  let t=displayText(chunks[ci]);if(!t){scrollBoard();return}
- let key="";const km=t.match(/الفكرة الأساسية في هذا الجزء:\s*(.+)$/);
- if(km){key=km[1];t=t.slice(0,km.index).trim()}
- if(t){
-  const tm=t.match(TREE_RE),items=tm?listItems(tm[2]):[];
-  if(tm&&items.length>=2){addTree(paper,tm[1].trim(),items,anim)}
-  else{
-   const dm=t.match(DEF_RE);
-   if(dm&&dm[1].split(/\s+/).length<=4&&s.type!=="figure"){
-    const body=getTable(paper,sc,anim),def=dm[2].length>130?dm[2].slice(0,127)+"…":dm[2],tr=document.createElement("tr");
-    if(!anim)tr.className="inst";
-    const th=document.createElement("td");th.className="term";th.append(writing(esc(dm[1].trim()),dm[1],anim));
-    const td=document.createElement("td");td.append(writing(hl(def,kws),def,anim));tr.append(th,td);body.append(tr);
-   }else{
-    const p=mk("p","ab-note",'<span class="dot"></span>');p.append(writing(hl(t.length>190?t.slice(0,187)+"…":t,kws),t,anim));addBlock(paper,p,anim);
-   }
-  }
+ if(ci===0){
+  const flow=mk("div","lesson-flow","");
+  const addStep=(label,value,kind)=>{if(!value)return;const card=mk("section","lesson-step "+kind,"<small>"+label+"</small><div></div>");card.querySelector("div").append(writing(esc(value),value,anim));flow.append(card)};
+  addStep("الفكرة الرئيسية",s.concept||s.title,"idea");
+  addStep("نفهمها ببساطة",s.explanation,"explain");
+  addStep("مثال توضيحي",s.example,"example");
+  if(s.board?.length){const list=mk("section","lesson-step keywords","<small>نقاط تثبيت المعلومة</small><ul>"+s.board.slice(0,3).map(v=>"<li>"+esc(v)+"</li>").join("")+"</ul>");flow.append(list)}
+  addStep("اختبر فهمك",s.question,"question");
+  if(s.answer)addStep("الإجابة",s.answer,"answer");
+  if(flow.childElementCount)addBlock(paper,flow,anim);
+  else{const p=mk("p","ab-note",'<span class="dot"></span>');p.append(writing(hl(t.length>190?t.slice(0,187)+"…":t,kws),t,anim));addBlock(paper,p,anim)}
+ }else{
+  const p=mk("p","ab-note lesson-detail",'<span class="dot"></span>');p.append(writing(hl(t.length>190?t.slice(0,187)+"…":t,kws),t,anim));addBlock(paper,p,anim)
  }
- if(key){const k=mk("div","ab-key",'<b>💡 الفكرة الأساسية</b><br>');k.append(writing(hl(key.length>190?key.slice(0,187)+"…":key,kws),key,anim));addBlock(paper,k,anim)}
  scrollBoard();
 }
 function setPageView(s){
@@ -2165,8 +2217,8 @@ function pickArabicVoice(voices){
  return ar.slice().sort((a,b)=>score(b)-score(a))[0];
 }
 async function resolveEngines(){
- if(voiceEngine==="heygen")return["heygen","neural","device"];
- if(voiceEngine==="free")return["neural","device"];
+ if(voiceEngine==="heygen")return["heygen","neural"];
+ if(voiceEngine==="free")return["neural"];
  const voices=await voicesReady();if(pickArabicVoice(voices))return["device"];
  throw Error("لا يوجد صوت عربي في جهازك. اختر الصوت العصبي المجاني أو التلقائي.");
 }
@@ -2385,7 +2437,7 @@ async function aiRewriteLesson(){
   const result=await callAI("teach"),plan=parseModelJSON(result.content);
   const slides=(Array.isArray(plan.slides)?plan.slides:[]).filter(x=>x&&String(x.narration||"").trim().length>20&&isGoodArabic(String(x.narration))).map((x,i)=>{
    const refs=Array.isArray(x.sources)?x.sources:[],m=String(refs[0]||"").match(/S(\d+)/i),p=(m&&result.passages?.[Number(m[1])-1])||result.passages?.[0]||{source:book.sources[0].name,page:1};
-   return{title:String(x.title||"الجزء "+(i+1)).trim(),narration:String(x.narration).trim(),board:Array.isArray(x.board)?x.board.map(v=>String(v).trim()).filter(Boolean):[],refs,source:p.source,page:p.page};
+   return{title:String(x.title||"الجزء "+(i+1)).trim(),concept:String(x.concept||x.idea||"").trim(),explanation:String(x.explanation||"").trim(),example:String(x.example||"").trim(),question:String(x.question||"").trim(),answer:String(x.answer||"").trim(),narration:String(x.narration).trim(),board:Array.isArray(x.board)?x.board.map(v=>String(v).trim()).filter(Boolean):[],refs,source:p.source,page:p.page};
   });
   if(slides.length<2)throw Error("لم ينتج النموذج الصغير شرحاً عربياً سليماً، لذلك أبقيت قراءة نص ملفك كما هو.");
   stopLesson();boardReset();heygenAudioCache={};lessonSlides=slides;book.lessonSlides=slides;await saveBook(book);updateLessonUI();renderHome();toast("تم إنشاء شرح مبسّط من النموذج المحلي");
