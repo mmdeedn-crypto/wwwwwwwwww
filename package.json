@@ -1,7 +1,0 @@
-{
-  "name": "cubes-game-validation",
-  "private": true,
-  "type": "module",
-  "scripts": { "test:e2e": "node tests/e2e.mjs" },
-  "devDependencies": { "playwright": "^1.58.0" }
-}
