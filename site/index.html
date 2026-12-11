@@ -1900,7 +1900,8 @@ async function resolveEngines(){
 }
 function selectedHeyGenVoice(){return $("#heygenVoice")?.value||"bilal"}
 async function generateHeyGenAudio(text){
- const {data,error}=await client.functions.invoke("midad-heygen-tts",{body:{text,voice:selectedHeyGenVoice()}});
+ const sbClient=window.__midadSupabase;if(!sbClient?.functions?.invoke)throw Error("خدمة Supabase لم تجهز بعد. حدّث الصفحة ثم حاول مجدداً.");
+ const {data,error}=await sbClient.functions.invoke("midad-heygen-tts",{body:{text,voice:selectedHeyGenVoice()}});
  if(error)throw Error(error.message||"تعذر الاتصال بخدمة HeyGen");
  if(data?.error)throw Error(data.error);
  if(!data?.audio_url)throw Error("لم يرجع HeyGen رابط الصوت.");
