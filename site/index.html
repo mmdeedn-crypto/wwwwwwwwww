@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="author" content="Ali Al-Mamoori (علي المعموري)">
-<meta name="copyright" content="© 2026 Midad AI — All rights reserved">
-<meta name="description" content="مِداد AI — منصة التعلم الذكي: تحليل المصادر والشرح على السبورة والمذاكرة الذكية.">
+<meta name="copyright" content="© 2026 Al-Madad — All rights reserved">
+<meta name="description" content="المَدَد AI — منصة التعلم الذكي: تحليل المصادر والشرح على السبورة والمذاكرة الذكية.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070d1f"><title>مِداد AI — منصة التعلم الذكي</title>
+<meta name="theme-color" content="#070d1f"><title>المَدَد AI — منصة التعلم الذكي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -35,7 +35,7 @@
  #settingsView .panel{padding:12px}
 }
 
-/* ===== مِداد 1.4 — ترتيب الواجهة وتجربة الدرس ===== */
+/* ===== المَدَد 1.4 — ترتيب الواجهة وتجربة الدرس ===== */
 :root{--radius:18px}
 .panel,.card,.lesson-source-card,.board-tools{border-radius:18px}
 #settingsView{display:grid;gap:14px;align-content:start}
@@ -709,13 +709,13 @@ body{min-height:100vh;min-height:100dvh}
 <div class="auth-gate" id="midadAuthGate">
  <div class="auth-shell">
   <section class="auth-art">
-   <div class="auth-brand"><svg class="logo book" viewBox="0 0 80 56" aria-hidden="true"><use href="#logo-book"/></svg><div><b>مِداد AI</b><small>منصة التعلم الذكي</small></div></div>
+   <div class="auth-brand"><svg class="logo book" viewBox="0 0 80 56" aria-hidden="true"><use href="#logo-book"/></svg><div><b>المَدَد AI</b><small>منصة التعلم الذكي</small></div></div>
    <div><h2>تعلّم بذكاء</h2><p>مساحتك للدراسة، شرح الدروس، وتنظيم مصادر المعرفة مع مساعدك الذكي.</p></div>
-   <div class="auth-art-foot">MIDAD AI · SMART LEARNING</div>
+   <div class="auth-art-foot">AL-MADAD · SMART LEARNING</div>
   </section>
   <section class="auth-form-side">
    <span class="auth-kicker">مرحباً بك من جديد</span><h1>ابدأ رحلتك التعليمية</h1>
-   <p class="auth-sub">سجّل دخولك بحساب Google للوصول إلى مساحة مِداد التعليمية.</p>
+   <p class="auth-sub">سجّل دخولك بحساب Google للوصول إلى مساحة المَدَد التعليمية.</p>
    <button class="google-signin" id="midadGoogleSignIn" type="button">
     <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#4A90E2" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12Z"/></svg>
     المتابعة باستخدام Google
@@ -743,16 +743,16 @@ body{min-height:100vh;min-height:100dvh}
  </nav>
  <div class="side-spacer"></div>
  <div class="credit"><svg class="i fill crown"><use href="#i-crown"/></svg><small>تصميم وتطوير</small><b>علي المعموري</b><span>Ali Al-Mamoori</span><i></i></div>
- <div class="side-note">مع <b>مِداد AI</b> ...<br>مستقبلك يبدأ من هنا <svg class="i heart"><use href="#i-heart"/></svg></div>
+ <div class="side-note">مع <b>المَدَد AI</b> ...<br>مستقبلك يبدأ من هنا <svg class="i heart"><use href="#i-heart"/></svg></div>
  <div class="status"><i></i><span id="backendStatus">جاري فحص خدمة الذكاء الاصطناعي...</span></div>
 </aside>
 
 <main class="main">
  <div class="topbar">
   <button class="iconbtn mobile-menu" id="menuBtn" aria-label="القائمة"><svg class="i"><use href="#i-menu"/></svg></button>
-  <div class="brand" aria-label="مِداد AI">
+  <div class="brand" aria-label="المَدَد AI">
    <svg class="logo pen" viewBox="0 0 40 56" aria-hidden="true"><use href="#logo-pen"/></svg>
-   <div><strong>مِداد <em>AI</em></strong><small>منصة التعلم الذكي</small></div>
+   <div><strong>المَدَد <em>AI</em></strong><small>منصة التعلم الذكي</small></div>
    <svg class="logo book" viewBox="0 0 80 56" aria-hidden="true"><use href="#logo-book"/></svg>
   </div>
   <div class="search">
@@ -764,7 +764,7 @@ body{min-height:100vh;min-height:100dvh}
    <button class="iconbtn opt" id="btnMode" title="الوضع الليلي / النهاري" aria-label="تبديل الوضع"><svg class="i" id="modeIcon"><use href="#i-moon"/></svg></button>
    <div style="position:relative"><button class="iconbtn" id="btnBell" title="الإشعارات" aria-label="الإشعارات"><svg class="i"><use href="#i-bell"/></svg><span class="dot" id="bellDot" hidden></span></button>
     <div class="popover" id="bellPop" hidden><h4>آخر الإشعارات</h4><div id="bellList"></div></div></div>
-   <button class="iconbtn hide-m" id="helpBtn" title="كيف يعمل مِداد؟" aria-label="مساعدة"><svg class="i"><use href="#i-help"/></svg></button>
+   <button class="iconbtn hide-m" id="helpBtn" title="كيف يعمل المَدَد؟" aria-label="مساعدة"><svg class="i"><use href="#i-help"/></svg></button>
    <div class="profile" id="profileChip" role="button" tabindex="0" title="اضغط لتغيير الاسم">
     <svg class="i fill crown"><use href="#i-crown"/></svg>
     <div class="pi"><b id="profName">علي المعموري</b><small id="profRole">مستخدم مميز</small></div>
@@ -856,7 +856,7 @@ body{min-height:100vh;min-height:100dvh}
 
   <!-- SETTINGS -->
   <section id="settingsView" style="display:none">
-   <div class="view-head"><div><h1>الإعدادات</h1><p>إعدادات تشغيل مِداد والصوت والخصوصية.</p></div></div>
+   <div class="view-head"><div><h1>الإعدادات</h1><p>إعدادات تشغيل المَدَد والصوت والخصوصية.</p></div></div>
    <div class="panel" style="margin-top:14px"><h3>الصوت</h3>
     <p class="muted small">يولّد HeyGen صوت الشرح العربي كاملاً قبل بدء الدرس. اختر صوت المدرّس، ويمكنك استخدام صوت الجهاز كبديل.</p>
     <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="heygen">HeyGen Voice — الصوت الطبيعي</option><option value="device">صوت الجهاز (بديل)</option></select><select id="heygenVoice" aria-label="الصوت العربي"><option value="bilal">بلال — واضح وتفاعلي</option><option value="marwan">مروان — هادئ ومتزن</option><option value="fouad">فؤاد — عميق وواضح</option><option value="lamia">لمياء — احترافي</option><option value="reem">ريم — ناعم وودود</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
@@ -876,9 +876,9 @@ body{min-height:100vh;min-height:100dvh}
    <div class="panel"><h3>البيانات والخصوصية</h3>
     <p class="muted small">تُحفظ موادك الدراسية ومصادرك محلياً في قاعدة بيانات المتصفح (IndexedDB). حذف بيانات المتصفح قد يؤدي إلى فقدانها؛ صدّر نسخة احتياطية للاحتفاظ بها.</p>
     <button class="softbtn" id="exportAll" type="button">تصدير نسخة احتياطية</button> <button class="softbtn" id="importAll" type="button">استيراد نسخة</button><input id="backupFile" type="file" accept="application/json" hidden></div>
-   <div class="panel"><h3>عن مِداد AI وحقوق الملكية</h3><p><strong>مِداد AI — منصة التعلم الذكي</strong></p>
+   <div class="panel"><h3>عن المَدَد AI وحقوق الملكية</h3><p><strong>المَدَد AI — منصة التعلم الذكي</strong></p>
     <p class="muted small">تصميم وتطوير: علي المعموري (Ali Al-Mamoori)</p>
-    <p class="muted small">© 2026 مِداد AI. جميع الحقوق محفوظة. يمنع نسخ أو إعادة نشر أجزاء المشروع أو هويته دون إذن صاحب الحقوق، مع بقاء حقوق المكتبات والخدمات الخارجية لأصحابها وفق تراخيصها.</p></div>
+    <p class="muted small">© 2026 المَدَد AI. جميع الحقوق محفوظة. يمنع نسخ أو إعادة نشر أجزاء المشروع أو هويته دون إذن صاحب الحقوق، مع بقاء حقوق المكتبات والخدمات الخارجية لأصحابها وفق تراخيصها.</p></div>
   </section>
 
   <!-- WORKSPACE (inside a material) -->
@@ -886,7 +886,7 @@ body{min-height:100vh;min-height:100dvh}
    <div class="workmain">
     <div class="notebook-title"><h1 id="bookTitle">مادة جديدة</h1><button class="iconbtn" id="renameBook" title="إعادة تسمية" aria-label="إعادة تسمية" style="width:38px;height:38px"><svg class="i"><use href="#i-pencil"/></svg></button></div>
     <div class="panel" id="chatPanel"><div class="tabs"><button class="tab active" data-tab="chat">المحادثة</button><button class="tab" data-tab="studio">الاستوديو</button><button class="tab" data-tab="notes">ملاحظاتي</button><button class="tab" data-tab="board">السبورة والشرح</button></div>
-     <div id="chatTab"><div class="chatlog" id="chatlog"><div class="welcome"><div class="orb">✦</div><h3>ابدأ دراسة مادتك</h3><p>أضف مصدراً إلى هذه المادة، ثم اسأل مِداد عنه أو اطلب تلخيصه.</p></div></div><div class="suggestions"><button data-prompt="لخّص أهم الأفكار في مصادري">لخّص مصادري</button><button data-prompt="ما أهم المفاهيم التي يجب أن أفهمها؟">أهم المفاهيم</button><button data-prompt="أنشئ لي أسئلة للمراجعة">أسئلة للمراجعة</button></div><div class="composer"><textarea id="question" rows="1" placeholder="اسأل عن مصادرك..."></textarea><button class="mic-btn" id="micBtn" title="اسأل بالصوت" aria-label="اسأل بالصوت">🎙</button><button class="send" id="sendBtn" type="button">إرسال ↑</button></div></div>
+     <div id="chatTab"><div class="chatlog" id="chatlog"><div class="welcome"><div class="orb">✦</div><h3>ابدأ دراسة مادتك</h3><p>أضف مصدراً إلى هذه المادة، ثم اسأل المَدَد عنه أو اطلب تلخيصه.</p></div></div><div class="suggestions"><button data-prompt="لخّص أهم الأفكار في مصادري">لخّص مصادري</button><button data-prompt="ما أهم المفاهيم التي يجب أن أفهمها؟">أهم المفاهيم</button><button data-prompt="أنشئ لي أسئلة للمراجعة">أسئلة للمراجعة</button></div><div class="composer"><textarea id="question" rows="1" placeholder="اسأل عن مصادرك..."></textarea><button class="mic-btn" id="micBtn" title="اسأل بالصوت" aria-label="اسأل بالصوت">🎙</button><button class="send" id="sendBtn" type="button">إرسال ↑</button></div></div>
      <div id="studioTab" style="display:none"><div class="toolgrid">
       <button class="toolcard" data-mode="summary"><span>✧</span><b>ملخص المصادر</b><small>الأفكار الأساسية والتعاريف والنقاط المهمة.</small></button>
       <button class="toolcard" data-mode="quiz"><span>▣</span><b>اختبر معرفتك</b><small>أسئلة اختيار من متعدد من محتوى مصادرك.</small></button>
@@ -896,14 +896,14 @@ body{min-height:100vh;min-height:100dvh}
      <div id="notesTab" style="display:none"><div class="composer" style="align-items:stretch"><textarea id="notes" placeholder="اكتب ملاحظاتك هنا..." style="min-height:220px;line-height:1.9"></textarea></div><div class="small muted" id="notesStatus" style="margin-top:6px">تُحفظ تلقائياً.</div></div>
      <div id="boardTab" style="display:none">
       <div class="board-teacher">
-       <div class="teacher-full-head"><div><strong>مِداد AI · الصف التفاعلي</strong><span>شرح الملف والصفحة الأصلية والسبورة</span></div><button class="softbtn" id="closeBoardFull" type="button">إغلاق العرض الكامل ✕</button></div>
-       <div class="teacher-head"><div><h3>الصف الافتراضي</h3><div class="teacher-sub">قراءة وشرح متدرّج من ملف المادة بصوت عربي</div></div><span class="badge">مدرّس مِداد</span></div>
+       <div class="teacher-full-head"><div><strong>المَدَد AI · الصف التفاعلي</strong><span>شرح الملف والصفحة الأصلية والسبورة</span></div><button class="softbtn" id="closeBoardFull" type="button">إغلاق العرض الكامل ✕</button></div>
+       <div class="teacher-head"><div><h3>الصف الافتراضي</h3><div class="teacher-sub">قراءة وشرح متدرّج من ملف المادة بصوت عربي</div></div><span class="badge">مدرّس المَدَد</span></div>
        <div class="teacher-actions"><button class="start-lesson" id="startLesson" type="button">▶ ابدأ شرح الملف</button><button id="lessonPause" type="button" disabled>إيقاف مؤقت</button><button id="lessonStop" type="button" disabled>إيقاف</button><button id="lessonPrev" type="button" disabled>السابق</button><button id="lessonNext" type="button" disabled>التالي</button><select id="lessonRate" aria-label="سرعة الشرح"><option value="0.85">بطيء</option><option value="1" selected>عادي</option><option value="1.15">سريع</option><option value="1.3">أسرع</option></select><button id="aiRewrite" type="button" title="يعيد صياغة الشرح بالنموذج المحلي (تجريبي)">✨ شرح مبسّط بالذكاء الاصطناعي</button></div>
        <div class="teacher-status"><span id="lessonStatus">ارفع ملفاً ثم ابدأ الشرح الصوتي</span><div class="teacher-progress"><span id="lessonProgress"></span></div><span id="lessonCount">0 / 0</span></div>
       </div>
       <div class="acad">
        <div class="acad-main">
-        <div class="acad-head"><span class="acad-logo"><svg class="i"><use href="#i-pencil"/></svg>سبورة مِداد</span><span class="acad-sub" id="acadSub"></span></div>
+        <div class="acad-head"><span class="acad-logo"><svg class="i"><use href="#i-pencil"/></svg>سبورة المَدَد</span><span class="acad-sub" id="acadSub"></span></div>
         <div class="acad-board" id="acadBoard" aria-live="polite"><div class="ab-paper" id="abPaper"></div><div class="ab-empty" id="abEmpty">ارفع ملفاً ثم اضغط «ابدأ شرح الملف» وسيُكتب الشرح هنا أمامك.</div></div>
         <div class="teacher-narration" id="lessonNarration">سيظهر النص المقروء هنا، وتتقدم السبورة مع الصوت.</div>
         <div class="teacher-askbar"><input id="teacherAskInput" placeholder="اسألني أي شيء عن الدرس أو الملف..." aria-label="اسأل المدرس"><button class="mic-btn" id="teacherMicBtn" title="اسأل بالصوت" aria-label="اسأل بالصوت" type="button">🎙</button><button id="teacherAskSend" type="button">اسأل المدرس ←</button></div>
@@ -911,7 +911,7 @@ body{min-height:100vh;min-height:100dvh}
        <aside class="acad-page"><div class="ap-head">الصفحة الأصلية <span id="apNum"></span></div><div class="ap-view"><img id="abPage" alt="الصفحة الأصلية من الملف" hidden><div class="ap-empty" id="abPageEmpty">ستظهر هنا صفحة الملف التي يشرحها المدرّس.</div></div></aside>
       </div>
       <div class="board-full-actions"><button class="primary" id="openBoardFull" type="button">⛶ فتح السبورة بكامل الشاشة</button></div>
-      <div class="lesson-source-card" id="lessonSourceCard" hidden><div class="lesson-source-copy"><span class="lesson-source-kicker">شرح الصفحة من ملفك</span><h3 id="lessonSourceTitle">سيظهر شرح الصفحة هنا</h3><p id="lessonSourceText">بعد بدء الدرس سيعرض مِداد الصفحة الأصلية والنص المقروء.</p><small id="lessonSourceRef"></small></div><img id="lessonPageImage" alt="صورة الصفحة الأصلية من الملف" hidden></div>
+      <div class="lesson-source-card" id="lessonSourceCard" hidden><div class="lesson-source-copy"><span class="lesson-source-kicker">شرح الصفحة من ملفك</span><h3 id="lessonSourceTitle">سيظهر شرح الصفحة هنا</h3><p id="lessonSourceText">بعد بدء الدرس سيعرض المَدَد الصفحة الأصلية والنص المقروء.</p><small id="lessonSourceRef"></small></div><img id="lessonPageImage" alt="صورة الصفحة الأصلية من الملف" hidden></div>
       
       
       <details class="free-board" id="freeBoard"><summary>🖍 لوحة الرسم الحرّة (لملاحظاتك)</summary><div class="board-tools"><label>لون القلم <input id="boardColor" type="color" value="#27365d" style="width:38px;height:32px;border:0;background:transparent"></label><label>السُمك <input id="boardSize" type="range" min="1" max="24" value="4"></label><button class="softbtn" id="boardErase" type="button">ممحاة</button><button class="softbtn" id="boardClear" type="button">مسح السبورة</button><button class="primary" id="boardSave" type="button">حفظ الرسم</button></div>
@@ -929,7 +929,7 @@ body{min-height:100vh;min-height:100dvh}
      <label class="small muted" style="display:flex;gap:7px;align-items:center;margin-top:8px"><input type="checkbox" id="figOcr" checked> قراءة النصوص داخل الصور والأشكال لشرحها (أبطأ قليلاً)</label>
      <div id="uploadProgress" style="display:none"><div class="progress"><span id="uploadBar"></span></div><div class="small muted" id="uploadLabel"></div></div>
      <div class="source-list" id="sourceList"></div></div>
-    <div class="panel"><h3 style="font-size:14px;margin:0 0 8px">عن هذه المادة</h3><div class="small muted" id="bookMeta">أضف مصادرك حتى يبدأ مِداد بتحليلها.</div></div>
+    <div class="panel"><h3 style="font-size:14px;margin:0 0 8px">عن هذه المادة</h3><div class="small muted" id="bookMeta">أضف مصادرك حتى يبدأ المَدَد بتحليلها.</div></div>
    </aside>
   </section>
  </div>
@@ -946,11 +946,11 @@ body{min-height:100vh;min-height:100dvh}
 </nav>
 <footer class="footer">
  <div class="safe"><svg class="i shield"><use href="#i-shield-check"/></svg><span>جميع بياناتك محفوظة محلياً وآمنة</span><span class="small muted">•</span><svg class="i wifi"><use href="#i-wifi"/></svg><span>بدون إنترنت بعد الرفع*</span></div>
- <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 مِداد AI &nbsp; v1.4.0</div>
+ <div class="copy">تصميم وتطوير علي المعموري &nbsp;© 2026 المَدَد AI &nbsp; v1.4.0</div>
 </footer>
 
 <div class="modal" id="createModal"><div class="modalbox"><h3>إضافة مادة دراسية</h3><div class="field"><label for="newName">اسم المادة</label><input id="newName" maxlength="90" placeholder="مثلاً: الأحياء — الفصل الأول"></div><div class="field"><label for="newDesc">وصف (اختياري)</label><textarea id="newDesc" rows="2" placeholder="ما موضوع هذه المادة؟"></textarea></div><div class="modal-actions"><button class="softbtn" id="cancelCreate" type="button">إلغاء</button><button class="primary" id="createConfirm" type="button">إنشاء المادة</button></div></div></div>
-<div class="modal" id="helpModal"><div class="modalbox"><h3>كيف يعمل مِداد؟</h3><p class="muted" style="line-height:2">١. أنشئ مادة لكل مادة دراسية أو مشروع.<br>٢. أضف ملفات PDF أو صوراً أو نصوصاً كمصادر.<br>٣. يحلل مِداد النص ويقسّمه إلى مقاطع مرتبطة بالصفحات.<br>٤. اضغط «ابدأ شرح الملف» ليُقرأ الدرس بصوت عربي مع السبورة.<br>٥. اسأل المدرّس فيجيب من مصادرك مع ذكر الصفحات.<br><br>*ملاحظة: الصوت العصبي والنموذج الذكي يحتاجان إنترنت عند أول تنزيل فقط.</p><div class="modal-actions"><button class="primary" id="closeHelp" type="button">فهمت</button></div></div></div>
+<div class="modal" id="helpModal"><div class="modalbox"><h3>كيف يعمل المَدَد؟</h3><p class="muted" style="line-height:2">١. أنشئ مادة لكل مادة دراسية أو مشروع.<br>٢. أضف ملفات PDF أو صوراً أو نصوصاً كمصادر.<br>٣. يحلل المَدَد النص ويقسّمه إلى مقاطع مرتبطة بالصفحات.<br>٤. اضغط «ابدأ شرح الملف» ليُقرأ الدرس بصوت عربي مع السبورة.<br>٥. اسأل المدرّس فيجيب من مصادرك مع ذكر الصفحات.<br><br>*ملاحظة: الصوت العصبي والنموذج الذكي يحتاجان إنترنت عند أول تنزيل فقط.</p><div class="modal-actions"><button class="primary" id="closeHelp" type="button">فهمت</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1133,13 +1133,13 @@ function openNotebook(id){
  const ws=$("#workspace");ws.style.display="grid";ws.classList.add("visible");
  $$("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view==="library"));
  $("#bookTitle").textContent=b.name;$("#crumb").textContent="موادي الدراسية / "+b.name;$("#notes").value=b.notes||"";
- $("#chatlog").innerHTML=b.messages?.length?b.messages.map(messageHTML).join(""):'<div class="welcome"><div class="orb">✦</div><h3>ابدأ باستكشاف مصادرك</h3><p>أضف مصدراً إلى هذه المادة، ثم اسأل مِداد عنه أو اطلب تلخيصه.</p></div>';
+ $("#chatlog").innerHTML=b.messages?.length?b.messages.map(messageHTML).join(""):'<div class="welcome"><div class="orb">✦</div><h3>ابدأ باستكشاف مصادرك</h3><p>أضف مصدراً إلى هذه المادة، ثم اسأل المَدَد عنه أو اطلب تلخيصه.</p></div>';
  renderSources();showTab("chat");b.updated=Date.now();saveBook(b);renderHome();$("#sidebar").classList.remove("open");window.scrollTo({top:0});
  if(b.sources?.length&&(!b.quickSummary||b.analysisV!==ANALYSIS_V))autoAnalyzeExistingBook(b);
 }
 
 function showTab(tab){["chat","studio","notes","board"].forEach(t=>$("#"+t+"Tab").style.display=t===tab?"block":"none");$$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===tab));if(tab==="board"){loadBoard();if(lessonSlides.length)drawTeacherBoard(-1)}}
-function renderSources(){const b=state.current;if(!b)return;$("#sourceCount").textContent=b.sources.length;$("#sourceList").innerHTML=b.sources.map(s=>'<div class="source-item"><div class="fileicon">'+esc(String(s.type||"pdf").toUpperCase())+'</div><div class="source-meta"><b>'+esc(s.name)+'</b><small>'+s.pages.length+' صفحة · '+fmtBytes(s.size)+'</small></div><button class="del" data-del="'+s.id+'" title="حذف المصدر">✕</button></div>').join("")||'<div class="empty small">لم تضف مصادر بعد</div>';$("#bookMeta").textContent=b.sources.length?b.sources.length+" مصدر · "+b.sources.reduce((n,s)=>n+s.pages.length,0)+" صفحة محللة":"أضف مصادرك حتى يبدأ مِداد بتحليلها.";$$("[data-del]").forEach(x=>x.onclick=()=>deleteSource(x.dataset.del))}
+function renderSources(){const b=state.current;if(!b)return;$("#sourceCount").textContent=b.sources.length;$("#sourceList").innerHTML=b.sources.map(s=>'<div class="source-item"><div class="fileicon">'+esc(String(s.type||"pdf").toUpperCase())+'</div><div class="source-meta"><b>'+esc(s.name)+'</b><small>'+s.pages.length+' صفحة · '+fmtBytes(s.size)+'</small></div><button class="del" data-del="'+s.id+'" title="حذف المصدر">✕</button></div>').join("")||'<div class="empty small">لم تضف مصادر بعد</div>';$("#bookMeta").textContent=b.sources.length?b.sources.length+" مصدر · "+b.sources.reduce((n,s)=>n+s.pages.length,0)+" صفحة محللة":"أضف مصادرك حتى يبدأ المَدَد بتحليلها.";$$("[data-del]").forEach(x=>x.onclick=()=>deleteSource(x.dataset.del))}
 async function createNotebook(){
  const btn=$("#createConfirm");if(btn.disabled)return;btn.disabled=true;
  try{
@@ -1602,7 +1602,7 @@ async function callAI(mode,question=""){
  let webResults=[];const best=Math.max(0,...hits.map(x=>x.score||0));
  if(mode==="ask"&&question&&best<2.2)webResults=await searchWebContext(question);
  const fallback=()=>({ok:true,content:localStudyResult(mode,question,passages),passages:[...passages,...webResults],provider:"استخراج محلي من ملفك",model:"extractive",webUsed:webResults.length>0});
- const long=mode==="teach",messages=[{role:"system",content:"أنت مِداد، مدرس عربي يشرح من المصادر ولا يختلق. أخرج البنية المطلوبة بدقة."},{role:"user",content:modelPrompt(mode,question,passages,webResults)}];
+ const long=mode==="teach",messages=[{role:"system",content:"أنت المَدَد، مدرس عربي يشرح من المصادر ولا يختلق. أخرج البنية المطلوبة بدقة."},{role:"user",content:modelPrompt(mode,question,passages,webResults)}];
  const cfg=currentApiConfig();
  if(cfg.key){
   try{const r=await requestModel(messages,{temperature:.25,max_tokens:long?1800:1100});if(!["quiz","flashcards","teach","study-plan"].includes(mode)&&!isGoodArabic(r.content))throw Error("إجابة النموذج غير سليمة لغوياً");return{ok:true,content:r.content,passages:[...passages,...webResults],provider:r.provider,model:r.model,webUsed:webResults.length>0}}
@@ -1631,7 +1631,7 @@ async function requestModel(messages,opts={}){
  const res=await fetchWithTimeout(url,{method:"POST",headers,body:JSON.stringify(body)},90000),data=await res.json().catch(()=>({}));
  if(!res.ok){const raw=data?.error?.message||data?.message||data?.error?.metadata?.raw||("HTTP "+res.status);let hint="";if(res.status===401)hint=" — المفتاح غير صحيح أو لا يملك صلاحية.";else if(res.status===402)hint=" — رصيد الحساب غير كافٍ أو النموذج مدفوع.";else if(res.status===403)hint=" — المزود رفض الطلب أو النموذج غير مسموح لهذا المفتاح.";else if(res.status===404)hint=" — اسم النموذج غير صحيح لهذا المزود.";else if(res.status===429)hint=" — تجاوزت حد الطلبات، انتظر قليلاً أو تحقق من الرصيد.";throw Error("فشل اتصال "+c.provider+" ("+res.status+"): "+raw+hint)}
  const content=c.provider==="gemini"?data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n"):data?.choices?.[0]?.message?.content;
- if(!String(content||"").trim())throw Error("اتصل مِداد بالمزود لكن لم يرجع النموذج إجابة. تحقق من اسم النموذج وصلاحيات المفتاح.");
+ if(!String(content||"").trim())throw Error("اتصل المَدَد بالمزود لكن لم يرجع النموذج إجابة. تحقق من اسم النموذج وصلاحيات المفتاح.");
  return{content:String(content).trim(),provider:c.provider,model:c.model};
 }
 function saveApiConfig(){
@@ -1670,18 +1670,18 @@ function messageHTML(m){const refs=m.refs?.length?'<div class="refs">'+m.refs.ma
 async function sendQuestion(value){
  const q=String(value||"").trim();window.__riwaqSendQuestionCalled=(window.__riwaqSendQuestionCalled||0)+1;
  if(!q){toast("اكتب سؤالك أولاً");return}
- if(state.busy){toast("مِداد يكمل تجهيز الدرس؛ انتظر لحظات...");const deadline=Date.now()+12000;while(state.busy&&Date.now()<deadline)await new Promise(r=>setTimeout(r,100));if(state.busy){toast("ما زال المدرّس مشغولاً. حاول بعد قليل.");return}}
+ if(state.busy){toast("المَدَد يكمل تجهيز الدرس؛ انتظر لحظات...");const deadline=Date.now()+12000;while(state.busy&&Date.now()<deadline)await new Promise(r=>setTimeout(r,100));if(state.busy){toast("ما زال المدرّس مشغولاً. حاول بعد قليل.");return}}
  if(!state.current?.sources?.length){toast("أضف مصدراً أولاً");return}
  state.busy=true;$("#sendBtn").disabled=true;
  const b=state.current;b.messages=b.messages||[];b.messages.push({role:"user",text:q});
  $("#chatlog").innerHTML=b.messages.map(messageHTML).join("");$("#question").value="";
- const pending=document.createElement("div");pending.className="msg ai";pending.textContent="مِداد يبحث في مصادرك ويجهّز الإجابة...";$("#chatlog").append(pending);$("#chatlog").scrollTop=$("#chatlog").scrollHeight;
+ const pending=document.createElement("div");pending.className="msg ai";pending.textContent="المَدَد يبحث في مصادرك ويجهّز الإجابة...";$("#chatlog").append(pending);$("#chatlog").scrollTop=$("#chatlog").scrollHeight;
  try{const d=await callAI("ask",q),refs=citations(d.passages);pending.innerHTML=formatAnswer(d.content,refs);const used=refs.filter((r,i)=>d.content.includes("[S"+(i+1)+"]"));b.messages.push({role:"assistant",text:d.content,refs:used});b.updated=Date.now();await saveBook(b)}
  catch(e){pending.textContent="تعذر إكمال الطلب: "+e.message}
  finally{state.busy=false;$("#sendBtn").disabled=false}
 }
 window.riwaqSendQuestion=sendQuestion;
-async function studio(mode){if(state.busy)return;if(!state.current?.sources.length){toast("أضف مصدراً أولاً");return}state.busy=true;const box=$("#studioResult");box.style.display="block";box.textContent="مِداد يجهّز النتيجة من مصادرك...";try{const d=await callAI(mode),refs=citations(d.passages);if(["quiz","flashcards"].includes(mode)){const data=JSON.parse(d.content.replace(/^```(?:json)?/i,"").replace(/```$/,"").trim());if(mode==="quiz")renderQuiz(data.questions||[],box,refs);else renderCards(data.cards||[],box,refs)}else if(mode==="study-plan"&&planHTML(d.content))box.innerHTML=planHTML(d.content);else box.innerHTML='<div class="result">'+formatAnswer(d.content,refs)+'</div><div class="refs" style="margin-top:15px">'+refs.map(r=>'<span class="ref">'+esc(r.source)+' · ص '+r.page+'</span>').join("")+'</div>'; }catch(e){box.textContent="تعذر إنشاء المحتوى: "+e.message}finally{state.busy=false}}
+async function studio(mode){if(state.busy)return;if(!state.current?.sources.length){toast("أضف مصدراً أولاً");return}state.busy=true;const box=$("#studioResult");box.style.display="block";box.textContent="المَدَد يجهّز النتيجة من مصادرك...";try{const d=await callAI(mode),refs=citations(d.passages);if(["quiz","flashcards"].includes(mode)){const data=JSON.parse(d.content.replace(/^```(?:json)?/i,"").replace(/```$/,"").trim());if(mode==="quiz")renderQuiz(data.questions||[],box,refs);else renderCards(data.cards||[],box,refs)}else if(mode==="study-plan"&&planHTML(d.content))box.innerHTML=planHTML(d.content);else box.innerHTML='<div class="result">'+formatAnswer(d.content,refs)+'</div><div class="refs" style="margin-top:15px">'+refs.map(r=>'<span class="ref">'+esc(r.source)+' · ص '+r.page+'</span>').join("")+'</div>'; }catch(e){box.textContent="تعذر إنشاء المحتوى: "+e.message}finally{state.busy=false}}
 function renderQuiz(questions,box,refs){if(!questions.length){box.textContent="لم يتم إنشاء أسئلة.";return}box.innerHTML='<h3>اختبر معلوماتك</h3>'+questions.map((q,i)=>'<div class="quizq" style="padding:12px 0;border-bottom:1px solid var(--line)"><b>'+ (i+1)+'. '+esc(q.question)+'</b>'+q.options.map((o,j)=>'<label style="display:block;padding:7px"><input type="radio" name="quiz'+i+'" value="'+j+'"> '+esc(o)+'</label>').join("")+'<div id="ex'+i+'" class="small muted"></div></div>').join("")+'<button class="primary" id="gradeQuiz" style="margin-top:14px">تصحيح الاختبار</button><b id="quizScore" style="margin-right:12px"></b>';$("#gradeQuiz").onclick=()=>{let score=0;questions.forEach((q,i)=>{const v=$('input[name="quiz'+i+'"]:checked'),ok=v&&Number(v.value)===Number(q.correct);if(ok)score++;$("#ex"+i).textContent=(ok?"✓ صحيح. ":"✗ الإجابة الصحيحة: "+q.options[q.correct]+". ")+(q.explanation||"")});$("#quizScore").textContent="النتيجة: "+score+" / "+questions.length}}
 function renderCards(cards,box){if(!cards.length){box.textContent="لم يتم إنشاء بطاقات.";return}let i=0,flip=false;function draw(){const c=cards[i];box.innerHTML='<h3>بطاقات المراجعة</h3><div id="flipCard" style="min-height:170px;border:1px solid #655caa;background:#182442;border-radius:16px;padding:25px;display:grid;place-items:center;text-align:center;cursor:pointer;font-size:19px;line-height:1.9">'+esc(flip?c.back:c.front)+'<small style="display:block;color:var(--muted);font-size:11px">اضغط لقلب البطاقة</small></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><button class="softbtn" id="cardPrev">السابق</button><span class="small muted">'+(i+1)+' / '+cards.length+'</span><button class="softbtn" id="cardNext">التالي</button></div>';$("#flipCard").onclick=()=>{flip=!flip;draw()};$("#cardPrev").onclick=()=>{i=(i-1+cards.length)%cards.length;flip=false;draw()};$("#cardNext").onclick=()=>{i=(i+1)%cards.length;flip=false;draw()}}draw()}
 let lessonSlides=[],lessonIndex=0,lessonChunkIndex=0,lessonActive=false,lessonPaused=false,lessonSpeaking=false,lessonRunId=0,activeEngine="device";
@@ -2249,7 +2249,7 @@ function bindUI(){
   const st=$("#voiceStatus");stopLesson();st.textContent="جارٍ تجهيز تجربة الصوت عبر HeyGen…";
   try{
    const run=++lessonRunId;answerSpeechActive=true;
-   const clip=await generateHeyGenAudio("مرحباً بك في مِداد. هذا اختبار لوضوح الصوت العربي.");
+   const clip=await generateHeyGenAudio("مرحباً بك في المَدَد. هذا اختبار لوضوح الصوت العربي.");
    const audio=new Audio(clip.audio_url);audio.volume=voiceMuted?0:voiceVolume;await audio.play();await new Promise((resolve,reject)=>{audio.onended=resolve;audio.onerror=()=>reject(Error("تعذر تشغيل الصوت"))});
    st.textContent="HeyGen Voice يعمل بنجاح.";
   }catch(e){st.textContent="تعذر تشغيل HeyGen: "+e.message}finally{answerSpeechActive=false}
