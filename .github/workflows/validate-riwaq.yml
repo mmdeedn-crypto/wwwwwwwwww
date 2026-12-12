@@ -30,6 +30,16 @@ jobs:
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
           const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
+          if (/#settingsView\s*\{[^}]*display\s*:\s*grid\s*!important/i.test(html)) {
+            throw new Error('Settings view must respect navigation visibility; remove forced display!important');
+          }
+          if (!html.includes('v==="settings"?"grid":"block"')) {
+            throw new Error('Settings navigation must explicitly select grid layout only when active');
+          }
+          const views = [...html.matchAll(/data-view=["']([^"']+)["']/g)].map(m => m[1]);
+          for (const view of new Set(views)) {
+            if (!html.includes('id="' + view + 'View"')) throw new Error('Navigation view has no matching section: ' + view);
+          }
           console.log('Validated ' + scripts.length + ' inline scripts and required runtime helpers.');
           NODE
       - name: Check identical entry points
