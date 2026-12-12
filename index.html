@@ -66,6 +66,86 @@
  #boardTab .teacher-actions>*{min-width:0;width:100%}
  #boardTab .acad-board{height:clamp(340px,56vh,540px);padding:12px 10px 44px}
 }
+
+/* ===== Settings layout cleanup ===== */
+#settingsView{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px!important;
+ align-content:start;
+ width:100%;
+ max-width:1120px;
+ margin-inline:auto;
+ padding:4px 0 32px;
+}
+#settingsView>.view-head{grid-column:1/-1;margin:0 0 2px}
+#settingsView>.settings-card{
+ min-width:0;
+ width:100%;
+ margin:0!important;
+ padding:20px!important;
+ box-sizing:border-box;
+ border:1px solid var(--line2);
+ border-radius:18px;
+ background:var(--panel);
+ box-shadow:var(--card-shadow);
+ align-self:start;
+}
+#settingsView>.settings-card.settings-model{grid-column:span 1}
+#settingsView>.settings-card.settings-about{grid-column:1/-1}
+#settingsView .settings-card-title{
+ display:flex;align-items:center;gap:12px;
+ padding-bottom:14px;margin-bottom:14px;
+ border-bottom:1px solid var(--line);
+}
+#settingsView .settings-symbol{
+ display:grid;place-items:center;flex:none;
+ width:42px;height:42px;border-radius:13px;
+ color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);
+ font-size:21px;font-weight:800;
+}
+#settingsView .settings-card-title h3{margin:0!important;font-size:16px!important}
+#settingsView .settings-card-title p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+#settingsView .settings-card>.muted.small{line-height:1.85}
+#settingsView .field{margin:12px 0 0}
+#settingsView .field label{display:block;margin-bottom:7px;font-size:12px;color:var(--muted);font-weight:700}
+#settingsView .field input,#settingsView .field select,#settingsView .field textarea{
+ width:100%;min-width:0;max-width:100%;box-sizing:border-box;
+}
+#settingsView .teacher-actions{
+ display:flex;flex-wrap:wrap;gap:9px;
+ align-items:stretch;margin-top:14px;
+}
+#settingsView .teacher-actions>*{
+ flex:1 1 130px;min-width:0;max-width:100%;
+ min-height:44px;box-sizing:border-box;
+}
+#settingsView .settings-audio .teacher-actions select{flex:1 1 190px}
+#settingsView .settings-model .field:nth-of-type(1),
+#settingsView .settings-model .field:nth-of-type(2){display:inline-block;width:calc(50% - 7px);vertical-align:top}
+#settingsView .settings-model .field:nth-of-type(2){margin-inline-start:10px}
+#settingsView .settings-model #apiBaseWrap,
+#settingsView .settings-model .field:has(#apiKey){display:block;width:100%;margin-inline-start:0}
+#settingsView .settings-model .teacher-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#settingsView .settings-model #clearApiSettings{grid-column:1/-1}
+#settingsView #apiStatus,#settingsView #voiceStatus,#settingsView #localAiStatus{
+ display:block;padding:10px 12px;border-radius:11px;
+ background:var(--bg2);line-height:1.8;overflow-wrap:anywhere;
+}
+#settingsView .settings-local #prepareLocalAI{width:100%;min-height:46px;margin-top:10px}
+#settingsView .settings-privacy #exportAll,
+#settingsView .settings-privacy #importAll{min-height:44px;margin:8px 8px 0 0}
+#settingsView .settings-about p{line-height:1.9}
+@media(max-width:760px){
+ #settingsView{grid-template-columns:minmax(0,1fr);gap:12px!important;padding-bottom:24px}
+ #settingsView>.view-head,#settingsView>.settings-card.settings-about{grid-column:1}
+ #settingsView>.settings-card{padding:16px!important}
+ #settingsView .settings-model .field:nth-of-type(1),
+ #settingsView .settings-model .field:nth-of-type(2){display:block;width:100%;margin-inline-start:0}
+ #settingsView .settings-model .teacher-actions{grid-template-columns:minmax(0,1fr)}
+ #settingsView .settings-model #clearApiSettings{grid-column:1}
+}
+
 </style>
 <style>
 :root{
@@ -1210,11 +1290,11 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
   <!-- SETTINGS -->
   <section id="settingsView" style="display:none">
    <div class="view-head"><div><h1>الإعدادات</h1><p>إعدادات تشغيل مَدَد والصوت والخصوصية.</p></div></div>
-   <div class="panel" style="margin-top:14px"><h3>الصوت</h3>
+   <div class="panel settings-card settings-audio"><div class="settings-card-title"><span class="settings-symbol">♫</span><div><h3>إعدادات الصوت</h3><p>اختيار الصوت وتجربته</p></div></div>
     <p class="muted small">الصوت الافتراضي هو Nabra العصبي العربي: يعمل داخل المتصفح دون مفتاح أو اشتراك، ويُحمّل مرة أولى (نحو 30 MB) ثم يُخزّن محلياً. لا ينتقل إلى صوت الجهاز الرديء تلقائياً إذا فشل؛ بل يعرض سبب المشكلة.</p>
     <div class="teacher-actions"><select id="voiceEngine" aria-label="محرك الصوت"><option value="free">الصوت العربي العصبي المجاني (مفضّل)</option><option value="heygen">HeyGen ثم البديل المجاني</option><option value="device">صوت الجهاز (حسب المتوفر)</option></select><select id="heygenVoice" aria-label="الصوت العربي"><option value="bilal">بلال — واضح وتفاعلي</option><option value="marwan">مروان — هادئ ومتزن</option><option value="fouad">فؤاد — عميق وواضح</option><option value="lamia">لمياء — احترافي</option><option value="reem">ريم — ناعم وودود</option></select><button class="softbtn" id="voiceTest" type="button">تجربة الصوت</button></div>
     <p class="muted small" id="voiceStatus"></p></div>
-   <div class="panel"><h3>ربط نموذج ذكاء اصطناعي</h3>
+   <div class="panel settings-card settings-model"><div class="settings-card-title"><span class="settings-symbol">✦</span><div><h3>الذكاء الاصطناعي</h3><p>ربط مزوّد خارجي وإدارة مفتاحه</p></div></div>
     <p class="muted small">اربط OpenRouter أو OpenAI أو Gemini أو أي واجهة متوافقة مع OpenAI. المفتاح يُحفظ على هذا الجهاز فقط؛ لا تستخدم جهازاً عاماً.</p>
     <div class="field"><label for="apiProvider">مزود النموذج</label><select id="apiProvider"><option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="custom">واجهة متوافقة مخصصة</option></select></div>
     <div class="field"><label for="apiModel">اسم النموذج</label><input id="apiModel" placeholder="OpenAI: gpt-4.1-mini | OpenRouter: openai/gpt-4o-mini"></div>
@@ -1223,13 +1303,13 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
     <div class="teacher-actions"><button class="primary" id="saveApiSettings" type="button">حفظ الإعدادات</button><button class="softbtn" id="testApiConnection" type="button">اختبار الاتصال</button><button class="softbtn" id="clearApiSettings" type="button">مسح المفتاح</button></div>
     <p class="muted small" id="apiStatus" role="status">لم يتم ربط نموذج خارجي بعد.</p>
    </div>
-   <div class="panel"><h3>المدرّس الذكي المحلي (بديل)</h3>
+   <div class="panel settings-card settings-local"><div class="settings-card-title"><span class="settings-symbol">⌘</span><div><h3>المدرّس المحلي</h3><p>تشغيل نموذج على جهازك كخيار بديل</p></div></div>
     <p class="muted small">يعمل دون مفتاح API، لكنه يحتاج تنزيل نموذج كبير لأول مرة وذاكرة مناسبة.</p>
     <p class="muted small" id="localAiStatus">سيبدأ التحميل عند أول شرح أو سؤال.</p><button class="primary" id="prepareLocalAI" type="button">تهيئة المدرّس المحلي</button></div>
-   <div class="panel"><h3>البيانات والخصوصية</h3>
+   <div class="panel settings-card settings-privacy"><div class="settings-card-title"><span class="settings-symbol">▣</span><div><h3>البيانات والخصوصية</h3><p>النسخ الاحتياطي واستعادة بياناتك</p></div></div>
     <p class="muted small">تُحفظ موادك الدراسية ومصادرك محلياً في قاعدة بيانات المتصفح (IndexedDB). حذف بيانات المتصفح قد يؤدي إلى فقدانها؛ صدّر نسخة احتياطية للاحتفاظ بها.</p>
     <button class="softbtn" id="exportAll" type="button">تصدير نسخة احتياطية</button> <button class="softbtn" id="importAll" type="button">استيراد نسخة</button><input id="backupFile" type="file" accept="application/json" hidden></div>
-   <div class="panel"><h3>عن مَدَد AI وحقوق الملكية</h3><p><strong>مَدَد AI — منصة التعلم الذكي</strong></p>
+   <div class="panel settings-card settings-about"><div class="settings-card-title"><span class="settings-symbol">ⓘ</span><div><h3>عن المنصة</h3><p>معلومات التطوير وحقوق الملكية</p></div></div><p><strong>مَدَد AI — منصة التعلم الذكي</strong></p>
     <p class="muted small">تصميم وتطوير: علي المعموري (Ali Al-Mamoori)</p>
     <p class="muted small">© 2026 مَدَد AI. جميع الحقوق محفوظة. يمنع نسخ أو إعادة نشر أجزاء المشروع أو هويته دون إذن صاحب الحقوق، مع بقاء حقوق المكتبات والخدمات الخارجية لأصحابها وفق تراخيصها.</p></div>
   </section>
