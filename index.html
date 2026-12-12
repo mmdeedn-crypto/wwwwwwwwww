@@ -69,7 +69,7 @@
 
 /* ===== Settings layout cleanup ===== */
 #settingsView{
- display:grid!important;
+ display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:16px!important;
  align-content:start;
@@ -1101,7 +1101,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
  #menuBtn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px}
 }
 #settingsView{
- display:grid!important;
+ display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr))!important;
  gap:16px!important;align-items:start;
  width:100%;max-width:1120px;margin-inline:auto;
@@ -1638,7 +1638,7 @@ function renderHome(){
  if($("#filesView").style.display==="block")renderFiles();
 }
 function showView(name){
- ["home","library","tutor","board","files","settings"].forEach(v=>{const el=$("#"+v+"View");if(el)el.style.display=v===name?"block":"none"});
+ ["home","library","tutor","board","files","settings"].forEach(v=>{const el=$("#"+v+"View");if(el)el.style.display=v===name?(v==="settings"?"grid":"block"):"none"});
  const ws=$("#workspace");ws.classList.remove("visible");ws.style.display="none";
  $$("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
  $("#crumb").textContent=name;$("#sidebar").classList.remove("open");document.body.classList.remove("sidebar-visible");$("#menuBtn").setAttribute("aria-expanded","false");$("#menuBtn").setAttribute("aria-label","فتح القائمة الجانبية");$("#menuBtn").title="فتح القائمة الجانبية";
