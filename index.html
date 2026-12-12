@@ -2748,34 +2748,38 @@ function searchBooks(q){
  }
  return out.slice(0,7);
 }
+function searchTokens(value){
+ return String(value||"").toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ـ/g,"").replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(t=>t.length>1&&!["كيف","ماذا","متى","اين","هل","عن","على","الى","في","من","ما","هو","هي","هذا","هذه","ذلك","تلك","مع","بجد","جدا"].includes(t));
+}
+function scoreSearchResult(query,item){
+ const q=searchTokens(query),title=searchTokens(item.title),body=searchTokens(item.description);
+ if(!q.length)return 0;
+ let score=0,matched=0;
+ for(const term of q){
+  const inTitle=title.some(t=>t===term||t.includes(term)||term.includes(t));
+  const inBody=body.some(t=>t===term||t.includes(term)||term.includes(t));
+  if(inTitle){score+=3;matched++}else if(inBody){score+=1;matched++}
+ }
+ const coverage=matched/q.length;
+ return {score,coverage,matched,total:q.length};
+}
 async function searchGeneralWeb(query){
  const q=String(query||"").trim();if(!q)return[];
- const normalize=items=>(items||[]).map(x=>({title:String(x.title||x.name||"").trim(),url:String(x.url||x.link||"").trim(),description:String(x.description||x.content||x.snippet||x.text||"").replace(/\s+/g," ").trim()})).filter(x=>x.title&&/^https?:\/\//i.test(x.url));
+ const normalize=items=>(items||[]).map(x=>({title:String(x.title||x.name||"").trim(),url:String(x.url||x.link||"").trim(),description:String(x.description||x.content||x.snippet||x.text||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim()})).filter(x=>x.title&&/^https?:\/\//i.test(x.url));
+ const relevant=items=>items.map(item=>({...item,_rel:scoreSearchResult(q,item)})).filter(item=>item._rel.matched>=Math.min(2,item._rel.total)&&item._rel.coverage>=0.45).sort((a,b)=>b._rel.score-a._rel.score).slice(0,8).map(({_rel,...item})=>item);
  const failures=[];
  try{
-  const response=await fetchWithTimeout("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","X-Tavily-Access-Mode":"keyless","X-Client-Name":"Midad-AI"},body:JSON.stringify({query:q,topic:"general",search_depth:"basic",max_results:8,include_answer:false})},18000);
-  if(response.ok){const data=await response.json();const results=normalize(data.results);if(results.length)return results.slice(0,8);failures.push("Tavily: لم يرجع نتائج")}
+  const response=await fetchWithTimeout("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","X-Tavily-Access-Mode":"keyless","X-Client-Name":"Midad-AI"},body:JSON.stringify({query:q,topic:"general",search_depth:"advanced",max_results:10,include_answer:false})},18000);
+  if(response.ok){const data=await response.json();const results=relevant(normalize(data.results));if(results.length)return results;failures.push("Tavily: النتائج لا تطابق كلمات البحث")}
   else failures.push("Tavily: HTTP "+response.status);
  }catch(e){failures.push("Tavily: "+(e.message||"تعذر الاتصال"))}
  try{
-  const url="https://api.duckduckgo.com/?q="+encodeURIComponent(q)+"&format=json&no_html=1&skip_disambig=1";
-  const response=await fetchWithTimeout(url,{headers:{Accept:"application/json"}},12000);
-  if(response.ok){
-   const data=await response.json(),items=[];
-   if(data.AbstractText&&data.AbstractURL)items.push({title:data.Heading||q,url:data.AbstractURL,description:data.AbstractText});
-   const flatten=arr=>(arr||[]).forEach(x=>{if(x.Topics)flatten(x.Topics);else if(x.FirstURL&&x.Text)items.push({title:String(x.Text).split(" - ")[0].slice(0,130),url:x.FirstURL,description:x.Text})});
-   flatten(data.RelatedTopics);
-   const results=normalize(items);if(results.length)return results.slice(0,8);
-   failures.push("DuckDuckGo: لا توجد إجابة فورية");
-  }else failures.push("DuckDuckGo: HTTP "+response.status);
- }catch(e){failures.push("DuckDuckGo: "+(e.message||"تعذر الاتصال"))}
- try{
   const wiki=await searchWebContext(q);
-  const results=normalize((wiki||[]).map(x=>({title:String(x.source||"نتيجة موسوعية").replace(/^الويب:\s*/,""),url:x.url||"",description:x.text||""})));
-  if(results.length)return results.slice(0,8);
-  failures.push("Wikipedia: لا توجد صفحات مطابقة");
+  const results=relevant(normalize((wiki||[]).map(x=>({title:String(x.source||"نتيجة موسوعية").replace(/^الويب:\s*/,""),url:x.url||"",description:x.text||""}))));
+  if(results.length)return results;
+  failures.push("Wikipedia: لم يعثر على صفحات تطابق موضوع البحث");
  }catch(e){failures.push("Wikipedia: "+(e.message||"تعذر الاتصال"))}
- const error=Error("لم تتوفر نتائج من خدمات البحث حالياً. "+failures.join(" · "));
+ const error=Error("لم نعثر على نتائج مرتبطة بموضوع بحثك. أزلنا النتائج غير المطابقة بدلاً من عرض معلومات عشوائية. "+failures.join(" · "));
  error.searchFailures=failures;throw error;
 }
 let webSearchRun=0;
