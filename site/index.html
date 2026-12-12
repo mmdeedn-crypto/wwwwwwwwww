@@ -2903,32 +2903,61 @@ function on(sel,ev,fn){const e=$(sel);if(e)e.addEventListener(ev,fn)}
  const SUPABASE_KEY="sb_publishable_oxg5CCZHTJaI8p9jc9iBdA_04m6vwVp";
  const gate=document.getElementById("midadAuthGate"),btn=document.getElementById("midadGoogleSignIn"),guest=document.getElementById("midadGuestEnter"),err=document.getElementById("midadAuthError");
  const GOOGLE_SVG=btn?btn.innerHTML:"";
- try{sessionStorage.removeItem("midad_guest_session")}catch{}
- guest?.addEventListener("click",async()=>{if(!clientReady())return;guest.disabled=true;const old=guest.textContent;guest.textContent="جارٍ إنشاء جلسة آمنة…";if(err)err.style.display="none";try{const {data,error}=await window.__midadSupabase.auth.signInAnonymously({options:{data:{app:"midad-ai",mode:"guest"}}});if(error)throw error;if(!data?.session?.access_token||!data?.user)throw Error("لم يتم إنشاء جلسة ضيف موثّقة.");reveal(data.user);if(gate)gate.hidden=true;try{sessionStorage.removeItem("midad_guest_session")}catch{}}catch(e){showError("تعذر تفعيل الدخول كضيف: "+(e.message||"فعّل Anonymous Sign-Ins من إعدادات Supabase Auth."));guest.disabled=false;guest.textContent=old}});
- function clientReady(){if(window.__midadSupabase?.auth)return true;showError("خدمة تسجيل الدخول لم تجهز بعد. حدّث الصفحة.");return false}
  const showError=m=>{if(err){err.textContent=m;err.style.display="block"}};
  const reveal=user=>{
   if(gate)gate.hidden=true;
   const meta=user?.user_metadata||{},name=meta.full_name||meta.name||user?.email||"حسابك";
   const n=document.getElementById("profName"),r=document.getElementById("profRole"),a=document.getElementById("profAvatar");
-  if(n)n.textContent=name;if(r)r.textContent="حساب Google";
+  if(n)n.textContent=name;if(r)r.textContent=user?.is_anonymous?"دخول مؤقت":"حساب Google";
   if(a&&(meta.avatar_url||meta.picture))a.src=meta.avatar_url||meta.picture;
   const chip=document.getElementById("profileChip");
   if(chip&&!document.getElementById("midadLogout")){
    const out=document.createElement("button");out.type="button";out.id="midadLogout";out.className="logout";out.textContent="خروج";
-   out.onclick=async e=>{e.stopPropagation();try{sessionStorage.removeItem("midad_guest_session")}catch{}if(window.__midadSupabase){await window.__midadSupabase.auth.signOut()}location.reload()};
+   out.onclick=async e=>{e.stopPropagation();try{await clientPromise.then(x=>x.auth.signOut())}catch{}location.reload()};
    chip.append(out);
   }
  };
- if(!window.supabase?.createClient){showError("تعذر تحميل خدمة تسجيل الدخول. يمكنك المتابعة كضيف.");return}
- const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- window.__midadSupabase=client;
- client.auth.getSession().then(({data,error})=>{if(error)showError(error.message);if(data?.session)reveal(data.session.user)}).catch(e=>showError("تعذر التحقق من الجلسة: "+e.message));
- client.auth.onAuthStateChange((event,session)=>{if(session?.user)reveal(session.user)});
+ async function loadSupabase(){
+  if(window.__midadSupabase?.auth)return window.__midadSupabase;
+  if(window.supabase?.createClient){
+   window.__midadSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   return window.__midadSupabase;
+  }
+  const sources=["https://esm.sh/@supabase/supabase-js@2","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"];
+  const errors=[];
+  for(const url of sources){
+   try{
+    const mod=await import(url),createClient=mod.createClient||mod.default?.createClient;
+    if(typeof createClient!=="function")throw Error("مكتبة Supabase لا تحتوي createClient");
+    window.__midadSupabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    return window.__midadSupabase;
+   }catch(e){errors.push((e.message||String(e)).slice(0,140))}
+  }
+  throw Error("تعذر تحميل مكتبة تسجيل الدخول. تحقق من الاتصال أو افتح الموقع بمتصفح آخر. "+errors.join(" | "));
+ }
+ const clientPromise=loadSupabase().then(async client=>{
+  const {data,error}=await client.auth.getSession();if(error)throw error;
+  if(data?.session?.user)reveal(data.session.user);
+  client.auth.onAuthStateChange((event,session)=>{if(session?.user)reveal(session.user)});
+  return client;
+ }).catch(e=>{showError(e.message||"تعذر تهيئة تسجيل الدخول.");throw e});
+ clientPromise.catch(()=>{});
+ guest?.addEventListener("click",async()=>{
+  guest.disabled=true;const old=guest.textContent;guest.textContent="جارٍ تهيئة الدخول…";if(err)err.style.display="none";
+  try{
+   const client=await clientPromise;guest.textContent="جارٍ إنشاء جلسة آمنة…";
+   const {data,error}=await client.auth.signInAnonymously({options:{data:{app:"midad-ai",mode:"guest"}}});
+   if(error)throw error;if(!data?.session?.access_token||!data?.user)throw Error("لم يتم إنشاء جلسة ضيف موثّقة.");
+   reveal(data.user);if(gate)gate.hidden=true;
+  }catch(e){showError("تعذر تفعيل الدخول: "+(e.message||"تحقق من تفعيل Anonymous Sign-Ins في Supabase."));guest.disabled=false;guest.textContent=old}
+ });
  btn?.addEventListener("click",async()=>{
-  btn.disabled=true;btn.textContent="جارٍ تحويلك إلى Google…";if(err)err.style.display="none";
-  try{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});if(error)throw error}
-  catch(e){showError("تعذر تسجيل الدخول: "+(e.message||"تحقق من تفعيل Google Provider وإعداد OAuth في Supabase."));btn.disabled=false;btn.innerHTML=GOOGLE_SVG}
+  btn.disabled=true;btn.textContent="جارٍ تهيئة تسجيل الدخول…";if(err)err.style.display="none";
+  try{
+   const client=await clientPromise;btn.textContent="جارٍ تحويلك إلى Google…";
+   const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
+   if(error)throw error;
+  }catch(e){showError("تعذر تسجيل الدخول: "+(e.message||"تحقق من إعداد Google OAuth في Supabase."));btn.disabled=false;btn.innerHTML=GOOGLE_SVG}
  });
 })();
 
