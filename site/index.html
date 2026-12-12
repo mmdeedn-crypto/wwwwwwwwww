@@ -1140,6 +1140,18 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 #voiceStatus{display:block;min-height:1.6em;overflow-wrap:anywhere}
 #settingsView .settings-audio .teacher-actions{align-items:stretch}
 #settingsView .settings-audio #voiceTest{min-width:130px}
+
+/* v1.7.2 — guided whiteboard lesson + reliable search feedback */
+#boardTab .lesson-flow{gap:16px;max-width:980px;margin:0 auto}
+#boardTab .lesson-step{padding:16px 19px;border-radius:17px;font-size:clamp(15px,1.25vw,18px);line-height:2.05;box-shadow:0 5px 18px #0f172a10}
+#boardTab .lesson-step small{font-size:12px;letter-spacing:.01em;margin-bottom:7px}
+#boardTab .lesson-step.idea{background:#eaf2ff;border-right-width:6px}
+#boardTab .lesson-step.explain{background:#f7f4ff;border-right:6px solid #7c3aed}
+#boardTab .lesson-step.example{background:#edfbf3;border-right-width:6px}
+#boardTab .lesson-step.question{background:#fff3f8;border-right-width:6px}
+#boardTab .lesson-step.answer{background:#f1f5f9;border-right-width:6px}
+#searchResults .web-search-state p{margin:7px 0;line-height:1.7}
+#searchResults .web-search-state small{display:block;color:var(--muted);margin-top:7px}
 </style>\n</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2103,7 +2115,7 @@ async function ensureLocalEngine(){
  return localEnginePromise;
 }
 async function searchWebContext(query){const q=String(query||"").trim();if(!q)return[];const urls=["https://ar.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=3","https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=2"];for(const url of urls){try{const response=await fetchWithTimeout(url,{},9000);if(!response.ok)continue;const items=(await response.json())?.query?.search||[];if(!items.length)continue;const out=[];for(const item of items.slice(0,3)){const lang=url.includes("ar.wikipedia")?"ar":"en";const summary=await fetchWithTimeout("https://"+lang+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(item.title),{},7000).then(r=>r.ok?r.json():null).catch(()=>null);const extract=String(summary?.extract||item.snippet||"").replace(/<[^>]+>/g," ").trim();if(extract)out.push({source:"الويب: "+item.title,page:"ويب",text:extract.slice(0,1700),score:1,url:summary?.content_urls?.desktop?.page||"https://"+lang+".wikipedia.org/wiki/"+encodeURIComponent(item.title)})}if(out.length)return out}catch(e){console.warn("Web research unavailable",e)}}return[]}
-function modelPrompt(mode,question,passages,webResults){const sourceText=passages.map((p,i)=>"[S"+(i+1)+"] "+p.source+" — صفحة "+p.page+"\n"+p.text).join("\n\n");const webText=webResults.map((p,i)=>"[S"+(passages.length+i+1)+"] "+p.source+" — مصدر إنترنت\n"+p.text).join("\n\n");const common="أنت مدرس خصوصي عربي واضح وصبور. اشرح بالعربية الفصحى المبسطة والواضحة، ويمكن استخدام تعبير عراقي خفيف عند الحاجة، مع الحفاظ على المصطلحات العلمية. اعتمد أولاً على ملف الطالب. لا تخترع معلومة أو رقم صفحة. أرفق مع كل معلومة رمز المصدر [S1] ونحوه، وميّز معلومات الإنترنت بوضوح. إذا لم تجد جواباً موثوقاً قل لا أستطيع الجزم. لا تخلط بين الملف ومعلومات الويب.\n\nمحتوى الملف:\n"+sourceText+"\n\nمعلومات ويب إضافية عند الحاجة:\n"+(webText||"لا توجد نتائج ويب إضافية.");const tasks={ask:"أجب عن سؤال الطالب بدقة وبأسلوب تعليمي واضح. إذا كان الملف لا يغطي السؤال فاستخدم معلومات الويب المتاحة واذكر أنها من الويب. السؤال: "+question,summary:"لخص الملف في نقاط مرتبة مع أهم التعاريف والمفاهيم، واحتفظ بمراجع الصفحات.",quiz:"أنشئ 5 أسئلة اختيار من متعدد. أخرج JSON فقط: {\"questions\":[{\"question\":\"\",\"options\":[\"\",\"\",\"\",\"\"],\"correct\":0,\"explanation\":\"\"}]}",flashcards:"أنشئ 8 بطاقات مراجعة وأخرج JSON فقط: {\"cards\":[{\"front\":\"\",\"back\":\"\"}]}", "study-plan":"أنشئ خطة مذاكرة وأخرج JSON فقط: {\"sessions\":[{\"name\":\"\",\"duration\":\"\",\"tasks\":[\"\"],\"goal\":\"\"}]}",teach:"حوّل الملف إلى درس خصوصي تفاعلي منظم، لا تلخصه كفقرة طويلة. أخرج JSON فقط بهذا الشكل: {\"title\":\"عنوان الدرس\",\"slides\":[{\"title\":\"عنوان الفكرة\",\"concept\":\"تعريف أو الفكرة الأساسية بجملة قصيرة\",\"explanation\":\"شرح مبسط من 2 إلى 3 جمل يربط الفكرة بسببها ونتيجتها\",\"example\":\"مثال واضح من الحياة أو من نفس المصدر\",\"question\":\"سؤال تحقق قصير للطالب\",\"answer\":\"إجابة السؤال باختصار\",\"narration\":\"نص المدرس المنطوق بالعربية الفصحى المبسطة السلسة، 3 إلى 5 جمل مترابطة، مع وقفات طبيعية ونطق سهل للصوت العربي العصبي، دون قراءة عناوين الحقول\",\"board\":[\"كلمات مفتاحية قصيرة\",\"علاقة أو قانون مهم\"],\"sources\":[\"S1\"]}]}. أنشئ 4 إلى 7 شرائح. كل شريحة تعالج فكرة واحدة فقط بهذا التسلسل: الفكرة، الشرح، المثال، سؤال التحقق. لا تكرر الفكرة ولا تنشئ سؤالاً لا يدعمه الملف. اجعل النص المنطوق طبيعياً كمدرس يشرح لطالب أمامه، لا كقارئ آلي يقرأ نقاطاً. أرفق مصادر كل فكرة."};return common+"\n\nالمهمة: "+tasks[mode]}
+function modelPrompt(mode,question,passages,webResults){const sourceText=passages.map((p,i)=>"[S"+(i+1)+"] "+p.source+" — صفحة "+p.page+"\n"+p.text).join("\n\n");const webText=webResults.map((p,i)=>"[S"+(passages.length+i+1)+"] "+p.source+" — مصدر إنترنت\n"+p.text).join("\n\n");const common="أنت مدرس خصوصي عربي واضح وصبور. اشرح بالعربية الفصحى المبسطة والواضحة، ويمكن استخدام تعبير عراقي خفيف عند الحاجة، مع الحفاظ على المصطلحات العلمية. اعتمد أولاً على ملف الطالب. لا تخترع معلومة أو رقم صفحة. أرفق مع كل معلومة رمز المصدر [S1] ونحوه، وميّز معلومات الإنترنت بوضوح. إذا لم تجد جواباً موثوقاً قل لا أستطيع الجزم. لا تخلط بين الملف ومعلومات الويب.\n\nمحتوى الملف:\n"+sourceText+"\n\nمعلومات ويب إضافية عند الحاجة:\n"+(webText||"لا توجد نتائج ويب إضافية.");const tasks={ask:"أجب عن سؤال الطالب بدقة وبأسلوب تعليمي واضح. إذا كان الملف لا يغطي السؤال فاستخدم معلومات الويب المتاحة واذكر أنها من الويب. السؤال: "+question,summary:"لخص الملف في نقاط مرتبة مع أهم التعاريف والمفاهيم، واحتفظ بمراجع الصفحات.",quiz:"أنشئ 5 أسئلة اختيار من متعدد. أخرج JSON فقط: {\"questions\":[{\"question\":\"\",\"options\":[\"\",\"\",\"\",\"\"],\"correct\":0,\"explanation\":\"\"}]}",flashcards:"أنشئ 8 بطاقات مراجعة وأخرج JSON فقط: {\"cards\":[{\"front\":\"\",\"back\":\"\"}]}", "study-plan":"أنشئ خطة مذاكرة وأخرج JSON فقط: {\"sessions\":[{\"name\":\"\",\"duration\":\"\",\"tasks\":[\"\"],\"goal\":\"\"}]}",teach:"أنت معلم خصوصي ممتاز يشرح على سبورة حقيقية، وليس قارئ ملف. حوّل محتوى المصدر إلى درس حي متدرج. لا تنسخ الفقرات حرفياً ولا تحوّل كل صفحة إلى شريحة. استخرج المفاهيم الأساسية ثم رتّبها من السهل إلى الأصعب. أخرج JSON فقط بهذا الشكل: {\"title\":\"عنوان الدرس\",\"slides\":[{\"title\":\"عنوان الفكرة\",\"concept\":\"تعريف أو الفكرة الأساسية بجملة قصيرة\",\"explanation\":\"شرح مبسط من 2 إلى 3 جمل يربط الفكرة بسببها ونتيجتها\",\"example\":\"مثال واضح من الحياة أو من نفس المصدر\",\"question\":\"سؤال تحقق قصير للطالب\",\"answer\":\"إجابة السؤال باختصار\",\"narration\":\"نص المدرس المنطوق بالعربية الفصحى المبسطة السلسة، 3 إلى 5 جمل مترابطة، مع وقفات طبيعية ونطق سهل للصوت العربي العصبي، دون قراءة عناوين الحقول\",\"board\":[\"كلمات مفتاحية قصيرة\",\"علاقة أو قانون مهم\"],\"sources\":[\"S1\"]}]}. أنشئ 4 إلى 7 شرائح. كل شريحة تعالج فكرة واحدة فقط بهذا التسلسل: الفكرة، الشرح، المثال، سؤال التحقق. لا تكرر الفكرة ولا تنشئ سؤالاً لا يدعمه الملف. اجعل النص المنطوق طبيعياً كمدرس يشرح لطالب أمامه، لا كقارئ آلي يقرأ نقاطاً. أرفق مصادر كل فكرة."};return common+"\n\nالمهمة: "+tasks[mode]}
 async function callAI(mode,question=""){
  const hits=retrieve(question||state.current?.name||"المفاهيم الرئيسية"),passages=splitPassages(hits);
  if(!passages.length)throw Error("لم أجد نصاً في مصادر هذه المادة. ارفع ملفاً أولاً.");
@@ -2597,9 +2609,16 @@ async function startLesson(){
  const book=state.current;if(!book?.sources?.length){toast("ارفع ملفاً أولاً حتى أشرحه");return}
  if(!lessonSlides.length){
   try{applyAnalysis(book,buildQuickAnalysis(book));lessonSlides=book.lessonSlides;await saveBook(book)}
-  catch(e){const s=$("#lessonStatus");if(s)s.textContent=e.message;toast(e.message);return}
+  catch(e){const st=$("#lessonStatus");if(st)st.textContent=e.message;toast(e.message);return}
  }
-stopLesson();boardReset();lessonIndex=0;lessonChunkIndex=0;runLesson();
+ const needsTeacher=lessonSlides.length&&lessonSlides.some(x=>!String(x.concept||"").trim()||!String(x.explanation||"").trim()||!String(x.example||"").trim()||!String(x.question||"").trim());
+ if(needsTeacher){
+  const st=$("#lessonStatus");if(st)st.textContent="جارٍ إعداد درس تفاعلي: شرح، مثال، ورسم الأفكار على السبورة…";
+  await aiRewriteLesson();
+  const ready=lessonSlides.length>=2&&lessonSlides.every(x=>String(x.concept||"").trim()&&String(x.explanation||"").trim()&&String(x.narration||"").trim());
+  if(!ready){if(st)st.textContent="لم يكتمل إنشاء الدرس التفاعلي. تحقق من إعدادات نموذج الذكاء الاصطناعي ثم أعد المحاولة.";return}
+ }
+ stopLesson();boardReset();lessonIndex=0;lessonChunkIndex=0;runLesson();
 }
 function toggleLessonPlayback(){
  if(lessonActive){lessonPaused?resumeLesson():pauseLesson();return}
@@ -2724,29 +2743,32 @@ function searchBooks(q){
 async function searchGeneralWeb(query){
  const q=String(query||"").trim();if(!q)return[];
  const normalize=items=>(items||[]).map(x=>({title:String(x.title||x.name||"").trim(),url:String(x.url||x.link||"").trim(),description:String(x.description||x.content||x.snippet||x.text||"").replace(/\s+/g," ").trim()})).filter(x=>x.title&&/^https?:\/\//i.test(x.url));
+ const failures=[];
  try{
-  const response=await fetchWithTimeout("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","X-Tavily-Access-Mode":"keyless"},body:JSON.stringify({query:q,topic:"general",search_depth:"basic",max_results:8,include_answer:false})},20000);
-  if(response.ok){const data=await response.json();const results=normalize(data.results);if(results.length)return results.slice(0,8)}
- }catch(e){console.warn("Tavily keyless search unavailable",e)}
+  const response=await fetchWithTimeout("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","X-Tavily-Access-Mode":"keyless","X-Client-Name":"Midad-AI"},body:JSON.stringify({query:q,topic:"general",search_depth:"basic",max_results:8,include_answer:false})},18000);
+  if(response.ok){const data=await response.json();const results=normalize(data.results);if(results.length)return results.slice(0,8);failures.push("Tavily: لم يرجع نتائج")}
+  else failures.push("Tavily: HTTP "+response.status);
+ }catch(e){failures.push("Tavily: "+(e.message||"تعذر الاتصال"))}
  try{
-  const response=await fetchWithTimeout("https://s.jina.ai/"+encodeURIComponent(q),{headers:{Accept:"application/json","X-Respond-With":"no-content"}},18000);
+  const url="https://api.duckduckgo.com/?q="+encodeURIComponent(q)+"&format=json&no_html=1&skip_disambig=1";
+  const response=await fetchWithTimeout(url,{headers:{Accept:"application/json"}},12000);
   if(response.ok){
-   const raw=await response.text();let parsed=null;try{parsed=JSON.parse(raw)}catch{}
-   let items=Array.isArray(parsed)?parsed:(parsed?.data||parsed?.results||parsed?.items||[]);
-   let results=normalize(items);if(results.length)return results.slice(0,8);
-   const blocks=raw.split(/(?=Title:\s)/g),fromText=[];
-   for(const block of blocks){
-    const title=(block.match(/^Title:\s*(.+)$/m)||[])[1]?.trim()||"";
-    const url=(block.match(/^URL Source:\s*(https?:\/\/\S+)/m)||[])[1]?.trim()||"";
-    const content=(block.match(/Markdown Content:\s*([\s\S]*)/m)||[])[1]||block;
-    const description=content.replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[#>*_]/g," ").replace(/\s+/g," ").trim();
-    if(title&&/^https?:\/\//i.test(url))fromText.push({title,url,description:description.slice(0,420)});
-   }
-   if(fromText.length)return fromText.slice(0,8);
-  }
- }catch(e){console.warn("Jina search unavailable",e)}
- const wiki=await searchWebContext(q);
- return normalize(wiki.map(x=>({title:String(x.source||"نتيجة موسوعية").replace(/^الويب:\s*/,""),url:x.url||"",description:x.text||""}))).slice(0,8);
+   const data=await response.json(),items=[];
+   if(data.AbstractText&&data.AbstractURL)items.push({title:data.Heading||q,url:data.AbstractURL,description:data.AbstractText});
+   const flatten=arr=>(arr||[]).forEach(x=>{if(x.Topics)flatten(x.Topics);else if(x.FirstURL&&x.Text)items.push({title:String(x.Text).split(" - ")[0].slice(0,130),url:x.FirstURL,description:x.Text})});
+   flatten(data.RelatedTopics);
+   const results=normalize(items);if(results.length)return results.slice(0,8);
+   failures.push("DuckDuckGo: لا توجد إجابة فورية");
+  }else failures.push("DuckDuckGo: HTTP "+response.status);
+ }catch(e){failures.push("DuckDuckGo: "+(e.message||"تعذر الاتصال"))}
+ try{
+  const wiki=await searchWebContext(q);
+  const results=normalize((wiki||[]).map(x=>({title:String(x.source||"نتيجة موسوعية").replace(/^الويب:\s*/,""),url:x.url||"",description:x.text||""})));
+  if(results.length)return results.slice(0,8);
+  failures.push("Wikipedia: لا توجد صفحات مطابقة");
+ }catch(e){failures.push("Wikipedia: "+(e.message||"تعذر الاتصال"))}
+ const error=Error("لم تتوفر نتائج من خدمات البحث حالياً. "+failures.join(" · "));
+ error.searchFailures=failures;throw error;
 }
 let webSearchRun=0;
 function renderWebSearchResults(query,results){
@@ -2761,14 +2783,14 @@ function renderWebSearchResults(query,results){
 async function runWebSearch(query){
  const q=String(query||"").trim();if(!q)return;
  const box=$("#searchResults"),run=++webSearchRun;
- box.hidden=false;box.innerHTML='<div class="web-search-state">⏳ جارٍ البحث في الويب عن «'+esc(q)+'»…</div>';
+ box.hidden=false;box.innerHTML='<div class="web-search-state">⏳ جارٍ البحث عن «'+esc(q)+'» في أكثر من مصدر…</div>';
  try{
   const results=await searchGeneralWeb(q);if(run!==webSearchRun)return;
   renderWebSearchResults(q,results);
-  if(!results.length)box.innerHTML+='<a class="web-result-card" href="https://www.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer"><strong>فتح بحث Google</strong><p>عرض نتائج البحث الكاملة في Google.</p><span class="web-result-open">فتح Google ↗</span></a>';
  }catch(error){
   if(run!==webSearchRun)return;
-  box.innerHTML='<div class="web-search-state">تعذر جلب النتائج حالياً: '+esc(error.message||"خطأ اتصال")+'</div><a class="web-result-card" href="https://www.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer"><strong>تابع البحث في Google</strong><p>يمكنك فتح نتائج البحث مباشرة في Google.</p><span class="web-result-open">فتح Google ↗</span></a>';
+  const detail=error.searchFailures?.join(" · ")||error.message||"تعذر الاتصال بخدمات البحث.";
+  box.innerHTML='<div class="web-search-state"><strong>تعذر إظهار نتائج البحث الآن</strong><p>'+esc(detail)+'</p><small>لم يتم تحويلك إلى Google. جرّب إعادة البحث بعد قليل.</small></div><button type="button" class="search-web-action" data-web-search="1"><span>↻ إعادة المحاولة</span><small>البحث داخل مَدَد</small></button>';
  }
 }
 function renderSearch(q){
