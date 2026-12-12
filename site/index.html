@@ -1098,7 +1098,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
  .search-results{top:52px;max-height:min(60dvh,460px);overflow:auto}
 }
 @media(min-width:681px){
- #menuBtn{display:none!important}
+ #menuBtn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px}
 }
 #settingsView{
  display:grid!important;
@@ -1134,6 +1134,12 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
  #settingsView .settings-model .teacher-actions{display:grid;grid-template-columns:minmax(0,1fr)}
  #settingsView .settings-model #clearApiSettings{grid-column:1}
 }
+
+/* v1.7.1 — navigation and Arabic voice reliability */
+@media(min-width:681px){html body #menuBtn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px}}
+#voiceStatus{display:block;min-height:1.6em;overflow-wrap:anywhere}
+#settingsView .settings-audio .teacher-actions{align-items:stretch}
+#settingsView .settings-audio #voiceTest{min-width:130px}
 </style>\n</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2427,13 +2433,13 @@ async function ensureArabicTTS(){
  if(arabicTTS)return arabicTTS;if(arabicTTSError)throw Error(arabicTTSError);
  if(!arabicTTSPromise){
   arabicTTSPromise=(async()=>{
-   const status=$("#lessonStatus");if(status)status.textContent="جارٍ تحميل الصوت العربي العصبي (مرة واحدة)...";
-   const mod=await importFirst(["https://cdn.jsdelivr.net/npm/nabra-tts@0.1.0/+esm","https://esm.run/nabra-tts@0.1.0","https://esm.sh/nabra-tts@0.1.0?bundle"]);if(typeof mod?.NabraTTS?.load!=="function")throw Error("تم تحميل مكتبة الصوت لكن واجهة NabraTTS غير متاحة من CDN.");
-   let tts,last;for(const config of [{dtype:"fp16",device:"auto"},{dtype:"q8",device:"wasm"},{dtype:"fp32",device:"wasm"}]){
-    try{tts=await withTimeout(mod.NabraTTS.load({...config,onProgress:p=>{if(status&&p.total)status.textContent="تحميل الصوت العربي: "+Math.round(p.loaded/p.total*100)+"%"}}),240000,"انتهت مهلة تحميل الصوت العصبي");break}
+   const statuses=[$("#lessonStatus"),$("#voiceStatus")].filter(Boolean);const setVoiceStatus=t=>statuses.forEach(el=>{el.textContent=t});setVoiceStatus("جارٍ تحميل الصوت العربي العصبي (مرة واحدة)...");
+   const mod=await importFirst(["https://cdn.jsdelivr.net/npm/nabra-tts@0/+esm","https://esm.run/nabra-tts","https://esm.sh/nabra-tts?bundle"]);if(typeof mod?.NabraTTS?.load!=="function")throw Error("تم تحميل مكتبة الصوت لكن واجهة NabraTTS غير متاحة من CDN.");
+   let tts,last;for(const config of [{dtype:"fp16",device:"auto"},{dtype:"fp32",device:"wasm"}]){
+    try{tts=await withTimeout(mod.NabraTTS.load({...config,onProgress:p=>{if(p.total)setVoiceStatus("تحميل الصوت العربي: "+Math.round(p.loaded/p.total*100)+"%")}}),240000,"انتهت مهلة تحميل الصوت العصبي");break}
     catch(e){last=e;console.warn("Nabra TTS configuration failed",config,e)}
    }
-   if(!tts)throw last||Error("تعذر تهيئة محرك الصوت العصبي");arabicTTS=tts;if(status)status.textContent="الصوت العربي العصبي جاهز.";return tts;
+   if(!tts)throw last||Error("تعذر تهيئة محرك الصوت العصبي");arabicTTS=tts;setVoiceStatus("الصوت العربي العصبي جاهز.");return tts;
   })().catch(e=>{arabicTTSPromise=null;throw e});
  }
  return arabicTTSPromise;
@@ -2451,7 +2457,7 @@ function playBlob(blob){
   const fin2=()=>fin();currentAudioResolve=fin2;
   audio.addEventListener("ended",()=>fin(),{once:true});
   audio.addEventListener("error",()=>fin(Error("تعذر تشغيل ملف الصوت")),{once:true});
-  if(!lessonPaused)audio.play().catch(e=>fin(Error(e?.name==="NotAllowedError"?"منع المتصفح التشغيل التلقائي للصوت — اضغط زر التشغيل ▶.":(e?.message||"تعذر تشغيل الصوت"))));
+  audio.play().then(()=>{if(lessonPaused&&currentAudio===audio)audio.pause()}).catch(e=>fin(Error(e?.name==="NotAllowedError"?"منع المتصفح التشغيل التلقائي للصوت — اضغط زر التشغيل ▶.":(e?.message||"تعذر تشغيل الصوت"))));
  });
 }
 function deviceSpeakChunks(chunks,start,run,onChunk){
