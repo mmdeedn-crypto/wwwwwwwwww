@@ -167,6 +167,17 @@ svg.i.fill{fill:currentColor;stroke:none}
 .search input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:14px}
 .search input::placeholder{color:var(--dim)}
 .search-results{position:absolute;inset-inline:0;top:52px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--card-shadow);padding:6px;max-height:360px;overflow:auto;z-index:40}
+.search-results{max-height:min(68vh,620px);padding:10px}
+.search-web-action{display:flex!important;justify-content:space-between!important;gap:12px!important;margin:8px 0;padding:12px!important;border:1px solid var(--line2)!important;background:color-mix(in srgb,var(--accent) 9%,var(--panel))!important;color:var(--text)!important;font-weight:700}
+.search-web-action small{font-weight:400}
+.web-results-title{padding:8px 10px;color:var(--muted);font-size:12px;font-weight:700}
+.web-result-card{display:block;padding:12px;margin:7px 0;border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .18s,transform .18s}
+.web-result-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.web-result-card strong{display:block;font-size:14px;line-height:1.6;margin-bottom:4px}
+.web-result-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:4px 0 8px}
+.web-result-meta{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:11px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.web-result-open{color:var(--accent);font-size:11px;font-weight:700}
+.web-search-state{padding:18px 12px;text-align:center;color:var(--muted);font-size:13px}
 .search-results button{display:flex;width:100%;gap:10px;align-items:center;text-align:right;border:0;background:none;border-radius:10px;padding:10px 12px}
 .search-results button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
 .search-results small{color:var(--muted);display:block}
@@ -2568,12 +2579,60 @@ function searchBooks(q){
  }
  return out.slice(0,7);
 }
+async function searchGeneralWeb(query){
+ const q=String(query||"").trim();if(!q)return[];
+ const endpoint="https://s.jina.ai/?q="+encodeURIComponent(q);
+ const response=await fetchWithTimeout(endpoint,{headers:{Accept:"application/json"}},25000);
+ if(!response.ok)throw Error("محرك البحث أعاد الحالة "+response.status);
+ const raw=await response.text();let parsed=null;
+ try{parsed=JSON.parse(raw)}catch{}
+ let items=Array.isArray(parsed)?parsed:(parsed?.data||parsed?.results||parsed?.items||[]);
+ const clean=items.map(x=>({title:String(x.title||x.name||"").trim(),url:String(x.url||x.link||"").trim(),description:String(x.description||x.content||x.snippet||x.text||"").replace(/\s+/g," ").trim()})).filter(x=>x.title&&/^https?:\/\//i.test(x.url));
+ if(clean.length)return clean.slice(0,8);
+ const blocks=raw.split(/(?=Title:\s)/g),fromText=[];
+ for(const block of blocks){
+  const title=(block.match(/^Title:\s*(.+)$/m)||[])[1]?.trim()||"";
+  const url=(block.match(/^URL Source:\s*(https?:\/\/\S+)/m)||[])[1]?.trim()||"";
+  const content=(block.match(/Markdown Content:\s*([\s\S]*)/m)||[])[1]||block;
+  const description=content.replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[#>*_]/g," ").replace(/\s+/g," ").trim();
+  if(title&&/^https?:\/\//i.test(url))fromText.push({title,url,description:description.slice(0,420)});
+ }
+ if(fromText.length)return fromText.slice(0,8);
+ const links=[...raw.matchAll(/\[([^\]]{3,120})\]\((https?:\/\/[^)]+)\)/g)];
+ for(const m of links){if(!fromText.some(x=>x.url===m[2]))fromText.push({title:m[1].trim(),url:m[2].trim(),description:"نتيجة من بحث الويب."})}
+ if(fromText.length)return fromText.slice(0,8);
+ const wiki=await searchWebContext(q);
+ return wiki.map(x=>({title:String(x.source||"نتيجة موسوعية").replace(/^الويب:\s*/,""),url:x.url||"",description:x.text||""})).filter(x=>x.title&&/^https?:\/\//i.test(x.url)).slice(0,8);
+}
+let webSearchRun=0;
+function renderWebSearchResults(query,results){
+ const box=$("#searchResults");
+ const cards=results.map(r=>{
+  const host=(()=>{try{return new URL(r.url).hostname.replace(/^www\./,"")}catch{return r.url}})();
+  return '<a class="web-result-card" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(r.title)+'</strong><p>'+esc((r.description||"افتح المصدر لقراءة التفاصيل.").slice(0,360))+'</p><div class="web-result-meta"><span>'+esc(host)+'</span><span>·</span><span class="web-result-open">فتح المصدر ↗</span></div></a>';
+ }).join("");
+ box.innerHTML='<div class="web-results-title">نتائج الويب عن: '+esc(query)+'</div>'+(cards||'<div class="web-search-state">ما حصلت نتائج مناسبة. جرّب صياغة بحث ثانية.</div>')+'<button type="button" class="search-web-action" data-web-search="1"><span>↻ إعادة البحث</span><small>بحث مباشر في الويب</small></button>';
+ box.hidden=false;
+}
+async function runWebSearch(query){
+ const q=String(query||"").trim();if(!q)return;
+ const box=$("#searchResults"),run=++webSearchRun;
+ box.hidden=false;box.innerHTML='<div class="web-search-state">⏳ جارٍ البحث في الويب عن «'+esc(q)+'»…</div>';
+ try{
+  const results=await searchGeneralWeb(q);if(run!==webSearchRun)return;
+  renderWebSearchResults(q,results);
+  if(!results.length)box.innerHTML+='<a class="web-result-card" href="https://www.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer"><strong>فتح بحث Google</strong><p>عرض نتائج البحث الكاملة في Google.</p><span class="web-result-open">فتح Google ↗</span></a>';
+ }catch(error){
+  if(run!==webSearchRun)return;
+  box.innerHTML='<div class="web-search-state">تعذر جلب النتائج حالياً: '+esc(error.message||"خطأ اتصال")+'</div><a class="web-result-card" href="https://www.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer"><strong>تابع البحث في Google</strong><p>يمكنك فتح نتائج البحث مباشرة في Google.</p><span class="web-result-open">فتح Google ↗</span></a>';
+ }
+}
 function renderSearch(q){
  const box=$("#searchResults");if(!q.trim()){box.hidden=true;return}
  const res=searchBooks(q),target=state.current||state.books.slice().sort((a,b)=>(b.updated||0)-(a.updated||0)).find(b=>b.sources?.length);
- let h=res.map((r,i)=>'<button type="button" data-sr="'+i+'"><div>'+esc(r.title)+'<small>'+esc(r.sub)+'</small></div></button>').join("");
+ let h='<div class="web-results-title">نتائج موادك</div>'+res.map((r,i)=>'<button type="button" data-sr="'+i+'"><div>'+esc(r.title)+'<small>'+esc(r.sub)+'</small></div></button>').join("");
  if(target)h+='<button type="button" data-sr-ask="1"><div>✦ اسأل المدرّس الذكي: «'+esc(q.trim().slice(0,60))+'»<small>في مادة «'+esc(target.name)+'»</small></div></button>';
- if(!h)h='<div class="n muted" style="padding:10px">لا نتائج. أضف مادة أو ملفاً أولاً.</div>';
+ h+='<button type="button" class="search-web-action" data-web-search="1"><span>🌐 ابحث في الإنترنت عن «'+esc(q.trim().slice(0,70))+'»</span><small>نتائج ويب مباشرة</small></button>';
  box.innerHTML=h;box.hidden=false;box._res=res;box._target=target;
 }
 function bindUI(){
@@ -2604,9 +2663,10 @@ function bindUI(){
  });
  const si=$("#searchInput");let st;
  si.addEventListener("input",()=>{clearTimeout(st);st=setTimeout(()=>renderSearch(si.value),150)});
- si.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const box=$("#searchResults");renderSearch(si.value);const first=box.querySelector("button");if(first)first.click()}if(e.key==="Escape")$("#searchResults").hidden=true});
+ si.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();runWebSearch(si.value)}if(e.key==="Escape")$("#searchResults").hidden=true});
  $("#searchResults").addEventListener("click",e=>{
   const box=$("#searchResults"),b=e.target.closest("button");if(!b)return;
+  if(b.dataset.webSearch){runWebSearch(si.value);return}
   if(b.dataset.srAsk){const q=si.value.trim(),tg=box._target;box.hidden=true;si.value="";if(tg){openNotebook(tg.id);showTab("chat");sendQuestion(q)}}
   else if(b.dataset.sr!=null){const r=box._res[Number(b.dataset.sr)];box.hidden=true;if(r)openNotebook(r.b.id)}
  });
