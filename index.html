@@ -1079,7 +1079,7 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
  #boardTab .teacher-actions .rate-tool{height:36px}
 }
 
-</style><style>
+#settingsView[hidden]{display:none!important}\n</style><style>
 /* ===== v1.7 mobile header + settings cards cleanup ===== */
 @media(max-width:680px){
  .topbar{
@@ -1638,7 +1638,7 @@ function renderHome(){
  if($("#filesView").style.display==="block")renderFiles();
 }
 function showView(name){
- ["home","library","tutor","board","files","settings"].forEach(v=>{const el=$("#"+v+"View");if(el)el.style.display=v===name?(v==="settings"?"grid":"block"):"none"});
+ ["home","library","tutor","board","files","settings"].forEach(v=>{const el=$("#"+v+"View");if(el){const active=v===name;el.hidden=!active;el.style.display=active?(v==="settings"?"grid":"block"):"none";el.setAttribute("aria-hidden",String(!active))}});const searchResults=$("#searchResults");if(searchResults)searchResults.hidden=true;
  const ws=$("#workspace");ws.classList.remove("visible");ws.style.display="none";
  $$("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
  $("#crumb").textContent=name;$("#sidebar").classList.remove("open");document.body.classList.remove("sidebar-visible");$("#menuBtn").setAttribute("aria-expanded","false");$("#menuBtn").setAttribute("aria-label","فتح القائمة الجانبية");$("#menuBtn").title="فتح القائمة الجانبية";
