@@ -1079,7 +1079,62 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
  #boardTab .teacher-actions .rate-tool{height:36px}
 }
 
-</style></head>
+</style><style>
+/* ===== v1.7 mobile header + settings cards cleanup ===== */
+@media(max-width:680px){
+ .topbar{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"menu brand actions" "search search search";
+  align-items:center;gap:10px 8px!important;
+  width:100%;padding:2px 0 8px;
+ }
+ #menuBtn{grid-area:menu;display:inline-flex!important;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line2);border-radius:13px;background:var(--panel)}
+ .topbar>.brand{grid-area:brand;justify-self:center;min-width:0!important}
+ .topbar>.tb-actions{grid-area:actions;justify-self:end;margin:0!important}
+ .topbar>.search{grid-area:search;order:initial!important;display:block;width:100%;min-width:0}
+ .search label{height:46px!important;border-radius:14px!important;padding:0 13px!important}
+ .search input{font-size:15px!important}
+ .search-results{top:52px;max-height:min(60dvh,460px);overflow:auto}
+}
+@media(min-width:681px){
+ #menuBtn{display:none!important}
+}
+#settingsView{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:16px!important;align-items:start;
+ width:100%;max-width:1120px;margin-inline:auto;
+}
+#settingsView>.view-head{grid-column:1/-1}
+#settingsView>.settings-card{
+ display:block!important;min-width:0;width:100%;margin:0!important;
+ padding:clamp(15px,2vw,22px)!important;box-sizing:border-box;
+ border:1px solid var(--line2);border-radius:18px;
+ background:var(--panel);box-shadow:var(--card-shadow);
+}
+#settingsView>.settings-card.settings-about{grid-column:1/-1}
+#settingsView .settings-card-title{display:flex;align-items:center;gap:12px;padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid var(--line2)}
+#settingsView .settings-symbol{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);font-size:21px}
+#settingsView .settings-card-title h3{margin:0!important;font-size:16px!important}
+#settingsView .settings-card-title p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+#settingsView .settings-card>.muted.small{line-height:1.85}
+#settingsView .field{min-width:0;margin-top:12px}
+#settingsView .field input,#settingsView .field select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#settingsView .teacher-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#settingsView .teacher-actions>*{flex:1 1 135px;min-width:0;max-width:100%;min-height:44px}
+#settingsView #apiStatus,#settingsView #voiceStatus,#settingsView #localAiStatus{display:block;padding:10px 12px;border-radius:11px;background:var(--bg2);line-height:1.8;overflow-wrap:anywhere}
+#settingsView .settings-local #prepareLocalAI{width:100%;min-height:46px;margin-top:10px}
+#settingsView .settings-model #apiBaseWrap[hidden]{display:none!important}
+@media(max-width:760px){
+ #settingsView{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #settingsView>.view-head,#settingsView>.settings-card.settings-about{grid-column:1}
+ #settingsView>.settings-card{padding:16px!important}
+ #settingsView .settings-model .field:has(#apiProvider),#settingsView .settings-model .field:has(#apiModel){display:block;width:100%;margin-inline:0}
+ #settingsView .settings-model .teacher-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ #settingsView .settings-model #clearApiSettings{grid-column:1}
+}
+</style>\n</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
@@ -1183,14 +1238,14 @@ body.sources-drawer-visible:after{content:"";position:fixed;inset:0;background:#
 
 <main class="main">
  <div class="topbar">
-  <button class="iconbtn mobile-menu" id="menuBtn" aria-label="القائمة"><svg class="i"><use href="#i-menu"/></svg></button>
+  <button class="iconbtn mobile-menu" id="menuBtn" type="button" title="فتح القائمة الجانبية" aria-label="فتح القائمة الجانبية" aria-controls="sidebar" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
   <div class="brand" aria-label="مَدَد AI">
    <svg class="logo pen" viewBox="0 0 40 56" aria-hidden="true"><use href="#logo-pen"/></svg>
    <div><strong>مَدَد <em>AI</em></strong><small>منصة التعلم الذكي</small></div>
    <svg class="logo book" viewBox="0 0 80 56" aria-hidden="true"><use href="#logo-book"/></svg>
   </div>
   <div class="search">
-   <label><svg class="i"><use href="#i-search"/></svg><input id="searchInput" type="search" autocomplete="off" placeholder="ابحث في موادك أو اسأل المدرس الذكي ..." aria-label="بحث"></label>
+   <label><svg class="i"><use href="#i-search"/></svg><input id="searchInput" type="search" autocomplete="off" placeholder="ابحث في موادك أو في الإنترنت..." aria-label="بحث في المواد والإنترنت"></label>
    <div class="search-results" id="searchResults" hidden></div>
   </div>
   <div class="tb-actions">
@@ -2633,7 +2688,7 @@ function applyMode(mode,save=true){
  if(save)try{localStorage.setItem("midad-mode",mode)}catch{}
 }
 
-$("#newBook").onclick=$("#newBook2").onclick=askCreate;const quickCreate=$("#quickCreate"),quickLibrary=$("#quickLibrary"),quickSettings=$("#quickSettings");if(quickCreate)quickCreate.onclick=askCreate;if(quickLibrary)quickLibrary.onclick=()=>showView("library");if(quickSettings)quickSettings.onclick=()=>showView("settings");$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>{const open=$("#sidebar").classList.toggle("open");document.body.classList.toggle("sidebar-visible",open)};
+$("#newBook").onclick=$("#newBook2").onclick=askCreate;const quickCreate=$("#quickCreate"),quickLibrary=$("#quickLibrary"),quickSettings=$("#quickSettings");if(quickCreate)quickCreate.onclick=askCreate;if(quickLibrary)quickLibrary.onclick=()=>showView("library");if(quickSettings)quickSettings.onclick=()=>showView("settings");$("#cancelCreate").onclick=()=>$("#createModal").classList.remove("open");$("#createConfirm").onclick=createNotebook;$("#helpBtn").onclick=()=>$("#helpModal").classList.add("open");$("#closeHelp").onclick=()=>$("#helpModal").classList.remove("open");$("#menuBtn").onclick=()=>{const open=$("#sidebar").classList.toggle("open");document.body.classList.toggle("sidebar-visible",open);$("#menuBtn").setAttribute("aria-expanded",String(open));$("#menuBtn").setAttribute("aria-label",open?"إغلاق القائمة الجانبية":"فتح القائمة الجانبية");$("#menuBtn").title=open?"إغلاق القائمة الجانبية":"فتح القائمة الجانبية"};
  
  $("#showSourcesQuick").onclick=()=>{const p=$("#worksidePanel"),open=p.classList.toggle("sources-drawer-open");document.body.classList.toggle("sources-drawer-visible",open);$("#showSourcesQuick").setAttribute("aria-expanded",String(open));};
  document.addEventListener("click",e=>{if(document.body.classList.contains("sources-drawer-visible")&&!e.target.closest("#worksidePanel")&&!e.target.closest("#showSourcesQuick")){$("#worksidePanel").classList.remove("sources-drawer-open");document.body.classList.remove("sources-drawer-visible");$("#showSourcesQuick").setAttribute("aria-expanded","false")}});
@@ -2642,7 +2697,7 @@ $("#newBook").onclick=$("#newBook2").onclick=askCreate;const quickCreate=$("#qui
  on("#showBoardPage","click",()=>setStudyPage("board"));
  on("#showSourcePage","click",()=>setStudyPage("source"));
  on("#addSourceQuick","click",()=>$("#pickFiles").click());
- document.addEventListener("click",e=>{if(document.body.classList.contains("sidebar-visible")&&!e.target.closest("#sidebar")&&!e.target.closest("#menuBtn")){$("#sidebar").classList.remove("open");document.body.classList.remove("sidebar-visible")}});
+ document.addEventListener("click",e=>{if(document.body.classList.contains("sidebar-visible")&&!e.target.closest("#sidebar")&&!e.target.closest("#menuBtn")){$("#sidebar").classList.remove("open");document.body.classList.remove("sidebar-visible");$("#menuBtn").setAttribute("aria-expanded","false");$("#menuBtn").setAttribute("aria-label","فتح القائمة الجانبية")}});
 $$("[data-view]").forEach(x=>x.onclick=()=>showView(x.dataset.view));$("#renameBook").onclick=async()=>{const n=prompt("اسم المادة الجديد",state.current.name);if(n?.trim()){state.current.name=n.trim();$("#bookTitle").textContent=state.current.name;$("#crumb").textContent="موادي الدراسية / "+state.current.name;await saveBook(state.current);renderHome()}};$("#notes").oninput=()=>{if(!state.current)return;state.current.notes=$("#notes").value;clearTimeout($("#notes").timer);$("#notesStatus").textContent="جارٍ الحفظ...";$("#notes").timer=setTimeout(()=>saveBook(state.current).then(()=>$("#notesStatus").textContent="تم الحفظ تلقائياً"),400)};
 async function health(){$("#backendStatus").textContent="المدرّس المحلي متاح — GPU أو CPU حسب جهازك";initApiSettings();return{hosting:"GitHub Pages",ai:navigator.gpu?"WebGPU مع بديل CPU/WASM":"CPU/WASM"}}
 $("#exportAll").onclick=async()=>{const data=JSON.stringify({format:"riwaq-backup-v1",books:state.books},null,2),blob=new Blob([data],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="riwaq-backup.json";a.click();URL.revokeObjectURL(a.href)};
