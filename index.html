@@ -2662,28 +2662,33 @@ function searchBooks(q){
 }
 async function searchGeneralWeb(query){
  const q=String(query||"").trim();if(!q)return[];
- const endpoint="https://s.jina.ai/?q="+encodeURIComponent(q);
- const response=await fetchWithTimeout(endpoint,{headers:{Accept:"application/json"}},25000);
- if(!response.ok)throw Error("محرك البحث أعاد الحالة "+response.status);
- const raw=await response.text();let parsed=null;
- try{parsed=JSON.parse(raw)}catch{}
- let items=Array.isArray(parsed)?parsed:(parsed?.data||parsed?.results||parsed?.items||[]);
- const clean=items.map(x=>({title:String(x.title||x.name||"").trim(),url:String(x.url||x.link||"").trim(),description:String(x.description||x.content||x.snippet||x.text||"").replace(/\s+/g," ").trim()})).filter(x=>x.title&&/^https?:\/\//i.test(x.url));
- if(clean.length)return clean.slice(0,8);
- const blocks=raw.split(/(?=Title:\s)/g),fromText=[];
- for(const block of blocks){
-  const title=(block.match(/^Title:\s*(.+)$/m)||[])[1]?.trim()||"";
-  const url=(block.match(/^URL Source:\s*(https?:\/\/\S+)/m)||[])[1]?.trim()||"";
-  const content=(block.match(/Markdown Content:\s*([\s\S]*)/m)||[])[1]||block;
-  const description=content.replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[#>*_]/g," ").replace(/\s+/g," ").trim();
-  if(title&&/^https?:\/\//i.test(url))fromText.push({title,url,description:description.slice(0,420)});
- }
- if(fromText.length)return fromText.slice(0,8);
- const links=[...raw.matchAll(/\[([^\]]{3,120})\]\((https?:\/\/[^)]+)\)/g)];
- for(const m of links){if(!fromText.some(x=>x.url===m[2]))fromText.push({title:m[1].trim(),url:m[2].trim(),description:"نتيجة من بحث الويب."})}
- if(fromText.length)return fromText.slice(0,8);
+ const normalize=items=>(items||[]).map(x=>({title:String(x.title||x.name||"").trim(),url:String(x.url||x.link||"").trim(),description:String(x.description||x.content||x.snippet||x.text||"").replace(/\\s+/g," ").trim()})).filter(x=>x.title&&/^https?:\\/\\//i.test(x.url));
+ // Primary: Tavily's browser-compatible keyless search. It requires no user API key.
+ try{
+  const response=await fetchWithTimeout("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json","X-Tavily-Access-Mode":"keyless"},body:JSON.stringify({query:q,topic:"general",search_depth:"basic",max_results:8,include_answer:false})},20000);
+  if(response.ok){const data=await response.json();const results=normalize(data.results);if(results.length)return results.slice(0,8)}
+ }catch(e){console.warn("Tavily keyless search unavailable",e)}
+ // Secondary: Jina Search. Some deployments now require authentication, so never let its 401 block fallback search.
+ try{
+  const response=await fetchWithTimeout("https://s.jina.ai/"+encodeURIComponent(q),{headers:{Accept:"application/json","X-Respond-With":"no-content"}},18000);
+  if(response.ok){
+   const raw=await response.text();let parsed=null;try{parsed=JSON.parse(raw)}catch{}
+   let items=Array.isArray(parsed)?parsed:(parsed?.data||parsed?.results||parsed?.items||[]);
+   let results=normalize(items);if(results.length)return results.slice(0,8);
+   const blocks=raw.split(/(?=Title:\\s)/g),fromText=[];
+   for(const block of blocks){
+    const title=(block.match(/^Title:\\s*(.+)$/m)||[])[1]?.trim()||"";
+    const url=(block.match(/^URL Source:\\s*(https?:\\/\\/\\S+)/m)||[])[1]?.trim()||"";
+    const content=(block.match(/Markdown Content:\\s*([\\s\\S]*)/m)||[])[1]||block;
+    const description=content.replace(/!\\[[^\\]]*\\]\\([^)]*\\)/g," ").replace(/\\[([^\\]]+)\\]\\([^)]*\\)/g,"$1").replace(/[#>*_]/g," ").replace(/\\s+/g," ").trim();
+    if(title&&/^https?:\\/\\//i.test(url))fromText.push({title,url,description:description.slice(0,420)});
+   }
+   if(fromText.length)return fromText.slice(0,8);
+  }
+ }catch(e){console.warn("Jina search unavailable",e)}
+ // Last built-in fallback: Wikipedia search, which is CORS-enabled and does not need a key.
  const wiki=await searchWebContext(q);
- return wiki.map(x=>({title:String(x.source||"نتيجة موسوعية").replace(/^الويب:\s*/,""),url:x.url||"",description:x.text||""})).filter(x=>x.title&&/^https?:\/\//i.test(x.url)).slice(0,8);
+ return normalize(wiki.map(x=>({title:String(x.source||"نتيجة موسوعية").replace(/^الويب:\\s*/,""),url:x.url||"",description:x.text||""}))).slice(0,8);
 }
 let webSearchRun=0;
 function renderWebSearchResults(query,results){
