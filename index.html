@@ -2410,8 +2410,8 @@ function pickArabicVoice(voices){
  return ar.slice().sort((a,b)=>score(b)-score(a))[0];
 }
 async function resolveEngines(){
- if(voiceEngine==="heygen")return["heygen","neural"];
- if(voiceEngine==="free")return["neural"];
+ if(voiceEngine==="heygen")return["heygen","neural","device"];
+ if(voiceEngine==="free")return["neural","device"];
  const voices=await voicesReady();if(pickArabicVoice(voices))return["device"];
  throw Error("لا يوجد صوت عربي في جهازك. اختر الصوت العصبي المجاني أو التلقائي.");
 }
@@ -2516,7 +2516,14 @@ async function speakChunksWith(engines,chunks,start,run,onChunk){
  let lastErr=null;
  for(const e of engines){
   try{activeEngine=e;return e==="device"?await deviceSpeakChunks(chunks,start,run,onChunk):e==="cloud"?await cloudSpeakChunks(chunks,start,run,onChunk):e==="heygen"?await Promise.resolve("use-slide-audio"):await neuralSpeakChunks(chunks,start,run,onChunk)}
-  catch(err){lastErr=err;if(run!==lessonRunId)return"interrupted";console.warn("Voice engine failed:",e,err)}
+  catch(err){lastErr=err;if(run!==lessonRunId)return"interrupted";console.warn("Voice engine failed:",e,err);
+   if(e==="neural"&&engines.includes("device")){
+    const available=pickArabicVoice(await voicesReady());
+    if(available&&window.confirm("تعذر تحميل الصوت العربي العصبي من الإنترنت. هل تريد المتابعة مؤقتاً بصوت عربي متوفر في جهازك؟ قد تختلف جودته.")){activeEngine="device";const st=$("#lessonStatus");if(st)st.textContent="تم اختيار صوت الجهاز مؤقتاً بعد تعذر تحميل الصوت العصبي.";return await deviceSpeakChunks(chunks,start,run,onChunk)}
+    if(!available)throw Error("تعذر تحميل الصوت العصبي، ولا يوجد صوت عربي متاح في جهازك. جرّب اتصالاً آخر أو أعد المحاولة لاحقاً.");
+    throw Error("تعذر تحميل الصوت العصبي. لم نستخدم صوت الجهاز لأنك لم توافق على البديل.");
+   }
+  }
  }
  throw lastErr||Error("لا يتوفر محرك صوت");
 }
